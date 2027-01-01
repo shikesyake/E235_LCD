@@ -29,7 +29,7 @@ legend{padding:0;font-family:"LUB";font-size:14px;margin-bottom:8px}
 .src{color:var(--sub);font-size:13px;margin:18px 0 0}
 .wide{grid-column:1/-1}.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:0 28px}.ops legend{grid-column:1/-1}#gpsw,#run{grid-column:1/-1}#gpsw{margin-bottom:10px}#run{margin:4px 0 0;font-size:15px;min-height:1.6em}[hidden]{display:none!important}
 label.f{display:grid;grid-template-columns:5.2em 1fr;align-items:center;gap:8px;margin-bottom:8px;color:var(--sub)}
-select,input[type=time],input[type=text],#kit,textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;min-height:40px;padding:6px 8px;width:100%;min-width:0}
+select,input[type=time],input[type=text],textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;min-height:40px;padding:6px 8px;width:100%;min-width:0}
 input,select,textarea{font-size:16px}
 textarea{min-height:120px;resize:vertical}
 button{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;min-height:40px;padding:6px 13px;cursor:pointer;white-space:nowrap}
@@ -76,8 +76,6 @@ summary{cursor:pointer;font-family:"LUB"}
   <label class="f">走行中<select id="info"><option value="">路線図</option><option value="info">運行情報</option><option value="sec">特別警戒のお知らせ</option><option value="mnr">優先席・マナーモード</option></select></label>
   <label class="chk"><input type="checkbox" id="cam">写真の色味（青紫）に寄せる</label>
   <label class="f">見る扉<select id="side"><option value="r">進行方向 右側</option><option value="l">進行方向 左側</option></select></label>
- <label class="f">Adobe Fonts<input id="kit" placeholder="プロジェクトID" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-  <p id="kits" aria-live="polite"></p>
  </fieldset>
 </div>
 <details><summary>運行情報の文面</summary>
@@ -210,8 +208,8 @@ PX.split('\n').forEach(q=>{const [n,...v]=q.split(' '),inn=n.endsWith('i'),F=[];
 const G='#7cc32f',MK='#a5192e',YE='#fcb92b',BG='#ededf2',HD='#3b3c3e',IK='#1c1c20';
 const cv=document.createElement('canvas').getContext('2d');
 const FF={r:'LU',b:'LUB',h:'HV',ht:'HV',hb:'HVB',hi:'HVI',f:'FR',m:'LM',sc:'SC',ko:'KO',scb:'SCB',kob:'KOB'};
-/* Adobe Fonts（契約者本人のWebプロジェクトから配信）。内蔵はできないため、プロジェクトIDがある時だけ読み込み、無い字や読めない環境では内蔵の代用書体になる */
-const KIT='qdw6xze'; // 最初から使うプロジェクトID（空白区切りで複数可。日本語は専用のプロジェクトになるため）
+/* Adobe Fonts（契約者本人のWebプロジェクトから配信）。内蔵はできないので開くたびに読み込み、無い字や読めない環境では内蔵の代用書体になる */
+const KIT='qdw6xze'; // プロジェクトID。空にすると内蔵書体だけで表示
 const CHARS=/*CHARS*/'',ASCII=String.fromCharCode(...Array(94).keys()).replace(/[^]/g,(c,i)=>String.fromCharCode(33+i))+'āīūēōĀĪŪĒŌ';
 // 英字は Helvetica Neue（渋谷の写真と輪郭を重ねて判定：Neue 0.986／LT 0.895）。無ければ Helvetica LT
 const AD={jp:'a-otf-ud-shin-go-pr6n',en:['helvetica-neue-lt-pro','helvetica-lt-pro']},FA={}; // FA[役割]={css,stem差}
@@ -697,20 +695,13 @@ function fitFonts(){const all=[...document.fonts].filter(a=>a.status==='loaded')
  const R={r:[AD.jp,a=>!a.i&&a.w<=500,300],b:[AD.jp,a=>!a.i,500],h:[AD.en,a=>!a.i&&a.w<=500,400],ht:[AD.en,a=>!a.i&&a.w<=500,300],hb:[AD.en,a=>!a.i&&a.w>=600,700],hi:[AD.en,a=>a.i&&a.w<=500,300]};let n=0;
  for(const f in R){const [ns,ok,to]=R[f],nm=[ns].flat().find(q=>face(q,ok,to)),a=nm&&face(nm,ok,to);delete FA[f];if(!a)continue;n++;const st=a.i?'italic':'normal',ch=nm===AD.jp?'十':'l';FA[f]={n:nm,w:a.w,st,d:f==='hi'||f==='ht'?0:stem(`200px ${FF[f]}`,ch)-stem(`${st} ${a.w} 200px "${nm}",${FF[f]}`,ch)}}
  hk=bk='';return n}
-const kitSay=m=>$('kits').textContent=m;let kitT;
-function kitLoad(id){if(kitLoad.id){if(id!==kitLoad.id)kitSay('次に開いたときから切り替わります。');return}if(!id)return;kitLoad.id=id;kitSay('読み込んでいます…');
+if(KIT){
  // 使う字と太さを先に全部そろえる（日本語は画面に出た字だけが配信されるため）
  const p=document.createElement('div');p.setAttribute('aria-hidden','true');p.style.cssText='position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden';
  p.innerHTML=[300,400,500].map(w=>`<p style="font:${w} 10px '${AD.jp}'">十0123456789'&amp;${esc(CHARS)}</p>`).join('')+AD.en.flatMap(n=>['300','400','700','italic 300','italic 400'].map(w=>`<p style="font:${w} 10px '${n}'">${esc(ASCII)}</p>`)).join('');document.body.append(p);
- const done=()=>{clearTimeout(kitT);kitT=setTimeout(()=>{const n=fitFonts();kitSay(n?'Adobe Fontsで表示中'+(FA.r?'':'（UD新ゴなし）')+(FA.h?'':'（Helvetica Neueなし）'):'プロジェクトにUD新ゴ・Helvetica Neue LT Proが見つかりません。')},150)};
- document.fonts.addEventListener('loadingdone',()=>{if(kitLoad.ok)done()});
- const bad=()=>{if(!kitLoad.ok)kitSay('読み込めませんでした。IDと通信を確認してください（内蔵の書体で表示しています）。')};
- const next=([k,...rest])=>{if(!k){if(!kitLoad.ok&&!kitLoad.wait){p.remove();kitLoad.id='';bad()}return}
-  const e=document.createElement('script');e.async=true;e.src='https://use.typekit.net/'+k+'.js';e.onerror=()=>{e.remove();next(rest)};
-  e.onload=()=>{kitLoad.wait=1;try{Typekit.load({kitId:k,scriptTimeout:3000,async:true,active(){kitLoad.ok=1;done()},inactive:bad})}catch{bad()}next(rest)};document.head.append(e)};next(id.split(' '))}
-{const key='e235-kit';let v0=null;try{v0=localStorage.getItem(key)}catch{}$('kit').value=v0??KIT;
- // 埋め込みコードをそのまま貼っても、IDだけを取り出す。空にすると内蔵書体
- $('kit').onchange=()=>{const v=$('kit').value.trim(),m=[...v.matchAll(/typekit\.net\/([a-z0-9]{5,10})|kitId\W+([a-z0-9]{5,10})/g)].map(a=>a[1]||a[2]),w=m.length?[...new Set(m)]:v.split(/[\s,、]+/).filter(Boolean);if(w.some(a=>!/^[a-z0-9]{5,10}$/.test(a)))return kitSay('プロジェクトIDは英数字7文字ほどの文字列です。');const id=w.join(' ');$('kit').value=id;try{localStorage.setItem(key,id)}catch{}kitLoad(id)};kitLoad($('kit').value)}
+ let t;const done=()=>{clearTimeout(t);t=setTimeout(fitFonts,150)};
+ const e=document.createElement('script');e.async=true;e.src='https://use.typekit.net/'+KIT+'.js';e.onerror=()=>p.remove();
+ e.onload=()=>{try{Typekit.load({kitId:KIT,scriptTimeout:3000,async:true,active(){document.fonts.addEventListener('loadingdone',done);done()}})}catch{}};document.head.append(e)}
 Promise.all(['LU','LUB','HV','HVB','HVI','FR','LM'].map(f=>document.fonts.load('20px '+f,'渋Aあ')).concat([['SC','现'],['KO','현'],['SCB','优'],['KOB','노']].map(([f,c])=>document.fonts.load('20px '+f,c)))).catch(()=>{}).then(()=>{opList();
  // 開いたとき：いま走っている外回りのうち、新宿にいちばん近い列車
  const c=opsOf(kindNow(),'o').filter(o=>{const [a,b]=span(o),t=opSec(o);return t>=a&&t<=b}).map(o=>{const t=opSec(o),e=opEvents(o,'o').findLast(e=>e.c<=t);return [(e.s+3)%30,o]}).sort((a,b)=>a[0]-b[0])[0];
