@@ -662,13 +662,13 @@ function go(k,a){let {s,p}=st;if(k>0){if(p===0){if(s===st.dest&&a&&st.org!==unde
  set({s,p});}
 let pStart=0;
 function set(o){em(false);const keep=cfg.hold&&pages().L[pgI]?.[0];if(st.p===1&&cfg.info)cfg.base=(cfg.base+Math.floor((performance.now()-start)/24e3))%cfg.it.length;infoK=0;Object.assign(st,o);start=pStart=performance.now();hk=bk='';sync();cfg.holdAt=undefined;if(keep){const j=pages().L.findIndex(x=>x[0]===keep);if(j>0)jump(j)}}
-function sync(){lockUI();$('tr').disabled=!!trk||!cfg.op;$('dir').value=st.dir;$('st').value=st.s;$('stn').dataset.no=S[st.s].no;$('dest').value=st.dest;$('car').value=st.car;$('side').value=st.side;$('info').value=cfg.run||(cfg.info?'info':'');
+function sync(){lockUI();$('tr').disabled=!!trk||!cfg.op;$('dir').value=st.dir;$('st').value=st.s;$('stn').dataset.no=S[st.s].no;$('dest').options[0].text=destOf(st.s).map(j=>S[j].ja).join('・')+'方面';$('dest').value=st.dest;$('car').value=st.car;$('side').value=st.side;$('info').value=cfg.run||(cfg.info?'info':'');
  document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').textContent=cfg.play?'停止する':'自動で走らせる';$('play').hidden=$('spw').hidden=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'連動を解除':'乗車中の列車に連動';if(!cfg.op&&!trk)$('run').textContent=['','次は ','まもなく '][st.p]+S[st.s].ja+(st.p?'':'　停車中')+'\n手動　'+(st.dir==='o'?'外':'内')+'回り';$('tmw').hidden=cfg.clk!=='fix';$('clk').value=cfg.clk;
  stage.setAttribute('aria-label','車内LCD：'+['ただいま ','次は ','まもなく '][st.p]+S[st.s].ja);
  const fig=PF[S[st.s].ja+(st.dir==='o'?'':'i')],see=st.p===2||st.p===0&&doorSide(st.s,st.dir)===st.side;
  $('note').textContent=see&&(!fig||fig.est)?S[st.s].ja+'（'+(st.dir==='o'?'外':'内')+'回り）のホーム設備は、'+(fig?fig.est===2?'反対方向の実車映像を180°回して置いたものです。':(fig.b?'駅の案内板と':'')+'停車位置の公開情報から置いた目安です。実車の画面では未確認です。':'撮影素材がないため、号車とドア側だけを表示しています。'):''}
 S.slice().sort((a,b)=>a.no-b.no).forEach(s=>{const o=new Option(s.ja,s.i);o.className='num';o.dataset.no=s.no;$('st').add(o)});
-$('dest').add(new Option('環状運転（○○方面）',-1));['大崎','品川','池袋','上野','東京','田町'].forEach(n=>$('dest').add(new Option(n+'ゆき',ix(n))));
+$('dest').add(new Option('',-1));['大崎','品川','池袋','上野','東京','田町'].forEach(n=>$('dest').add(new Option(n+'ゆき',ix(n))));
 for(let i=1;i<12;i++)$('car').add(new Option(i+'号車',i));
 const manual=()=>{if(cfg.op)pickOp('')};
 // 追跡中は位置で決まるので、号車と見る扉だけを選べるようにする
