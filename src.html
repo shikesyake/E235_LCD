@@ -20,7 +20,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(10px,2.4vw,32px) clamp(10px,2.
 .cam #tint{display:block}
 #stage:fullscreen{width:100vw;height:100vh;box-shadow:none;background:#000;aspect-ratio:auto}
 .bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:clamp(18px,2.4vw,28px)}#run{flex:1 1 300px;margin:0;min-height:3.5em;white-space:pre-line;font-size:13.5px;color:var(--sub)}#run::first-line{font-size:17px;color:var(--ink)}
-#play span::before{content:"";display:inline-block;width:11px;height:12px;margin-right:7px;vertical-align:-1px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}#play[aria-pressed=true] span::before{clip-path:none;height:11px}@media(max-width:430px){.ctl{gap:6px;width:100%}.ctl button{flex:1 1 auto;font-size:14px;padding:6px 7px}}#play{min-width:calc(7em + 36px)}@media(max-width:385px){.ctl{gap:5px}.ctl button{font-size:13px;padding:6px 4px}#play{min-width:calc(7em + 28px)}#play span::before{margin-right:5px}}
+#play span::before{content:"";display:inline-block;width:11px;height:12px;margin-right:7px;vertical-align:-1px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}#play[aria-pressed=true] span::before{clip-path:none;height:11px}@media(max-width:430px){.ctl{gap:6px;width:100%}.ctl button{flex:1 1 auto;font-size:14px;padding:6px 7px}}
 .tabs{display:flex;margin:16px 0;border-bottom:1px solid var(--line)}.tabs button{flex:1 1 0;min-height:44px;padding:6px 4px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;color:var(--sub)}.tabs button[aria-selected=true]{color:var(--ink);font-family:"LUB";border-bottom-color:var(--green)}
 .tabs button:enabled:hover{background:none;color:var(--ink)}.pane,.tabs,.src{max-width:640px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -32,7 +32,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(10px,2.4vw,32px) clamp(10px,2.
 .num::before{content:"JY";height:32px;margin-top:-16px;padding-top:3px;font-size:10.5px;background:#fbfbff;border:2.5px solid #7cc32f;border-radius:5px;z-index:1}.num::after{content:attr(data-no);margin-top:-3px;font-size:15px;z-index:2}
 #st{padding-left:50px}.num:has(:disabled)::before,.num:has(:disabled)::after{opacity:.42}
 @supports(appearance:base-select){#st,#st::picker(select){appearance:base-select}#st{display:flex;align-items:center}#st::picker-icon{content:"";width:8px;height:8px;margin:-4px 4px 0 auto;border:solid var(--ink);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}#st::picker(select){max-height:min(60vh,460px);margin:3px 0;padding:4px;background:var(--field);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 22px #0003}#st option{display:block;min-height:42px;padding:9px 10px 9px 50px;border-radius:4px;line-height:24px}#st option::checkmark{display:none}#st option:checked{background:#37383b;color:#fff}#st option:is(:hover,:focus-visible):not(:checked){background:#fff}}
-.nav button{flex:1 1 auto;padding:6px 8px}
+.nav{margin-bottom:16px}.nav button{flex:1 1 auto;padding:6px 8px}
 .src{color:var(--sub);font-size:13px;margin:18px 0 0}
 .f{display:grid;grid-template-columns:5.2em 1fr;align-items:center;gap:8px;margin-bottom:8px;color:var(--sub)}
 select,input[type=time],input[type=text],textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;min-height:40px;padding:6px 8px;width:100%;min-width:0}
@@ -55,7 +55,7 @@ summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}
 <body>
 <main>
 <div id="stage" role="img" aria-label="車内LCD"><div id="tint"></div></div>
-<div class="bar"><p id="run" aria-live="polite"></p><div class="row ctl"><button id="play" aria-pressed="false"><span>自動で走らせる</span></button><button id="gps" aria-pressed="false">乗車中の列車に連動</button><button id="full">全画面</button></div></div>
+<div class="bar"><p id="run" aria-live="polite"></p><div class="row ctl"><button id="play" aria-pressed="false"><span>再生</span></button><button id="gps" aria-pressed="false">乗車中の列車に連動</button><button id="full">全画面</button></div></div>
 <div class="tabs" role="tablist" aria-label="操作"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">列車</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">表示</button></div>
 <div class="pane" role="tabpanel" id="p0" aria-labelledby="t0">
  <label class="f long">方向<select id="dir"><option value="o">外回り(時計回り,JY30→JY1)</option><option value="i">内回り(反時計回り,JY1→JY30)</option></select></label>
@@ -72,10 +72,10 @@ summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}
 <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
  <label class="f">号車<select id="car"></select></label>
  <label class="f">見る扉<select id="side"><option value="r">進行方向 右側</option><option value="l">進行方向 左側</option></select></label>
+ <label class="f" id="spw">進み方<select id="speed"><option value="fast">短縮（1駅 約60秒）</option><option value="real">実際の所要時間</option></select></label>
+ <div class="row nav"><button id="prev" aria-label="前の場面">‹ 戻る</button><button id="next" aria-label="次の場面">進む ›</button></div>
  <div class="seg" id="phase"><button data-p="0">ただいま</button><button data-p="1">次は</button><button data-p="2">まもなく</button></div>
  <div class="pages"><div id="pages" role="group" aria-label="この状態のページ"></div><label class="chk"><input type="checkbox" id="hold">このページで止める</label></div>
- <div class="row nav"><button id="prev" aria-label="前の場面">‹ 戻る</button><button id="next" aria-label="次の場面">進む ›</button></div>
- <label class="f" id="spw" style="margin-top:8px">進み方<select id="speed"><option value="fast">短縮（1駅 約60秒）</option><option value="real">実際の所要時間</option></select></label>
  <p id="note" aria-live="polite"></p>
  <details id="ext"><summary>特別な画面</summary>
   <div class="f" role="group" aria-label="異常時">異常時<div class="row"><button id="em" aria-pressed="false">急停車</button><button id="sus" aria-pressed="false">運転見合わせ</button></div></div>
@@ -681,7 +681,7 @@ function go(k,a){let {s,p}=st;if(k>0){if(p===0){if(s===st.dest&&a&&st.org!==unde
 let pStart=0;
 function set(o){em(false);const keep=cfg.hold&&pages().L[pgI]?.[0];if(st.p===1&&cfg.info)cfg.base=(cfg.base+Math.floor((performance.now()-start)/24e3))%cfg.it.length;infoK=0;Object.assign(st,o);start=pStart=performance.now();hk=bk='';sync();cfg.holdAt=undefined;if(keep){const j=pages().L.findIndex(x=>x[0]===keep);if(j>0)jump(j)}}
 function sync(){lockUI();$('tr').disabled=!!trk||!cfg.op;$('dest').disabled=!!(trk||cfg.op);$('dir').value=st.dir;$('st').value=st.s;$('stn').dataset.no=S[st.s].no;$('dest').options[0].text=destOf(st.s).map(j=>S[j].ja).join('・')+'方面';$('dest').value=st.dest;$('car').value=st.car;$('side').value=st.side;$('info').value=cfg.run||(cfg.info?'info':'');
- document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').firstChild.textContent=cfg.play?'停止する':'自動で走らせる';$('play').disabled=$('speed').disabled=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'連動を解除':'乗車中の列車に連動';if(!cfg.op&&!trk)$('run').textContent=['','次は ','まもなく '][st.p]+S[st.s].ja+(st.p?'':'　停車中')+'\n手動　'+(st.dir==='o'?'外':'内')+'回り';$('tmw').hidden=cfg.clk!=='fix';$('clk').value=cfg.clk;
+ document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').firstChild.textContent=cfg.play?'停止':'再生';$('play').disabled=$('speed').disabled=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'連動を解除':'乗車中の列車に連動';if(!cfg.op&&!trk)$('run').textContent=['','次は ','まもなく '][st.p]+S[st.s].ja+(st.p?'':'　停車中')+'\n手動　'+(st.dir==='o'?'外':'内')+'回り';$('tmw').hidden=cfg.clk!=='fix';$('clk').value=cfg.clk;
  stage.setAttribute('aria-label','車内LCD：'+['ただいま ','次は ','まもなく '][st.p]+S[st.s].ja);
  const fig=PF[S[st.s].ja+(st.dir==='o'?'':'i')],see=st.p===2||st.p===0&&doorSide(st.s,st.dir)===st.side;
  $('note').textContent=see&&(!fig||fig.est)?S[st.s].ja+'（'+(st.dir==='o'?'外':'内')+'回り）のホーム設備は、'+(fig?fig.est===2?'反対方向の実車映像を180°回して置いたものです。':(fig.b?'駅の案内板と':'')+'停車位置の公開情報から置いた目安です。実車の画面では未確認です。':'撮影素材がないため、号車とドア側だけを表示しています。'):''}
