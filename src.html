@@ -219,7 +219,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const mw=(s,z,f)=>{cv.font=fontOf(f,z);return cv.measureText(s).width};
 // o: a(揃え) w(この幅に合わせる) mx(最大幅) k(太らせ) c(色) ls(字間)
 function T(x,y,s,z,f,o={}){let w=mw(s,z,f)+(o.ls||0)*([...s].length-1),sx=1;if(o.ex){w*=1;sx=o.ex;if(o.mx&&w*sx>o.mx)sx=o.mx/w}else if(o.w)sx=o.w/w;else if(o.mx&&w>o.mx)sx=o.mx/w;
- const c=o.c||IK,A=FA[f],k=A?Math.max(0,(o.k||0)+A.d*z):o.k;return `<text transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" font-family="${A?`'${A.n}',`:''}${FF[f]}"${A?` font-weight="${A.w}" font-style="${A.st}"`:''} font-size="${z}" fill="${c}"${o.a?` text-anchor="${o.a}"`:''}${k?` stroke="${c}" stroke-width="${+k.toFixed(2)}" stroke-linejoin="round"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${esc(s)}</text>`}
+ const c=o.c||IK,A=FA[f],k=A?Math.max(0,(o.k||0)+A.d*z):o.k;return `<text transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" font-family="${A?`'${A.n}',`:''}${FF[f]}"${A?` font-weight="${A.w}" font-style="${A.st}"`:''} font-size="${z}" fill="${c}"${o.a?` text-anchor="${o.a}"`:''}${k?` stroke="${c}" stroke-width="${+k.toFixed(2)}" stroke-linejoin="${A?'miter" stroke-miterlimit="2.5':'round'}"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${esc(s)}</text>`}
 const R=(x,y,w,h,c,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}" ${e}/>`;
 const Ci=(x,y,r,c,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`;
 const P=(d,c,e='')=>`<path d="${d}" fill="${c}" ${e}/>`;
@@ -688,8 +688,8 @@ let emEl,emK='';function em(k){if(emK===(k||''))return;if(emEl)emEl.remove();emE
 // 縦線の太さ（1em あたり）。日本語は「十」の縦画、欧文は「l」で測る
 function stem(font,ch){const c=document.createElement('canvas');c.width=c.height=400;const x=c.getContext('2d',{willReadFrequently:true});x.font=font;x.fillText(ch,60,280);const d=x.getImageData(0,ch==='十'?165:200,400,1).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i];return n/255/200}
 function fitFonts(){const all=[...document.fonts].filter(a=>a.status==='loaded'),face=(n,ok,to)=>all.filter(a=>a.family.replace(/["']/g,'')===n).map(a=>({w:parseInt(a.weight)||400,i:a.style!=='normal'})).filter(ok).sort((a,b)=>Math.abs(a.w-to)-Math.abs(b.w-to))[0];
- // 実車に合わせた太さ（代用書体＋太らせ）を保つよう、書体ごとの線の太さの差を補う。極端に細い字しか無い役割は内蔵のまま
- const R={r:[AD.jp,a=>!a.i&&a.w<=500,300],b:[AD.jp,a=>!a.i&&a.w>=400,500],h:[AD.en,a=>!a.i&&a.w<=500,300],hb:[AD.en,a=>!a.i&&a.w>=600,700],hi:[AD.en,a=>a.i&&a.w<=500,300]};let n=0;
+ // 実車に合わせた太さ（代用書体＋太らせ）を保つよう、書体ごとの線の太さの差を補う。配信されるUD新ゴはLだけなので、駅名もLを太らせて描く（角が丸まらないよう留め継ぎ）。欧文の太字・斜体は無ければ内蔵のまま
+ const R={r:[AD.jp,a=>!a.i&&a.w<=500,300],b:[AD.jp,a=>!a.i,500],h:[AD.en,a=>!a.i&&a.w<=500,300],hb:[AD.en,a=>!a.i&&a.w>=600,700],hi:[AD.en,a=>a.i&&a.w<=500,300]};let n=0;
  for(const f in R){const [nm,ok,to]=R[f],a=face(nm,ok,to);delete FA[f];if(!a)continue;n++;const st=a.i?'italic':'normal',ch=nm===AD.jp?'十':'l';FA[f]={n:nm,w:a.w,st,d:f==='hi'?0:stem(`200px ${FF[f]}`,ch)-stem(`${st} ${a.w} 200px "${nm}",${FF[f]}`,ch)}}
  hk=bk='';return n}
 const kitSay=m=>$('kits').textContent=m;let kitT;
