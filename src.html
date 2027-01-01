@@ -27,7 +27,7 @@ legend{padding:0;font-family:"LUB";font-size:14px;margin-bottom:8px}
 .pages{margin:8px 0;padding:8px 10px 2px;border-left:3px solid var(--green)}#pages{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}#pages.many{grid-template-columns:repeat(4,1fr)}#pages:not(.many) button:first-child:nth-last-child(odd){grid-column:1/-1}#pages button{padding:6px 4px}
 .nav button{flex:1 1 auto;padding:6px 8px}
 .src{color:var(--sub);font-size:13px;margin:18px 0 0}
-.wide{grid-column:1/-1}.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:0 28px}.ops legend{grid-column:1/-1}#run{grid-column:1/-1;margin:4px 0 0;font-size:15px;min-height:1.6em}[hidden]{display:none!important}
+.wide{grid-column:1/-1}.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:0 28px}.ops legend{grid-column:1/-1}#gpsw,#run{grid-column:1/-1}#gpsw{margin-bottom:10px}#run{margin:4px 0 0;font-size:15px;min-height:1.6em}[hidden]{display:none!important}
 label.f{display:grid;grid-template-columns:5.2em 1fr;align-items:center;gap:8px;margin-bottom:8px;color:var(--sub)}
 select,input[type=time],input[type=text],textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;min-height:40px;padding:6px 8px;width:100%;min-width:0}
 input,select,textarea{font-size:16px}
@@ -51,6 +51,7 @@ summary{cursor:pointer;font-family:"LUB"}
 <p id="note" aria-live="polite"></p>
 <div class="ctl">
  <fieldset class="wide ops"><legend>運用</legend>
+  <div class="row" id="gpsw"><button id="gps" aria-pressed="false">GPSで追いかける</button></div>
   <label class="f">ダイヤ<select id="kind"><option value="a">今日</option><option value="w">平日</option><option value="h">土曜・休日</option><option value="s">大みそか（終夜運転）</option></select></label>
   <label class="f">運用<select id="op"></select></label>
   <label class="f">列車番号<select id="tr"></select></label>
@@ -429,8 +430,8 @@ function opEvents(o,dir){const E=[];o.a.forEach((t,x)=>{const last=x===o.a.lengt
     if(end&&nt)E.push({c:arr,s,p:0,dest:x+1===o.a.length-1?posS(dir,nt.end):-1,t:nt,x:x+1,v:nt.n[0],out});else E.push({c:arr,s,p:0,dest,t,x,v,out:end?0:out})}
    else if(!x)E.push({c:v*60-150,s,p:0,dest,t,x,v,out:v*60+30})})});return E}
 const HOL=new Set('2026-12-30 2027-01-01 2027-01-11 2027-02-11 2027-02-23 2027-03-20 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23'.split(' '));
-function today(){const d=new Date(Date.now()-260*6e4),k=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());return k.endsWith('-12-31')?'s':HOL.has(k)||d.getDay()%6===0?'h':'w'} // 4時20分までは前の日のダイヤ
-const kindNow=()=>$('kind').value==='a'?today():$('kind').value,opSec=o=>{const t=daySec();return t<260*60||o&&t<span(o)[0]&&t+86400<=span(o)[1]+300?t+86400:t}; // 終夜運転は5時すぎまで続く
+function today(ms=Date.now()){const d=new Date(ms-260*6e4),k=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());return k.endsWith('-12-31')?'s':HOL.has(k)||d.getDay()%6===0?'h':'w'} // 4時20分までは前の日のダイヤ
+const kindNow=()=>$('kind').value==='a'?today():$('kind').value,opSec=(o,t=daySec())=>{return t<260*60||o&&t<span(o)[0]&&t+86400<=span(o)[1]+300?t+86400:t}; // 終夜運転は5時すぎまで続く
 const span=o=>[o.a[0].n[0]*60-150,o.a.at(-1).n.at(-1)*60+30];
 let opE=[],opK=-1,opLead=24e3;
 const nameAt=(d,k)=>S[posS(d,k)].ja;
@@ -449,6 +450,56 @@ function opTick(now){const t=opSec(cfg.op.o);let i=opE.findLastIndex(e=>e.c<=t);
  $('run').textContent=cfg.op.o.id+'運用　'+e.t.no+'　'+['','次は ','まもなく '][e.p]+S[e.s].ja+(fin?'（'+hm(e.v)+' 着・運用終わり）':'（'+hm(e.v)+(e.p&&opE[i+2-e.p+1]===undefined?' 着':' 発')+'）')}
 const opGo=i=>{i=Math.max(0,Math.min(opE.length-1,i));setClock(opE[i].c+.05);opK=-1;opList();opTick(performance.now())};
 function opSeek(f){for(let d=0;d<opE.length;d++)for(const i of [opK+d,opK-d])if(opE[i]&&f(opE[i])){opGo(i);return true}return false}
+/* ========== GPSで追いかける ========== */
+// 駅の緯度・経度（Sと同じ並び：新宿→代々木→…→新大久保）。位置は端末の中だけで使い、どこにも送らない
+const GEO=[[35.689606,139.700571],[35.683061,139.702042],[35.670619,139.702592],[35.658517,139.701331],[35.646692,139.710106],[35.633998,139.715828],[35.625892,139.723822],[35.619772,139.728439],[35.62876,139.738464],[35.635708,139.740308],[35.645736,139.747575],[35.655503,139.757142],[35.666231,139.758647],[35.675069,139.763328],[35.681236,139.767125],[35.69169,139.770883],[35.698353,139.773114],[35.707394,139.774219],[35.714167,139.777425],[35.72025,139.778969],[35.727772,139.770856],[35.732108,139.766773],[35.738144,139.761016],[35.736489,139.746875],[35.733492,139.739344],[35.731731,139.728683],[35.729503,139.7109],[35.721242,139.706228],[35.712158,139.703819],[35.701306,139.700044]]
+ .map(([a,b])=>[(b-139.74)*90420,(a-35.68)*110950]),far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const GL=GEO.map((p,i)=>far(p,GEO[(i+1)%30])),GS=GL.reduce((a,l)=>[...a,a.at(-1)+l],[0]),GW=GS[30],wrap=d=>((d+GW/2)%GW+GW)%GW-GW/2;
+let trk=null;
+// いまいる駅間：両端までの距離の和が駅間の長さにいちばん近い所。線路が曲がっていても崩れない
+function whereIs(q){let b=[1e9,0,0];for(let i=0;i<30;i++){const a=far(q,GEO[i]),c=far(q,GEO[(i+1)%30]),x=a+c-GL[i];if(x<b[0])b=[x,i,a/(a+c)]}let n=0;GEO.forEach((p,i)=>{if(far(q,p)<far(q,GEO[n]))n=i});return {x:b[0],i:b[1],m:GS[b[1]]+b[2]*GL[b[1]],n,dn:far(q,GEO[n])}}
+const ahead=(w,dir)=>dir==='o'?w.i:(w.i+1)%30;
+// 測位1回ごとの判定。f＝{t:時刻ms, q:[x,y]m, acc:誤差m, v:速さm/sまたはnull}
+function trkFix(f){const T=trk;if(!T)return;T.last=f.t;
+ if(f.acc>250){T.msg='GPSの精度が低いため待っています（誤差 約'+Math.round(f.acc)+'m）';trkSay();return}
+ const gap=T.h.length?f.t-T.h.at(-1).t:0;if(gap>45e3)T.h=[];T.h.push(f);while(T.h.length>2&&f.t-T.h[0].t>6500)T.h.shift();
+ const w=whereIs(f.q),h=T.h[0],dt=(f.t-h.t)/1e3,mv=dt>=4?far(f.q,h.q)/dt:null,v=f.v??mv,still=v!==null&&v<1&&(mv===null||mv<Math.max(1.5,f.acc*.05));T.w=w;T.v=v;T.still=still;
+ if(w.x>1000){T.msg='山手線から離れています（最寄りは'+S[w.n].ja+'・約'+(w.dn/1e3).toFixed(1)+'km）';T.s=-1;trkSay();return}T.msg='';
+ // 内外：実際に進んだ向きで決める。JY番号が減る向き（池袋→大塚→駒込）が外回り＝並びでは逆向き
+ if(gap>45e3||T.a===undefined)T.a=w.m;
+ if(f.acc<=150){const d=wrap(w.m-T.a),to=d<0?'o':'i';if(T.sure&&to===T.dir)T.a=w.m;else if(Math.abs(d)>(T.sure?Math.max(300,3*f.acc):Math.max(150,2*f.acc))){const turn=to!==T.dir;T.dir=to;T.sure=true;T.a=w.m;if(turn){T.s=-1;T.op=null;T.lock=false}}}
+ if(gap>45e3)T.s=-1;if(gap>18e4)T.n=0;
+ const sg=T.dir==='o'?-1:1,near=200;
+ if(T.s<0){if(w.dn<near){T.s=w.n;T.p=still?0:2}else{T.s=ahead(w,T.dir);T.p=1}T.at=f.q;T.t0=f.t}
+ // 発車：停まっていた所から60m離れたら。着いて15秒以内やホームの手前側では、止まりきる前の動きかもしれないので長めに見る
+ else if(T.p===0){if(still)T.at=T.at.map((a,i)=>a+(f.q[i]-a)*.2);else{const d=far(f.q,T.at),c=sg*wrap(w.m-GS[T.s]);if(d>Math.max(60,f.acc*1.4)&&(v===null||v>2)&&(T.sure||d>260)&&(c>120||f.t-T.t0>15e3&&(c>40||d>110))){if(f.t-T.t0>15e4)T.wait=true;T.s=(T.s+sg+30)%30;T.p=1}}}
+ // 停まるまでは次の駅へ進めない。停車を拾えなかったときだけ、駅を260m過ぎてから進む
+ if(T.p){const d=far(f.q,GEO[T.s]),over=sg*wrap(w.m-GS[T.s]);if(still&&d<near){T.p=0;T.at=f.q;T.t0=f.t}else if(over>260){T.s=ahead(w,T.dir);T.p=1}
+  if(T.p===1&&far(f.q,GEO[T.s])<Math.min(350,.45*GL[T.dir==='o'?T.s:(T.s+29)%30]))T.p=2}
+ T.d=far(f.q,GEO[T.s]);trkShow(f.t)}
+// 位置と時刻がいちばん合う列車。遅れより早着のほうを合いにくく数える
+function trkMatch(T,ms){const x=new Date(ms),t0=x.getHours()*3600+x.getMinutes()*60+x.getSeconds(),a=far(T.q,GEO[(T.s+(T.dir==='o'?1:29))%30]),fr=a/(a+T.d),R=[];
+ for(const o of opsOf(today(ms),T.dir)){const t=opSec(o,t0),[b,z]=span(o);if(t<b-300||t>z+1800)continue;const E=o.E??=opEvents(o,T.dir);let m=null;
+  for(let i=0;i<E.length;i++){const e=E[i];if(e.s!==T.s||e.p)continue;if(T.p&&!E[i-2])continue;const u=T.p?E[i-2].c+fr*(e.c-E[i-2].c):0,out=e.out||e.c+60,d=T.p?t-u:t<e.c?t-e.c:t>out?t-out:0,c=d<0?-2*d:d;if(!m||c<m.c)m={c,d,o,t,i:T.p?i-3+T.p:i}}
+  if(m)R.push(m)}return R.sort((p,q)=>p.c-q.c)}
+function trkShow(ms){const T=trk;T.q=T.h.at(-1).q;const k=[T.dir,T.s,T.p].join();
+ if(k!==T.k){T.k=k;const R=trkMatch(T,ms),b=R[0];let c=T.op&&R.find(r=>r.o===T.op);T.n++;
+  // いちど決めた列車は、遅れても追い続ける。駅に2分半以上いた（乗り換えたかもしれない）あとだけ、別の列車のほうが続けて合えば替える
+  if(!T.lock&&b&&b.c<420){if(!c||T.n<4)c=b;else if(T.wait&&b.o!==T.op&&c.c-b.c>100){if(++T.miss>2){c=b;T.miss=0;T.wait=false}}else T.miss=0}
+  T.op=c?c.o:null;T.dly=c?c.d:0;cfg.op=c?{dir:T.dir,o:c.o,key:T.dir+c.o.id+c.o.a[0].no}:null;
+  if(c){opE=c.o.E;opK=c.i}const e=T.e=c?opE[opK]:null;opLead=Math.max(24e3,e&&e.out&&!T.p?(e.out-c.t-8)*1e3:0);
+  set({dir:T.dir,s:T.s,p:T.p,dest:e?e.dest:-1,lap:!!(e&&e.out&&e.s===e.dest)});opList();if(e)$('tr').value=e.x}trkSay()}
+function trkSay(){const T=trk,e=T.e,l=Math.round(T.dly/60);$('run').textContent='追跡中　'+(T.msg||(T.s<0?'位置を調べています…':(e?T.op.id+'運用　'+e.t.no+'　':'列車は特定できていません　')+['','次は ','まもなく '][T.p]+S[T.s].ja+(e?'（'+hm(e.v)+(opE[opK+(T.p?3-T.p:0)]?.out?' 発':' 着')+(l>1?'・約'+l+'分遅れ':'')+'）':'')+(T.p?'　あと約'+(T.d>=1e3?(T.d/1e3).toFixed(1)+'km':Math.round(T.d/10)*10+'m')+(T.still?'・駅間で停車中':''):'　停車中')+(T.sure?'':'　※'+(T.dir==='o'?'外':'内')+'回りは仮です。動き出すと判定します')))}
+// 測位が途切れたとき：駅の直前なら停まったとみなし、ほかは待つ
+function trkTick(){const T=trk,g=Date.now()-T.last;if(!T.last||T.s<0||g<12e3||T.g===(g/5e3|0))return;T.g=g/5e3|0;if(T.p===2&&T.d<200){T.p=0;T.at=T.h.at(-1).q;T.t0=Date.now();trkShow(Date.now())}else if(g>2e4&&!T.msg){T.msg='位置が届くのを待っています（'+S[T.s].ja+(T.p?'の手前':'')+'）';trkSay()}}
+let wake=null;const awake=()=>{if(trk&&!document.hidden)navigator.wakeLock?.request('screen').then(w=>{if(trk)wake=w;else w.release()}).catch(()=>{})};document.addEventListener('visibilitychange',awake);
+function trkOn(){if(trk)return;const say=m=>{$('run').textContent=m};
+ if(!navigator.geolocation||!isSecureContext){say('この開き方では位置情報を使えません。ファイルを保存して、ChromeやSafariなどのブラウザで開いてください。');return}
+ cfg.play=false;cfg.clk='now';$('kind').value='a';trk={dir:st.dir,sure:false,s:-1,p:1,h:[],n:0,miss:0,dly:0,last:0,op:null,msg:''};cfg.op=null;st.lap=false;sync();opList();trkSay();awake();
+ trk.id=navigator.geolocation.watchPosition(g=>{const c=g.coords;trkFix({t:g.timestamp>1e12?g.timestamp:Date.now(),q:[(c.longitude-139.74)*90420,(c.latitude-35.68)*110950],acc:c.accuracy,v:c.speed>=0&&c.speed!==null?c.speed:null})},
+  e=>{if(!trk)return;if(e.code===1){trkOff();say('位置情報が許可されていません。ブラウザの設定で、このページの位置情報を許可してください。')}else if(!trk.last){trk.msg='位置がまだ取れません。窓の近くで少し待ってください。';trkSay()}},{enableHighAccuracy:true,maximumAge:1000,timeout:2e4})}
+// やめると、追っていた列車をダイヤどおりに走らせる
+function trkOff(){if(!trk)return;navigator.geolocation.clearWatch(trk.id);const k=cfg.op&&cfg.op.key;trk=null;wake?.release();wake=null;cfg.op=null;if(k)pickOp(k);else{sync();opList()}}
 /* ========== 進行 ========== */
 const st={dir:'o',s:ix('渋谷'),p:0,dest:-1,car:5,side:'r'};
 // 運行情報（実車映像の文面）。組A＝21時台の渋谷、組B＝18時台の新橋〜大崎、組C＝19時20分頃の大塚・池袋、組D＝19時29分頃の新大久保、組E＝19時50分頃の品川〜田町（CDEは内回り）
@@ -502,7 +553,7 @@ function pageUI(t){const {L}=pages(),k=L.map(x=>x[0]).join(),i=pageAt(t);if(k!==
 function jump(j){cfg.holdAt=undefined;em('');start=performance.now()-pages().L[j][1]-1;hk=bk=''}
 function svg(html){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 1280 720');e.innerHTML=html;return e}
 function swap(old,html,before){const e=svg(html);stage.insertBefore(e,before||emEl||$('tint'));if(old){old.classList.add('out');stage.insertBefore(old,e.nextSibling);setTimeout(()=>old.remove(),110)}return e}
-function frame(now){if(cfg.op)opTick(now);if(cfg.hold){const t=now-start,x=pages().L[pageAt(t)],a=(cfg.holdAt??=x);if(a[0]!==x[0])start=now-a[1]-(t-a[1]-a[2])%a[2]-1}
+function frame(now){if(trk)trkTick();else if(cfg.op)opTick(now);if(cfg.hold){const t=now-start,x=pages().L[pageAt(t)],a=(cfg.holdAt??=x);if(a[0]!==x[0])start=now-a[1]-(t-a[1]-a[2])%a[2]-1}
  const t=Math.max(0,now-start),f=HL[st.p],lang=f[Math.floor(t/3000)%f.length],ck=clock(),h=[lang,ck,st.s,st.p,st.dest,st.car,st.dir].join();
  if(h!==hk){hk=h;hEl=swap(hEl,header(lang))}
  const b=bodyAt(t),k=[...b,st.s,st.p,st.dest,st.car,st.dir,st.side,st.lap,cfg.info,cfg.run,cfg.ver].join();
@@ -535,21 +586,23 @@ function go(k,a){let {s,p}=st;if(k>0){if(p===0){if(s===st.dest&&a&&st.org!==unde
 let pStart=0;
 function set(o){em(false);const keep=cfg.hold&&pages().L[pgI]?.[0];if(st.p===1&&cfg.info)cfg.base=(cfg.base+Math.floor((performance.now()-start)/24e3))%cfg.it.length;infoK=0;Object.assign(st,o);start=pStart=performance.now();hk=bk='';sync();cfg.holdAt=undefined;if(keep){const j=pages().L.findIndex(x=>x[0]===keep);if(j>0)jump(j)}}
 function sync(){$('dir').value=st.dir;$('st').value=st.s;$('dest').value=st.dest;$('car').value=st.car;$('side').value=st.side;$('info').value=cfg.run||(cfg.info?'info':'');
- document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').textContent=cfg.play?'停止する':'自動で走らせる';$('play').hidden=$('spw').hidden=!!cfg.op;if(!cfg.op)$('run').textContent='運用を選ぶと、その列車がダイヤどおりに走ります。';$('tmw').hidden=cfg.clk!=='fix';$('clk').value=cfg.clk;
+ document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').textContent=cfg.play?'停止する':'自動で走らせる';$('play').hidden=$('spw').hidden=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'追いかけるのをやめる':'GPSで追いかける';if(!cfg.op&&!trk)$('run').textContent='運用を選ぶと、その列車がダイヤどおりに走ります。';$('tmw').hidden=cfg.clk!=='fix';$('clk').value=cfg.clk;
  stage.setAttribute('aria-label','車内LCD：'+['ただいま ','次は ','まもなく '][st.p]+S[st.s].ja);
  $('note').textContent=(st.p===2||st.p===0&&!trOf(S[st.s])&&doorSide(st.s,st.dir)===st.side)&&!PF[S[st.s].ja+(st.dir==='o'?'':'i')]?S[st.s].ja+'（'+(st.dir==='o'?'外':'内')+'回り）のホーム設備は撮影素材がないため、号車とドア側だけを表示しています。':''}
 S.slice().sort((a,b)=>a.no-b.no).forEach(s=>{$('st').add(new Option('JY'+s.no+' '+s.ja,s.i))});
 $('dest').add(new Option('環状運転（○○方面）',-1));['大崎','品川','池袋','上野','東京','田町'].forEach(n=>$('dest').add(new Option(n+'ゆき',ix(n))));
 for(let i=1;i<12;i++)$('car').add(new Option(i+'号車',i));
 const manual=()=>{if(cfg.op)pickOp('')};
-$('dir').onchange=e=>{manual();set({dir:e.target.value})};$('side').onchange=e=>{set({side:e.target.value});if(cfg.op)opK=-1};$('dest').onchange=e=>{manual();set({dest:+e.target.value})};
+['st','dest','tr','kind','clk'].forEach(k=>$(k).addEventListener('change',e=>{const v=e.target.value;trkOff();e.target.value=v},true));$('tm').addEventListener('input',trkOff,true);['prev','next','phase'].forEach(k=>$(k).addEventListener('click',trkOff,true));
+$('gps').onclick=()=>trk?trkOff():trkOn();
+$('dir').onchange=e=>{if(trk){Object.assign(trk,{dir:e.target.value,sure:false,s:-1,op:null,lock:false,a:trk.w?.m,n:0});const f=trk.h.at(-1);if(f)trkFix({...f});else st.dir=e.target.value;return}manual();set({dir:e.target.value})};$('side').onchange=e=>{set({side:e.target.value});if(cfg.op&&!trk)opK=-1};$('dest').onchange=e=>{manual();set({dest:+e.target.value})};
 $('st').onchange=e=>{const s=+e.target.value;if(!(cfg.op&&opSeek(a=>a.s===s&&a.p===0)))set({s})};
-$('op').onchange=e=>pickOp(e.target.value);$('tr').onchange=e=>{const x=+e.target.value,i=opE.findIndex(a=>a.x===x&&a.p===0);opGo(i)};
+$('op').onchange=e=>{const v=e.target.value;if(trk&&v){const o=opsOf(kindNow(),v[0]).find(o=>v[0]+o.id+o.a[0].no===v);Object.assign(trk,{op:o,lock:true,k:''});if(v[0]!==trk.dir)Object.assign(trk,{dir:v[0],sure:false,s:-1});const f=trk.h.at(-1);if(f)trkFix({...f});return}trkOff();pickOp(v)};$('tr').onchange=e=>{const x=+e.target.value,i=opE.findIndex(a=>a.x===x&&a.p===0);opGo(i)};
 $('kind').onchange=()=>{const o=cfg.op;if(!o){opList();return}const d=o.dir,id=o.o.id,L=opsOf(kindNow(),d),n=L.find(q=>q.id===id)||L.find(q=>{const [a,b]=span(q),t=opSec(q);return t>=a&&t<=b})||L[0];pickOp(d+n.id+n.a[0].no)};
 $('op').onfocus=()=>opList();$('car').onchange=e=>set({car:+e.target.value});
 $('hold').onchange=e=>{cfg.hold=e.target.checked;cfg.holdAt=undefined};$('phase').onclick=e=>{const p=e.target.dataset.p;if(p&&!(cfg.op&&opSeek(a=>a.s===st.s&&a.p===+p)))set({p:+p})};
 $('play').onclick=()=>{cfg.play=!cfg.play;st.org=st.s;st.lap=false;start=pStart=performance.now();hk=bk='';sync()};$('prev').onclick=()=>cfg.op?opGo(opK-1):go(-1);$('next').onclick=()=>cfg.op?opGo(opK+1):go(1);
-$('speed').onchange=e=>{cfg.speed=e.target.value;start=pStart=performance.now()};$('info').onchange=e=>{const v=e.target.value;cfg.info=v==='info';cfg.run=v==='info'?'':v;if(!(v&&st.p!==1&&cfg.op&&opSeek(a=>a.p===1)))set(v&&st.p!==1?{p:1}:{})};$('cam').onchange=e=>stage.classList.toggle('cam',e.target.checked);
+$('speed').onchange=e=>{cfg.speed=e.target.value;start=pStart=performance.now()};$('info').onchange=e=>{const v=e.target.value;cfg.info=v==='info';cfg.run=v==='info'?'':v;if(trk){hk=bk='';sync();return}if(!(v&&st.p!==1&&cfg.op&&opSeek(a=>a.p===1)))set(v&&st.p!==1?{p:1}:{})};$('cam').onchange=e=>stage.classList.toggle('cam',e.target.checked);
 $('clk').onchange=e=>{const v=e.target.value;if(v==='fix')setClock(daySec());else cfg.clk=v;opK=-1;opList();sync()};$('tm').oninput=e=>{const [h,m]=e.target.value.split(':').map(Number);if(h>=0&&m>=0){cfg.sec=h*3600+m*60;cfg.t0=performance.now();opK=-1}};
 cfg.ver=0;const II=$('ii'),cur=()=>cfg.it[II.value];
 function editor(n=0){$('iset').value=cfg.set;II.replaceChildren(...cfg.it.map((a,i)=>new Option((i+1)+'件目 '+a.j.split('\n')[0].replace(/[【】]/g,''),i)));II.value=n;fill()}
