@@ -57,14 +57,14 @@ summary{cursor:pointer;font-family:"LUB"}
 <div class="bar"><p id="run" aria-live="polite"></p><div class="row"><button id="gps" aria-pressed="false">乗車中の列車に連動</button><button id="full">全画面</button></div></div>
 <div class="tabs" role="tablist" aria-label="操作"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">運用</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">列車</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">表示</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">設定</button></div>
 <div class="pane" role="tabpanel" id="p0" aria-labelledby="t0">
+ <label class="f long">方向<select id="dir"><option value="o">外回り(時計回り,JY30→JY1)</option><option value="i">内回り(反時計回り,JY1→JY30)</option></select></label>
  <label class="f">ダイヤ<select id="kind"><option value="a">今日</option><option value="w">平日</option><option value="h">土曜・休日</option><option value="s">大みそか（終夜運転）</option></select></label>
  <label class="f">運用<select id="op"></select></label>
  <label class="f">列車番号<select id="tr"></select></label>
- <label class="f">時計<select id="clk"><option value="now">現在時刻</option><option value="fix">指定時刻から</option></select></label>
- <label class="f" id="tmw" hidden>時刻<input type="time" id="tm" value="21:38"></label>
+ <label class="f">時刻<select id="clk"><option value="now">リアルタイム</option><option value="fix">指定時刻から</option></select></label>
+ <label class="f" id="tmw" hidden>指定時刻<input type="time" id="tm" value="21:38"></label>
 </div>
 <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
- <label class="f long">方向<select id="dir"><option value="o">外回り(時計回り,JY30→JY1)</option><option value="i">内回り(反時計回り,JY1→JY30)</option></select></label>
  <label class="f">駅<span class="num" id="stn"><select id="st"></select></span></label>
  <label class="f">行先<select id="dest"></select></label>
  <label class="f">号車<select id="car"></select></label>
@@ -508,9 +508,8 @@ const kindNow=()=>$('kind').value==='a'?today():$('kind').value,opSec=(o,t=daySe
 const span=o=>[o.a[0].n[0]*60-150,o.a.at(-1).n.at(-1)*60+30];
 let opE=[],opK=-1,opLead=24e3;
 const nameAt=(d,k)=>S[posS(d,k)].ja;
-function opList(){const k=kindNow(),cur=cfg.op;$('kind').options[0].text='今日（'+{w:'平日',h:'土曜・休日',s:'大みそか・終夜運転'}[today()]+'）';
- $('op').replaceChildren(new Option('選ばない（手動）',''),...['o','i'].map(d=>{const g=document.createElement('optgroup');g.label=d==='o'?'外回り':'内回り';
-  g.append(...opsOf(k,d).map(o=>{const [a,b]=span(o),z=o.a.at(-1),t=opSec(o);return new Option((t>=a&&t<=b?'●':'　')+o.id+'  '+hm(o.a[0].n[0])+nameAt(d,o.a[0].i)+'→'+hm(z.n.at(-1))+nameAt(d,z.end),d+o.id+o.a[0].no)}));return g}));
+function opList(){const k=kindNow(),cur=cfg.op,d=cur?cur.dir:st.dir;$('kind').options[0].text='今日（'+{w:'平日',h:'土曜・休日',s:'大みそか・終夜運転'}[today()]+'）';
+ $('op').replaceChildren(new Option('選ばない（手動）',''),...opsOf(k,d).map(o=>{const [a,b]=span(o),z=o.a.at(-1),t=opSec(o);return new Option((t>=a&&t<=b?'●':'　')+o.id+'  '+hm(o.a[0].n[0])+nameAt(d,o.a[0].i)+'→'+hm(z.n.at(-1))+nameAt(d,z.end),d+o.id+o.a[0].no)}));
  $('op').value=cur?cur.key:'';$('tr').disabled=!!trk||!cur;$('tr').replaceChildren(...(cur?cur.o.a.map((t,i)=>new Option(t.no+'  '+hm(t.n[0])+nameAt(cur.dir,t.i)+'→'+hm(t.n.at(-1))+nameAt(cur.dir,t.end),i)):[new Option('運用を選ぶと出ます','')]))}
 function pickOp(key){opK=-1;if(!key){cfg.op=null;st.lap=false;opList();sync();return}
  const dir=key[0],o=opsOf(kindNow(),dir).find(o=>dir+o.id+o.a[0].no===key);cfg.op={key,dir,o};cfg.play=false;opE=opEvents(o,dir);
@@ -659,7 +658,7 @@ function go(k,a){let {s,p}=st;if(k>0){if(p===0){if(s===st.dest&&a&&st.org!==unde
  set({s,p});}
 let pStart=0;
 function set(o){em(false);const keep=cfg.hold&&pages().L[pgI]?.[0];if(st.p===1&&cfg.info)cfg.base=(cfg.base+Math.floor((performance.now()-start)/24e3))%cfg.it.length;infoK=0;Object.assign(st,o);start=pStart=performance.now();hk=bk='';sync();cfg.holdAt=undefined;if(keep){const j=pages().L.findIndex(x=>x[0]===keep);if(j>0)jump(j)}}
-function sync(){lockUI();$('dir').value=st.dir;$('st').value=st.s;$('stn').dataset.no=S[st.s].no;$('dest').value=st.dest;$('car').value=st.car;$('side').value=st.side;$('info').value=cfg.run||(cfg.info?'info':'');
+function sync(){lockUI();$('tr').disabled=!!trk||!cfg.op;$('dir').value=st.dir;$('st').value=st.s;$('stn').dataset.no=S[st.s].no;$('dest').value=st.dest;$('car').value=st.car;$('side').value=st.side;$('info').value=cfg.run||(cfg.info?'info':'');
  document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').textContent=cfg.play?'停止する':'自動で走らせる';$('play').hidden=$('spw').hidden=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'連動を解除':'乗車中の列車に連動';if(!cfg.op&&!trk)$('run').textContent=['','次は ','まもなく '][st.p]+S[st.s].ja+(st.p?'':'　停車中')+'\n手動　'+(st.dir==='o'?'外':'内')+'回り';$('tmw').hidden=cfg.clk!=='fix';$('clk').value=cfg.clk;
  stage.setAttribute('aria-label','車内LCD：'+['ただいま ','次は ','まもなく '][st.p]+S[st.s].ja);
  const fig=PF[S[st.s].ja+(st.dir==='o'?'':'i')],see=st.p===2||st.p===0&&doorSide(st.s,st.dir)===st.side;
@@ -673,7 +672,7 @@ const lockUI=()=>document.querySelectorAll('.pane :is(select,input,textarea,butt
 {const tb=[0,1,2,3].map(i=>$('t'+i)),pick=i=>tb.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;$('p'+j).hidden=i!==j});
 tb.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const k={ArrowRight:i+1,ArrowLeft:i+3,Home:0,End:3}[e.key];if(k!==undefined){e.preventDefault();pick(k%4);tb[k%4].focus()}}})}
 $('gps').onclick=()=>trk?trkOff():trkOn();
-$('dir').onchange=e=>{const dir=e.target.value;manual();set({dir})};$('side').onchange=e=>{set({side:e.target.value});if(cfg.op&&!trk)opK=-1};$('dest').onchange=e=>{const dest=+e.target.value;manual();set({dest})};
+$('dir').onchange=e=>{const dir=e.target.value;manual();set({dir});opList()};$('side').onchange=e=>{set({side:e.target.value});if(cfg.op&&!trk)opK=-1};$('dest').onchange=e=>{const dest=+e.target.value;manual();set({dest})};
 $('st').onchange=e=>{const s=+e.target.value;if(!(cfg.op&&opSeek(a=>a.s===s&&a.p===0)))set({s})};
 $('op').onchange=e=>pickOp(e.target.value);$('tr').onchange=e=>{const x=+e.target.value,i=opE.findIndex(a=>a.x===x&&a.p===0);opGo(i)};
 $('kind').onchange=()=>{const o=cfg.op;if(!o){opList();return}const d=o.dir,id=o.o.id,L=opsOf(kindNow(),d),n=L.find(q=>q.id===id)||L.find(q=>{const [a,b]=span(q),t=opSec(q);return t>=a&&t<=b})||L[0];pickOp(d+n.id+n.a[0].no)};
@@ -711,9 +710,7 @@ if(KIT){
  const e=document.createElement('script');e.async=true;e.src='https://use.typekit.net/'+KIT+'.js';e.onerror=()=>p.remove();
  e.onload=()=>{try{Typekit.load({kitId:KIT,scriptTimeout:3000,async:true,active(){document.fonts.addEventListener('loadingdone',done);done()}})}catch{}};document.head.append(e)}
 Promise.all(['LU','LUB','HV','HVB','HVI','FR','LM'].map(f=>document.fonts.load('20px '+f,'渋Aあ')).concat([['SC','现'],['KO','현'],['SCB','优'],['KOB','노']].map(([f,c])=>document.fonts.load('20px '+f,c)))).catch(()=>{}).then(()=>{opList();
- // 開いたとき：いま走っている外回りのうち、新宿にいちばん近い列車
- const c=opsOf(kindNow(),'o').filter(o=>{const [a,b]=span(o),t=opSec(o);return t>=a&&t<=b}).map(o=>{const t=opSec(o),e=opEvents(o,'o').findLast(e=>e.c<=t);return [(e.s+3)%30,o]}).sort((a,b)=>a[0]-b[0])[0];
- if(c)pickOp('o'+c[1].id+c[1].a[0].no);else sync();start=performance.now();opK=-1;requestAnimationFrame(frame)});
+ sync();start=performance.now();opK=-1;requestAnimationFrame(frame)});
 </script>
 </body>
 </html>
