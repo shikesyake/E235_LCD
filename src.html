@@ -553,13 +553,14 @@ function trkFix(f){const T=trk;if(!T)return;T.last=f.t;
  if(gap>45e3)T.s=-1;if(gap>18e4)T.n=0;
  const sg=T.dir==='o'?-1:1,near=200;
  if(T.s<0){if(w.dn<near){T.s=w.n;T.p=still?0:2}else{T.s=ahead(w,T.dir);T.p=1}T.at=f.q;T.t0=f.t;T.b=null}
- // 発車：着いて10秒たっていれば、歩くより速い動き（秒速1.6m超→2m超）が続いた時点。速さの値が無く位置が正確なら30m離れたら。それより早い動きは止まりきる前かもしれないので、位置で長めに見る
- else if(T.p===0){T.go=f.v>1.6?(T.go||0)+1:0;const q=T.sure&&f.t-T.t0>1e4&&(T.go>1&&f.v>2||f.v===null&&f.acc<=15&&far(f.q,T.at)>30&&v>2);if(still)T.at=T.at.map((a,i)=>a+(f.q[i]-a)*.2);else{const d=far(f.q,T.at),c=sg*wrap(w.m-GS[T.s]);if(q||d>Math.max(60,f.acc*1.4)&&(v===null||v>2)&&(T.sure||d>260)&&(c>120||f.t-T.t0>15e3&&(c>40||d>110))){if(f.t-T.t0>15e4)T.wait=true;T.b=T.s;T.go=0;T.s=(T.s+sg+30)%30;T.p=1}}}
+ // 発車：着いて10秒たっていれば、歩くより速い動き（秒速1.6m超→2m超）が続いた時点。測位の間隔が長い端末のため、秒速3.2m超なら1回で決める。速さの値が無く位置が正確なら30m離れたら。それより早い動きは止まりきる前かもしれないので、位置で長めに見る
+ else if(T.p===0){T.go=f.v>1.6?(T.go||0)+1:0;const q=T.sure&&f.t-T.t0>1e4&&(T.go>1&&f.v>2||f.v>3.2&&f.acc<=50||f.v===null&&f.acc<=15&&far(f.q,T.at)>30&&v>2);if(still)T.at=T.at.map((a,i)=>a+(f.q[i]-a)*.2);else{const d=far(f.q,T.at),c=sg*wrap(w.m-GS[T.s]);if(q||d>Math.max(60,f.acc*1.4)&&(v===null||v>2)&&(T.sure||d>260)&&(c>120||f.t-T.t0>15e3&&(c>40||d>110))){if(f.t-T.t0>15e4)T.wait=true;T.b=T.s;T.go=0;T.s=(T.s+sg+30)%30;T.p=1}}}
  // 発車とみたのに同じ駅でまた停まっていれば（ホームを歩いた、停まる位置を直したなど）、元の駅に戻す
  else if(T.b!=null){const c=sg*wrap(w.m-GS[T.b]);if(c>260)T.b=null;else if(still&&c<120&&far(f.q,GEO[T.b])<near){T.s=T.b;T.p=0;T.at=f.q;T.b=null}}
  // 停まるまでは次の駅へ進めない。停車を拾えなかったときだけ、駅を260m過ぎてから進む
  if(T.p){const d=far(f.q,GEO[T.s]),over=sg*wrap(w.m-GS[T.s]);if(still&&d<near){T.p=0;T.at=f.q;T.t0=f.t}else if(over>260){T.s=ahead(w,T.dir);T.p=1}
-  if(T.p===1&&far(f.q,GEO[T.s])<Math.min(250,.45*GL[T.dir==='o'?T.s:(T.s+29)%30]))T.p=2}
+  // まもなく：実車は田町（時速53km）・高輪ゲートウェイ（時速58km）とも約180m手前、田端は約110m手前（5号車）。着くまでの秒数でみて12秒ほど。前後の号車は1両20mでずらす
+  if(T.p===1&&far(f.q,GEO[T.s])+20*(T.dir==='o'?5-st.car:st.car-7)<Math.min(185,v===null?185:Math.max(140,v*12.5),.45*GL[T.dir==='o'?T.s:(T.s+29)%30]))T.p=2}
  T.d=far(f.q,GEO[T.s]);trkShow(f.t)}
 // 位置と時刻がいちばん合う列車。遅れより早着のほうを合いにくく数える
 function trkMatch(T,ms){const x=new Date(ms),t0=x.getHours()*3600+x.getMinutes()*60+x.getSeconds(),a=far(T.q,GEO[(T.s+(T.dir==='o'?1:29))%30]),fr=a/(a+T.d),R=[];
