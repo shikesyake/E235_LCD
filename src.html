@@ -142,7 +142,8 @@ const PF={ // 無印＝外回りを右側の扉で見た配置。v:'l'＝左側�
 高輪ゲートウェイ:{l:[[428,1000,0,'改札口','Gate']],k:[['ev',459],['lx',592],['lu',699],['ev',833],['lx',966]],stem:[[460,0],[593,0],[700,0],[833,0],[966,0]]},
 品川:{l:[[292,973,0,'中央改札・京急線のりかえ口','Central Gate·Keikyū Line Transfer Gate'],[1147,1285,0,'北改札','North Gate']],k:[['nu',328],['ev',434],['nu',621],['nd',806],['cx',940],['eu',1180],['nu',1261]],stem:[[326,0],[432,0],[618,0],[806,0],[940,0],[1180,0],[1259,0]]},
 大崎:{l:[[480,860,0,'北改札口','North Gate'],[864,983,0,'南改札口','South Gate']],k:[['nu',514],['ed',808],['ev',861],['eu',915]],stem:[[514,0],[808,0],[852,0],[871,0],[915,0]]},
-渋谷:{l:[[136,308,0,'ハチ公改札','Hachikō Gate'],[668,973,0,'南改札','South Gate'],[1073,1232,0,'新南改札','New South Gate'],[695,866,1,'中央改札','Central Gate']],k:[['su',169],['su',276],['sd',701],['ced',781],['ev',861],['su',942],['eu',1153]],stem:[[169,0],[276,0],[701,0],[781,1],[861,0],[942,0],[1153,0]]},
+渋谷i:{l:[[63,224,0,'新南改札','New South Gate'],[430,603,0,'中央改札','Central Gate'],[990,1164,0,'ハチ公改札','Hachikō Gate'],[323,630,1,'南改札','South Gate']],k:[['ed',143],['sd',356],['ev',437],['cxu',516],['su',596],['sd',1023],['sd',1130]],stem:[[143,0],[356,1],[437,1],[516,0],[596,1],[1023,0],[1130,0]]},
+渋谷:{l:[[136,308,0,'ハチ公改札','Hachikō Gate'],[668,973,0,'南改札','South Gate'],[1073,1232,0,'新南改札','New South Gate'],[695,866,1,'中央改札','Central Gate']],k:[['su',169],['su',276],['sd',701],['ecd',781],['ev',861],['su',942],['eu',1153]],stem:[[169,0],[276,0],[701,0],[781,1],[861,0],[942,0],[1153,0]]},
 原宿:{l:[[420,554,0,'竹下口','Takeshita Exit'],[880,1187,0,'東口・西口','East Exit·West Exit']],k:[['su',488],['nu',914],['ev',1020],['eu',1153]],stem:[[488,0],[912,0],[1020,0],[1153,0]]},
 代々木:{l:[[482,709,0,'北口','North Exit'],[986,1158,0,'西口・東口','West Exit·East Exit']],k:[['sd',514],['su',674],['sd',1045],['ev',1099]],stem:[[514,0],[674,0],[1045,0],[1099,0]]},
 新宿:{l:[[317,572,0,'東改札・西改札','East Gate·West Gate'],[640,972,1,'中央東改札・中央西改札','Central East Gate·Central West Gate'],[1027,1232,1,'南改札・東南改札','South Gate·South East Gate'],[785,1290,0,'新南改札・甲州街道改札・ミライナタワー改札','New South Gate·Kōshū-Kaidō Gate·Miraina Tower Gate']],k:[['cdn',352],['ev',432],['cd',540],['cdn',673],['su',941],['cu',1100],['ev',1153],['nu',1207],['eu',1262]],stem:[[355,0],[431,0],[543,0],[676,1],[940,1],[1100,1],[1153,1],[1205,1],[1260,0]]}};
@@ -174,18 +175,15 @@ const PX=`有楽町 銀座口・日比谷口|Ginza Exit·Hibiya Exit|D3.3/中央
 駒込i 北口・南口|North Exit·South Exit|U11.4 V11.2 E10.2/東口|East Exit|D4.3 V3.2
 巣鴨 改札口|Gate|C6.2 V8.1 U8.3
 巣鴨i 改札口|Gate|U8.3 V7.4 C6.2
-大塚 北口・南口|North Exit·South Exit|Y3.3 V5.15 D6.2
 池袋 北改札|North Gate|D2.1/中央2改札|Central Gate 2|D2.4/中央1改札・南改札|Central Gate 1·South Gate|D4.3 D7.1 V7.3 Y8.3 D9.35/メトロポリタン口改札|Metropolitan Gate|U11.4
 池袋i メトロポリタン口改札|Metropolitan Gate|U11.4/南改札・中央1改札|South Gate·Central Gate 1|Y10.25 V9.4 D8.3 D7.1 D4.3/中央2改札|Central Gate 2|D2.4/北改札|North Gate|D2.1
 目白 改札口|Gate|V1.1 U1.3 U2.25 E4.2
 目白i 改札口|Gate|E4.2 U2.3 U1.4 V1.1
 高田馬場 早稲田口|Waseda Exit|D2.4 D4.4 V5.2 X6.4/西武新宿線のりかえ口|Seibu Shinjuku Line Transfer Gate|U7.2 U8.4/戸山口|Toyama Exit|D11.4
 高田馬場i 戸山口|Toyama Exit|D11.4/西武新宿線のりかえ口|Seibu Shinjuku Line Transfer Gate|U9.1 U7.3/早稲田口|Waseda Exit|X6.4 V5.35 D5.15 D3.2
-新大久保 出口|Exit|D3.2 D4.3 V5.15
 新宿i 新南改札・甲州街道改札・ミライナタワー改札|New South Gate·Kōshū-Kaidō Gate·Miraina Tower Gate|E11.4/*南改札・東南改札|South Gate·South East Gate|U11.3 V11.1 C10.4/*中央東改札・中央西改札|Central East Gate·Central West Gate|D9.4 X8.1/東改札・西改札|East Gate·West Gate|Y5.25 V4.25 D3.25
 代々木i 西口・東口|West Exit·East Exit|D10.1 V9.25 D8.1/北口|North Exit|D5.1 X3.1
 原宿i 東口・西口|East Exit·West Exit|U9.4 U8.2 E7.15 V6.4/竹下口|Takeshita Exit|D4.25 D2.4
-渋谷i 新南改札|New South Gate|E11.25/南改札|South Gate|D9.25 V8.25 D6.4/*中央改札|Central Gate|C8.1/ハチ公改札|Hachikō Gate|D3.1 D2.1
 恵比寿 西口|West Exit|D2.3 V4.15 X5.3/東口|East Exit|E6.2 U9.2
 恵比寿i 東口|East Exit|U9.2 E6.3/西口|West Exit|X5.3 V4.2 D2.3
 目黒 中央改札口|Central Gate|U5.3 V6.1 C7.4/東急連絡改札口|Tōkyū Transfer Gate|X10.4 D11.4
@@ -193,15 +191,18 @@ const PX=`有楽町 銀座口・日比谷口|Ginza Exit·Hibiya Exit|D3.3/中央
 五反田 中央改札口|Central Gate|D7.2 V8.3 Y10.2/東急池上線のりかえ口|Tōkyū Ikegami Line Transfer Gate|C11.4
 五反田i 東急池上線のりかえ口|Tōkyū Ikegami Line Transfer Gate|C11.4/中央改札口|Central Gate|Y10.2 V8.3 D7.2
 田町i 北改札口|North Gate|U11.1 C9.1/南改札口|South Gate|U6.25 E5.25 V5.1 U4.25`;
+// 両方向が同じホームに着く駅では、外回りと内回りの図は互いに180°回した形になる（渋谷の両方向の実車で確認）
+const ISLE='五反田 目黒 恵比寿 高田馬場 目白 巣鴨 駒込'.split(' ');
+{const t=p=>({est:2,l:p.l.map(([a,b,...q])=>[...(p.v?[a+10,b+10]:[1296-b,1296-a]),...q]),k:p.k.map(([k,x])=>[k,p.v?x+10:1296-x]),stem:p.stem.map(([x,q])=>[p.v?x+10:1296-x,q])});PF.大塚=t(PF.大塚i);PF.新大久保=t(PF.新大久保i);const w={sd:'su',su:'sd'};PF.新大久保.k.forEach(a=>a[0]=w[a[0]]||a[0])}
 PX.split('\n').forEach(q=>{const [n,...v]=q.split(' '),inn=n.endsWith('i'),F=[];
  const G=v.join(' ').split('/').map(g=>{const [j,e,f]=g.split('|'),row=+(j[0]==='*');return {j:j.replace('*',''),e,row,f:f.split(' ').map(t=>{const [c,d]=t.slice(1).split('.'),u=+c-1+(+(d[0]+'.'+(d[1]||0))-.5)/4,a={t:{D:'su',X:'xd',Y:'dx',U:'nu',E:'eu',C:'ecu',V:'ev'}[t[0]],x:63+106.8*(inn?11-u:u),row};F.push(a);return a})}});
  // 近すぎる絵は54ずつ離す
  F.sort((a,b)=>a.x-b.x);for(let k=0;k<60;k++){for(let i=1;i<F.length;i++){const d=54-(F[i].x-F[i-1].x);if(d>0){F[i-1].x-=d/2;F[i].x+=d/2}}F.forEach(a=>a.x=Math.min(1246,Math.max(34,a.x)))}F.forEach(a=>a.x=Math.round(a.x));
  // 名前の札：自分の絵を覆い、となりとぶつからない範囲で、字がつぶれない幅まで広げる
- const l=G.map(g=>{const X=g.f.map(a=>a.x),a=Math.min(...X),b=Math.max(...X);return {g,a,b,p:a-22,q:b+22,w:Math.max(134,b-a+66,.9*25*[...g.j].length+14,.9*7.6*g.e.length+12)}});
+ const l=G.map(g=>{const X=g.f.map(a=>a.x),a=Math.min(...X),b=Math.max(...X);return {g,a,b,p:a-22,q:b+22,w:Math.max(134,b-a+66,.9*25*[...g.j].length+14,.9*9*g.e.length+12)}});
  [0,1].forEach(row=>{const A=l.filter(o=>o.g.row===row).sort((a,b)=>a.a-b.a);for(let i=1;i<A.length;i++)if(A[i].p-A[i-1].q<8){const m=(A[i-1].b+A[i].a)/2;A[i-1].q=m-4;A[i].p=m+4}
   for(let k=0;k<300;k++)A.forEach((o,i)=>{if(o.q-o.p<o.w&&o.p-2>=Math.max(-5,i?A[i-1].q+8:-5))o.p-=2;if(o.q-o.p<o.w&&o.q+2<=Math.min(1285,i<A.length-1?A[i+1].p-8:1285))o.q+=2})});
- PF[n]={est:1,l:l.map(o=>[Math.round(Math.max(-5,o.p)),Math.round(Math.min(1285,o.q)),o.g.row,o.g.j,o.g.e]),k:F.map(a=>[a.t,a.x]),stem:F.map(a=>[a.x,a.row])}});
+ PF[n]={est:1,l:l.map(o=>[Math.round(Math.max(-5,o.p)),Math.round(Math.min(1285,o.q)),o.g.row,o.g.j,o.g.e]),k:F.map(a=>[a.t,a.x,+(inn&&a.t!=='ev'&&ISLE.includes(n.slice(0,-1)))]),stem:F.map(a=>[a.x,a.row])}});
 
 /* ========== 描画の部品 ========== */
 const G='#7cc32f',MK='#a5192e',YE='#fcb92b',BG='#ededf2',HD='#3b3c3e',IK='#1c1c20';
@@ -231,10 +232,10 @@ function header(lang){const s=S[st.s],p=st.p;let o=R(0,0,1280,220,HD)+R(309,8,54
   if(lang==='en')o+=T(19,124,'for',28,'h',{...W,ex:1.15})+T(161,180,d.en,50,'h',{...W,a:'middle',mx:274,k:.9,ex:1.08});
   else{const n=[...d.ja].length;o+=n<4?just(61,245,138,d.ja,62,'r',{...W,k:1.3}):T(153,161,d.ja,62,'r',{...W,k:1.3,a:'middle',mx:262});o+=T(291,205,'ゆき',30,'r',{...W,k:.5,a:'end'})}
  }else{const [a,b]=destOf(st.s).map(j=>S[j]);
-  if(lang==='en')o+=T(17,126,'Bound for',26.5,'h',{...W,ex:1.26,k:.3})+((a.en+b.en).length<11?T(15,166,a.en+'&'+b.en,37,'h',{...W,k:1.3,mx:286,ex:1.26}):T(17,168,a.en+'&',37,'h',{...W,k:1.3,mx:282,ex:1.26})+T(17,207,b.en,37,'h',{...W,k:1.3,mx:282,ex:1.26}));
+  if(lang==='en')o+=T(16,122.5,'Bound for',31,'h',{...W,ex:1.1,k:.3})+((a.en+b.en).length<11?T(15,166,a.en+'&'+b.en,41.5,'h',{...W,k:.9,mx:286,ex:1.1}):T(16,165.5,a.en+'&',41.5,'h',{...W,k:.9,mx:284,ex:1.1})+T(16,207.5,b.en,41.5,'h',{...W,k:.9,mx:284,ex:1.1}));
   else o+=just(26,149,138,a.ja,62,'r',{...W,k:1.3})+Ci(159,137,5.6,W.c)+just(169,290,138,b.ja,62,'r',{...W,k:1.3})+T(289,205,'方面',30,'r',{...W,k:.5,a:'end'})}
  const lab={ja:['ただいま','次は','まもなく'],ka:['ただいま','つぎは','まもなく'],en:['Now stopping at','Next','Arriving at']}[lang][p];
- o+=lang==='en'?T(378,54,lab,42,'h',{...W,k:1.7,ex:1.24}):T(379,52,lab,41.5,'r',{...W,k:.9,ls:lab==='次は'?1:-.5});
+ o+=lang==='en'?T(377,54,lab,48,'h',{...W,k:.9,ex:1.08}):T(379,52,lab,41.5,'r',{...W,k:.9,ls:lab==='次は'?1:-.5});
  o+=s.code?R(369,66,126,153,'#2c2d2f',14):R(374,92,126,127,'#2c2d2f',17);if(s.code)o+=T(437,99,s.code,35,'f',{...W,a:'middle'});
  o+=badge(384,102,106,107,s.no,9.5);
  const X=870;
@@ -361,7 +362,7 @@ function fac(t,x,y,near){ // 中心x・下端/上端基準 y=ホーム内の基�
  else{const k=t[0];g=k==='s'?stairs:k==='n'?st1:k==='e'?escI:null;
   if(t==='cd'||t==='cdn'||t==='cu'){ // 階段＋エスカレーター
    g=(t[0]==='c'&&t[1]==='d'?R(-26,-34,52,40,SB)+[0,1,2,3,4].map(j=>R([-26,-13,-5,3,11][j],[-32,-23,-15,-7,1][j],[11,6.5,6.5,6.5,6.5][j],34,W,1)).join('')+[-1,15.5].map(y=>{const d=`M-16.500 ${y}H-11Q-8 ${y} -5 ${y+2.5}L40 ${y+42}`;return `<path transform="translate(0 -1)" d="${d}" fill="none" stroke="${D}" stroke-width="20" stroke-linecap="round"/><path transform="translate(0 .8)" d="${d}" fill="none" stroke="${W}" stroke-width="13.500" stroke-linecap="round"/>`}).join('')+(t==='cd'?`<path d="M-21.500 16.300H-11.500M-15.500 12.300L-11.500 16.300L-15.500 20.300" stroke="${D}" stroke-width="2.200" fill="none"/>`:''):`<g transform="translate(1 -10)">${thin}</g><g transform="translate(0 14)">${escI}</g>`);if(t!=='cu')g=`<clipPath id="k${x}"><rect x="-34" y="-40" width="60" height="75"/></clipPath><g clip-path="url(#k${x})">${g}</g>`}
-  else if(t==='cx'||t==='lu'||t==='lx')g=`<g transform="scale(${t[1]==='x'?-1:1} 1)"><g transform="translate(0 -7.500)">${st1}</g><g transform="translate(0 14)">${esC(t==='cx')}</g></g>`;
+  else if(t==='cx'||t==='cxu'||t==='lu'||t==='lx')g=`<g transform="scale(${t[1]==='x'&&t!=='cxu'?-1:1} 1)"><g transform="translate(0 -7.500)">${st1}</g><g transform="translate(0 14)">${esC(t[0]==='c')}</g></g>`;
   else if(t==='xd')g=`<clipPath id="k${x}"><rect x="-34" y="-26" width="60" height="45"/></clipPath><g clip-path="url(#k${x})">${R(-4,-21,30,40,SB)+[-14,2].map(y=>{const d=`M-16.500 ${y}H-11Q-8 ${y} -5 ${y+2.5}L40 ${y+42}`;return `<path transform="translate(0 -1)" d="${d}" fill="none" stroke="${D}" stroke-width="20" stroke-linecap="round"/><path transform="translate(0 .8)" d="${d}" fill="none" stroke="${W}" stroke-width="13.500" stroke-linecap="round"/>`}).join('')}<path d="M-21.500 2.800H-11.500M-15.500 -1.200L-11.500 2.800L-15.500 6.800" stroke="${D}" stroke-width="2.200" fill="none"/></g>`;
   else if(t==='dx')g=`<clipPath id="k${x}"><rect x="-34" y="-46" width="57.500" height="79"/></clipPath><g clip-path="url(#k${x})">${R(-23,-34,46.5,67,SB)+[-32,-14.5].map(y=>{const d=`M-17.500 ${y}H-11Q-8 ${y} -5 ${y+2.5}L40 ${y+46}`;return `<path transform="translate(0 -.8)" d="${d}" fill="none" stroke="${D}" stroke-width="20" stroke-linecap="round"/><path transform="translate(0 .8)" d="${d}" fill="none" stroke="${W}" stroke-width="13.500" stroke-linecap="round"/>`}).join('')+P('M-23 -7H-9V-.5H-2V7H5V14.500H12V21.500H19V28.500H24V34H-23Z',D)+[0,1,2,3,4,5].map(j=>R([-23,-9,-2,5,12,19.5][j],[-5,1,8.5,16,23,30][j],[13,6,6,6,6.5,5][j],40,W)).join('')}<path d="M-22.500 -13.700H-12.500M-16.500 -17.700L-12.500 -13.700L-16.500 -9.700" stroke="${D}" stroke-width="2.200" fill="none"/></g>`;
   else if(t==='ecu'||t==='ecd'||t==='mu'||t==='md')g=`<g transform="scale(${t[2]==='u'||t==='mu'?1:-1} 1)"><g transform="translate(0 -14)">${esC(t[0]==='e')}</g>${st2}</g>`;
@@ -380,10 +381,10 @@ function platform(lang,page){const s=S[st.s],near=doorSide(st.s,st.dir)===st.sid
  o.push(`<clipPath id="tc"><rect x="${mark-40}" y="${near?440:274}" width="80" height="${near?40.5:40}"/></clipPath><g clip-path="url(#tc)"><g class="tri" data-d="${near?26:-29}">${P(near?`M${mark-25} 479.500L${mark} 457.500L${mark+25} 479.500Z`:`M${mark-22} 275L${mark} 300L${mark+22} 275Z`,'#e2211f','stroke="#f0d0d4" stroke-width="2"')}</g></g>`);
  // 設備
  const pf=PF[s.ja+(st.dir==='o'?'':'i')];if(pf){const FL=L!==(pf.v==='l'),mx=x=>FL?1280-x:x;const ly=r=>near?(r?403:231):(r?428:482);
-  const ky=t=>near&&pf.l.some(a=>a[2])?({ev:331,ced:334,eu:332}[t]||350):({ev:367,cd:371,dx:371,cdn:371,cu:371,cx:371,lu:371,lx:371,ecu:367,ecd:367,mu:367,md:367,nu:371,nd:371,eu:366,ed:366}[t]||386);
+  const ky=t=>near&&pf.l.some(a=>a[2])?({ev:331,ecd:334,eu:332,ed:332,cxu:333}[t]||350):({ev:367,cd:371,dx:371,cdn:371,cu:371,cx:371,lu:371,lx:371,ecu:367,ecd:367,mu:367,md:367,nu:371,nd:371,eu:366,ed:366}[t]||386);
   pf.stem.forEach(([x,r])=>{const a=near?(r?355:276):380,b=near?(r?403:!pf.l.some(a=>a[2])&&pf.k.some(k=>(k[0][0]==='s'||k[0]==='xd')&&Math.abs(k[1]-x)<12)?368:342):(r?428:482);o.push(R(mx(x)-3.5,a,7,b-a,'#f0f0f6'),R(mx(x)-1.5,a,3,b-a,'#777985'))});
-  pf.l.forEach(([a,b,r,j,e])=>{const x=FL?1280-b:a,w=b-a,y=ly(r),c=x+w/2;o.push(R(x,y,w,45,'#f1e74b',0,'stroke="#cfcf9a" stroke-width="1.500"'),T(c,y+24,j,25.5,'r',{a:'middle',k:.5,mx:w-12}),T(c,y+40,e,14,'hb',{a:'middle',mx:w-10}))});
-  pf.k.forEach(([t,x])=>o.push(FL?`<g transform="translate(1280 0) scale(-1 1)">${fac(t,x,ky(t))}</g>`:fac(t,x,ky(t))))}
+  pf.l.forEach(([a,b,r,j,e])=>{const x=FL?1280-b:a,w=b-a,y=ly(r),c=x+w/2;o.push(R(x,y,w,45,'#f1e74b',0,'stroke="#cfcf9a" stroke-width="1.500"'),T(c,y+24,j,25.5,'r',{a:'middle',k:.5,mx:w-12}),T(c,y+40.5,e,15.4,'hb',{a:'middle',ex:1.1,mx:w-10}))});
+  pf.k.forEach(([t,x,v])=>{const g=v?`<g transform="translate(${2*x} 0) scale(-1 1)">${fac(t,x,ky(t))}</g>`:fac(t,x,ky(t));o.push(FL?`<g transform="translate(1280 0) scale(-1 1)">${g}</g>`:g)})}
  // 下段：ドア案内 ⇔ 乗換
  if(page===1)o.push(R(0,535,1280,185,'#f0f0f6'),botTransfer(s));
  else if(near){o.push(`<linearGradient id="tg" x2="0" y2="1"><stop stop-color="#0f83a4"/><stop offset="1" stop-color="#14688f"/></linearGradient><linearGradient id="wg" x2="0" y2="1"><stop stop-color="#137ca3"/><stop offset=".42" stop-color="#2583a7"/><stop offset=".74" stop-color="#82b4cc"/><stop offset="1" stop-color="#d3e0ea"/></linearGradient><linearGradient id="dg" x2="0" y2="1"><stop stop-color="#f6f5fb"/><stop offset="1" stop-color="#e9e8f0"/></linearGradient><linearGradient id="sg" x2="0" y2="1"><stop stop-color="#7cb4cd"/><stop offset="1" stop-color="#2b7c9c"/></linearGradient><linearGradient id="yg"><stop stop-color="#efd72c"/><stop offset=".4" stop-color="#efd72c" stop-opacity=".5"/><stop offset="1" stop-color="#efd72c" stop-opacity="0"/></linearGradient>`,R(0,535,1280,185,'url(#tg)'),R(188,650,113,38,'url(#sg)'),P('M160 690.500H329.500L347.500 703.500H137.500Z','#f0d828'));
@@ -395,7 +396,7 @@ function platform(lang,page){const s=S[st.s],near=doorSide(st.s,st.dir)===st.sid
   [160,242].forEach((x,q)=>o.push(R(x,549,82,142,'url(#dg)'),R(q?x:x+78,549,4,142,'#f0c92c'),R(q?x+10:x+10,560,62,70,'url(#wg)',5,'stroke="#4a4a52" stroke-width="2.500"')));
   o.push(R(240.5,549,3,142,'#77767c'),Ci(241,625,41,'#f6f4f8'),Ci(241,625,37,'#dc2428'),R(215,618.5,52,13,'#f8f6fa',1.5),T(846,623,'反対側のドアが開きます',60,'r',{w:697,a:'middle',c:'#f6f6fb',k:1.5}),T(826,664,'Doors on the opposite side will open.',36,'h',{w:652,a:'middle',c:'#f6f6fb',k:.5}))}
  return o.join('')}
-const DATE={大崎i:['2015年9月現在','As of September, 2015'],品川i:['2021年12月現在','As of December, 2021',1],高輪ゲートウェイi:['2020年3月現在','As of March, 2020'],浜松町i:['2020年3月現在','As of March, 2020'],大塚i:['2015年9月現在','As of September, 2015'],上野:['2015年9月現在','As of September, 2015'],渋谷:['2024年7月現在','As of July, 2024',1],浜松町:['2015年9月現在','As of September, 2015'],田町:['2015年9月現在','As of September, 2015'],大崎:['2015年9月現在','As of September, 2015'],高輪ゲートウェイ:['2020年3月現在','As of March, 2020'],品川:['2021年12月現在','As of December, 2021',1]};
+const DATE={大崎i:['2015年9月現在','As of September, 2015'],品川i:['2021年12月現在','As of December, 2021',1],高輪ゲートウェイi:['2020年3月現在','As of March, 2020'],浜松町i:['2020年3月現在','As of March, 2020'],渋谷i:['2024年7月現在','As of July, 2024',1],大塚i:['2015年9月現在','As of September, 2015'],上野:['2015年9月現在','As of September, 2015'],渋谷:['2024年7月現在','As of July, 2024',1],浜松町:['2015年9月現在','As of September, 2015'],田町:['2015年9月現在','As of September, 2015'],大崎:['2015年9月現在','As of September, 2015'],高輪ゲートウェイ:['2020年3月現在','As of March, 2020'],品川:['2021年12月現在','As of December, 2021',1]};
 function botTransfer(s){const L=trOf(s)||[],n=L.length;let o='';
  if(n<=4){ // 1段：項目の間を76あけて中央に置く（浜松町・田町・品川・大崎の実車配置）
   const it=L.map(t=>({t,ic:t[0].split(' '),w:0}));it.forEach(a=>a.w=41*a.ic.length+Math.max(mw(a.t[1].replace('|',''),34.5,'r'),mw(a.t[2].replace('|',''),22,'h')*1.03));
@@ -403,14 +404,15 @@ function botTransfer(s){const L=trOf(s)||[],n=L.length;let o='';
   it.forEach((a,k)=>{const q=s.ja==='大崎'?(st.dir==='i'?[167,517,922]:[47,398,630,1037])[k]:x;a.ic.forEach((c,j)=>o+=icon(q+41*j,580,c,37));const tx=q+41*a.ic.length,mxw=(a.w-41*a.ic.length)*f+2;
    o+=T(tx,593,a.t[1].replace('|',''),34.5,'r',{k:.6,mx:mxw})+T(tx,620,a.t[2].replace('|',''),22,'h',{k:.9,mx:mxw+4,ls:.5});x+=(a.w+g)*f})
  }else{ // 渋谷の実車配置（4列×2段）に合わせる
-  const col=Math.ceil(n/2),xs=[126,428,668,906],wide=L[0][1].includes('|');
+  const col=Math.ceil(n/2),ENX=1.1,wide=L[0][1].includes('|');
   if(s.ja==='品川')L.forEach((t,k)=>{const x=[135,494,1002,135,494,798][k],y=555+67*(k>2);o+=icon(x,y-2,t[0],27)+T(x+34,y+7,t[1],27,'r',{k:.5})+T(x+33,y+30.5,t[2],18.5,'h',{k:.7,ex:1.2})});
   else if(wide)L.forEach((t,k)=>{const r=k<3?0:1,c=r?k-3:[0,2,3][k],x=[129,367,676,1009][c],y=550+67*r,ic=t[0].split(' '),tx=x+32*ic.length+1,mx=(r||k?[232,302,326,262][c]:530)-33*ic.length-8;
    ic.forEach((q,j)=>o+=icon(x+32*j,y-2,q,27));o+=T(tx,y+7,t[1].replace('|',''),27,'r',{k:.5,mx})+T(tx,y+30,t[2].replace('|',''),18,'h',{k:.5,mx})});
-  else L.forEach((t,k)=>{const c=k%(col>4?5:col),r=Math.floor(k/(col>4?5:col)),x=col===4?xs[c]:col>4?40+246*c:126+(1100/col)*c,y=560+66*r,ic=t[0].split(' '),mxw=(col>4?246:col===4?[255,200,200,330][c]:1000/col)-36*ic.length-8;
-   ic.forEach((q,j)=>o+=icon(x+32*j,y-2,q,27));const tx=x+32*ic.length+1;
-   o+=T(tx,y+7,t[1].replace('|',''),27,'r',{k:.5,mx:mxw})+T(tx,y+29,t[2].replace('|',''),18,'h',{k:.5,mx:mxw})})}
- const d=DATE[s.ja+(st.dir==='o'?'':'i')];if(d&&(n<=4||s.ja==='上野')){if(d[2])o+=T(1272,672,'※駅改良工事中のため、一部変更になることがあります。',16,'r',{a:'end',k:.3,w:375});o+=T(1276,693,d[0],21,'r',{a:'end',k:.3,ls:1.6})+T(1276,711,d[1],17.5,'h',{a:'end',k:.4,ls:.8})}else if(d){if(d[2])o+=T(1268,679,'※駅改良工事中のため、一部変更になることがあります。',13.5,'r',{a:'end',k:.3});o+=T(1268,699,d[0],19,'r',{a:'end',k:.3})+T(1268,714,d[1],14,'h',{a:'end',k:.3})}
+  else{const C=col>4?5:col,ic=L.map(t=>t[0].split(' ')),jw=L.map(t=>mw(t[1].replace('|',''),27.6,'r')),ew=L.map(t=>mw(t[2].replace('|',''),18.6,'hb')*ENX),cw=[...Array(C)].map((_,c)=>Math.max(0,...L.map((t,k)=>k%C===c?33*ic[k].length+Math.max(jw[k],ew[k]):0)));
+   const sum=cw.reduce((a,b)=>a+b,0),gp=Math.min(54,Math.max(18,(1216-sum)/(C-1))),f=Math.min(1,(1216-gp*(C-1))/sum),x0=648-(sum*f+gp*(C-1))/2;
+   L.forEach((t,k)=>{const c=k%C,r=Math.floor(k/C),x=x0+cw.slice(0,c).reduce((a,b)=>a+b*f+gp,0),y=554.5+64.7*r,tx=x+33*ic[k].length,mx=cw[c]*f-33*ic[k].length+1;
+    ic[k].forEach((q,j)=>o+=icon(x+32*j,y-2,q,27));o+=T(tx,y+7,t[1].replace('|',''),27.6,'r',{k:.5,mx})+T(tx,y+29.5,t[2].replace('|',''),18.6,'hb',{ex:ENX,mx})})}}
+ const d=DATE[s.ja+(st.dir==='o'?'':'i')];if(d){if(d[2])o+=T(1272,672,'※駅改良工事中のため、一部変更になることがあります。',16,'r',{a:'end',k:.3,w:375});o+=T(1276,693,d[0],21,'r',{a:'end',k:.3,ls:1.6})+T(1276,711,d[1],17.5,'h',{a:'end',k:.4,ls:.8})}
  return o}
 /* ========== のりかえ案内（こちら側のドアが開いた直後の全面ページ。渋谷の実車映像から） ========== */
 function transferPage(){let o=R(0,220,1280,500,'#f0f0f6')+R(0,220,1280,42,'#dcdce7')+T(483,253,'のりかえ案内',30,'r',{k:.4})+T(690,252,'Transfer',29,'h',{w:118});
@@ -500,7 +502,7 @@ function pickOp(key){opK=-1;if(!key){cfg.op=null;st.lap=false;opList();sync();re
  const t=opSec(o),[a,b]=span(o);if(t<a||t>b)setClock(o.a[0].n[0]*60-30);opList();opTick(performance.now())}
 function opTick(now){const t=opSec(cfg.op.o);let i=opE.findLastIndex(e=>e.c<=t);if(i<0)i=0;if(i===opK)return;opK=i;const e=opE[i],dw=e.out?(e.out-e.c)*1e3:6e4;
  // 扉が閉まってから発車まで約8秒は全線図
- opLead=Math.max(12e3,dw-8e3);set({dir:cfg.op.dir,s:e.s,p:e.p,dest:e.dest,lap:!!e.out&&e.s===e.dest}); // lap＝行先と同じ駅だが、これから1周する
+ opLead=Math.max(12e3,dw-9.7e3);set({dir:cfg.op.dir,s:e.s,p:e.p,dest:e.dest,lap:!!e.out&&e.s===e.dest}); // lap＝行先と同じ駅だが、これから1周する
  if(!cfg.hold)start=pStart=now-Math.max(0,t-e.c)*1e3;
  $('tr').value=e.x;const fin=!e.out&&e.p===0;
  $('run').textContent=cfg.op.o.id+'運用　'+e.t.no+'　'+['','次は ','まもなく '][e.p]+S[e.s].ja+(fin?'（'+hm(e.v)+' 着・運用終わり）':'（'+hm(e.v)+(e.p&&opE[i+2-e.p+1]===undefined?' 着':' 発')+'）')}
@@ -543,7 +545,7 @@ function trkShow(ms){const T=trk;T.q=T.h.at(-1).q;const k=[T.dir,T.s,T.p].join()
   // いちど決めた列車は、遅れても追い続ける。駅に2分半以上いた（乗り換えたかもしれない）あとだけ、別の列車のほうが続けて合えば替える
   if(!T.lock&&b&&b.c<420){if(!c||T.n<4)c=b;else if(T.wait&&b.o!==T.op&&c.c-b.c>100){if(++T.miss>2){c=b;T.miss=0;T.wait=false}}else T.miss=0}
   T.op=c?c.o:null;T.dly=c?c.d:0;cfg.op=c?{dir:T.dir,o:c.o,key:T.dir+c.o.id+c.o.a[0].no}:null;
-  if(c){opE=c.o.E;opK=c.i}const e=T.e=c?opE[opK]:null;opLead=Math.max(24e3,e&&e.out&&!T.p?(e.out-c.t-8)*1e3:0);
+  if(c){opE=c.o.E;opK=c.i}const e=T.e=c?opE[opK]:null;opLead=Math.max(24e3,e&&e.out&&!T.p?(e.out-c.t-9.7)*1e3:0);
   set({dir:T.dir,s:T.s,p:T.p,dest:e?e.dest:-1,lap:!!(e&&e.out&&e.s===e.dest)});opList();if(e)$('tr').value=e.x}trkSay()}
 function trkSay(){const T=trk,e=T.e,l=Math.round(T.dly/60);$('run').textContent='追跡中　'+(T.msg||(T.s<0?'位置を調べています…':(e?T.op.id+'運用　'+e.t.no+'　':'列車は特定できていません　')+['','次は ','まもなく '][T.p]+S[T.s].ja+(e?'（'+hm(e.v)+(opE[opK+(T.p?3-T.p:0)]?.out?' 発':' 着')+(l>1?'・約'+l+'分遅れ':'')+'）':'')+(T.p?'　あと約'+(T.d>=1e3?(T.d/1e3).toFixed(1)+'km':Math.round(T.d/10)*10+'m')+(T.still?'・駅間で停車中':''):'　停車中')+(T.sure?'':'　※'+(T.dir==='o'?'外':'内')+'回りは仮です。動き出すと判定します')))}
 // 測位が途切れたとき：駅の直前なら停まったとみなし、ほかは待つ
@@ -588,29 +590,30 @@ const p2=n=>String(n).padStart(2,'0'),hm=m=>p2(Math.floor(m/60)%24)+':'+p2(m%60)
 function clock(){return hm(Math.floor(daySec()/60))}
 function setClock(sec){cfg.clk='fix';cfg.sec=(sec%86400+86400)%86400;cfg.t0=performance.now();$('tm').value=clock()}
 // 場面の並び：ヘッダー3秒ごと。停車中は6秒、走行中・到着前は12秒ごとに本体が替わる
+const HEADS=500; // 扉が閉まると、ヘッダーの日英はその0.5秒前を起点に数え直す。全線図は5.5秒で拡大図へ（渋谷の内回り・実車映像）
 const lead=()=>cfg.op?opLead:24e3; // こちら側の扉が開いている間。「のりかえ案内」と「ホーム図」が6秒ずつ交互に出て、扉が閉まると全線図へ移る（品川・大崎・高輪GW・渋谷の実車映像から）
 const HL=[['ja','en'],['ja','en','ka'],['ja','en']];
 function bodyAt(t){const {p}=st;
  if(p===2){const n=trOf(S[st.s])?2:1,k=Math.floor(t/12e3);return ['p',k%n,k]}
  if(p===1&&cfg.run){const k=Math.floor(t/12e3);return ['n',(cfg.run==='sec'?['ps','pe']:['ms','mm'])[k%2],k]}
  if(p===1&&cfg.info){const k=infoK=Math.floor(t/12e3);return ['i',k%2,k]}
- if(p===0&&doorSide(st.s,st.dir)===st.side){if(t<lead()){const k=trOf(S[st.s])?Math.floor(t/6e3):1;return k%2?['p',1,k]:['x',0,k]}t-=lead()}
+ if(p===0&&doorSide(st.s,st.dir)===st.side){if(t<lead()){const k=trOf(S[st.s])?Math.floor(t/6e3):1;return k%2?['p',1,k]:['x',0,k]}t-=lead()-HEADS}
  const k=Math.floor(t/(p?12e3:6e3)),L=[['l','ja'],['z','ja'],['l','en'],['z','en']][k%4];return [...L,k]}
 // いまの状態で順に出るページ。[名前, 開始時刻, 長さ]。最後まで行くと loop の位置から繰り返す
 function pages(){const {p}=st,near=doorSide(st.s,st.dir)===st.side,tr=!!trOf(S[st.s]);
  if(p===2)return {loop:0,L:[['ドア案内',0,12e3],...(tr?[['のりかえ',12e3,12e3]]:[])]};
  if(p===1&&cfg.run)return {loop:0,L:(cfg.run==='sec'?['日本語','英語']:['優先席','マナー']).map((n,i)=>[n,12e3*i,12e3])};
  if(p===1&&cfg.info){const n=cfg.it.length;return {loop:0,L:cfg.it.flatMap((_,i)=>['日','英'].map((l,j)=>[(n>3?`${i+1} ${l}`:(n>1?`${i+1}件目 `:'')+['日本語','英語'][j]),24e3*((i-cfg.base%n+n)%n)+12e3*j,12e3]))}}
- const d=p?12e3:6e3,o=p===0&&near?lead():0;return {loop:o,L:[...(o?tr?[['扉開 のりかえ',0,6e3],['扉開 ホーム図',6e3,lead()-6e3]]:[['扉開 ホーム図',0,lead()]]:[]),...['全体図 日','拡大図 日','全体図 英','拡大図 英'].map((n,i)=>[n,o+d*i,d])]}}
+ const d=p?12e3:6e3,o=p===0&&near?lead():0;return {loop:o,base:o?tr?2:1:0,L:[...(o?tr?[['扉開 のりかえ',0,6e3],['扉開 ホーム図',6e3,lead()-6e3]]:[['扉開 ホーム図',0,lead()]]:[]),...['全体図 日','拡大図 日','全体図 英','拡大図 英'].map((n,i)=>o?[n,o+d*i-(i?HEADS:0),i?d:d-HEADS]:[n,d*i,d])]}}
 let pgK='',pgI=0;
-function pageAt(t){const {loop,L}=pages(),z=L.reduce((a,x)=>Math.max(a,x[1]+x[2]),0),q=t<z?t:loop+(t-loop)%(z-loop);if(L[1]?.[0]==='扉開 ホーム図'&&q<lead())return Math.floor(q/6e3)%2;return Math.max(0,L.findIndex(x=>q>=x[1]&&q<x[1]+x[2]))}
+function pageAt(t){const {loop,L,base}=pages();if(base&&t>=lead())return base+Math.floor((t-lead()+HEADS)/6e3)%4;const z=L.reduce((a,x)=>Math.max(a,x[1]+x[2]),0),q=t<z?t:loop+(t-loop)%(z-loop);if(L[1]?.[0]==='扉開 ホーム図'&&q<lead())return Math.floor(q/6e3)%2;return Math.max(0,L.findIndex(x=>q>=x[1]&&q<x[1]+x[2]))}
 function pageUI(t){const {L}=pages(),k=L.map(x=>x[0]).join(),i=pageAt(t);if(k!==pgK){pgK=k;$('pages').classList.toggle('many',L.length>6);$('pages').replaceChildren(...L.map((x,j)=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>jump(j);return b}));pgI=-1}
  if(i!==pgI){pgI=i;[...$('pages').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}}
 function jump(j){cfg.holdAt=undefined;em('');start=performance.now()-pages().L[j][1]-1;hk=bk=''}
 function svg(html){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 1280 720');e.innerHTML=html;return e}
 function swap(old,html,before){const e=svg(html);stage.insertBefore(e,before||emEl||$('tint'));if(old){old.classList.add('out');stage.insertBefore(old,e.nextSibling);setTimeout(()=>old.remove(),110)}return e}
 function frame(now){if(trk)trkTick();else if(cfg.op)opTick(now);if(cfg.hold){const t=now-start,x=pages().L[pageAt(t)],a=(cfg.holdAt??=x);if(a[0]!==x[0])start=now-a[1]-(t-a[1]-a[2])%a[2]-1}
- const t=Math.max(0,now-start),f=HL[st.p],lang=f[Math.floor(t/3000)%f.length],ck=clock(),h=[lang,ck,st.s,st.p,st.dest,st.car,st.dir].join();
+ const t=Math.max(0,now-start),f=HL[st.p],ht=st.p===0&&doorSide(st.s,st.dir)===st.side&&t>=lead()?t-lead()+HEADS:t,lang=f[Math.floor(ht/3000)%f.length],ck=clock(),h=[lang,ck,st.s,st.p,st.dest,st.car,st.dir].join();
  if(h!==hk){hk=h;hEl=swap(hEl,header(lang))}
  const b=bodyAt(t),k=[...b,st.s,st.p,st.dest,st.car,st.dir,st.side,st.lap,cfg.info,cfg.run,cfg.ver].join();
  if(k!==bk){bk=k;bStart=now;const o=bEl;bEl=swap(o,b[0]==='l'?loop(b[1]):b[0]==='z'?zoomMap(b[1]):b[0]==='i'?info(b[1]):b[0]==='x'?transferPage():b[0]==='n'?notice(b[1]):platform(lang,b[1]));bEl.dataset.k=b[0];
@@ -645,7 +648,7 @@ function sync(){$('dir').value=st.dir;$('st').value=st.s;$('dest').value=st.dest
  document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').textContent=cfg.play?'停止する':'自動で走らせる';$('play').hidden=$('spw').hidden=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'追いかけるのをやめる':'GPSで追いかける';if(!cfg.op&&!trk)$('run').textContent='運用を選ぶと、その列車がダイヤどおりに走ります。';$('tmw').hidden=cfg.clk!=='fix';$('clk').value=cfg.clk;
  stage.setAttribute('aria-label','車内LCD：'+['ただいま ','次は ','まもなく '][st.p]+S[st.s].ja);
  const fig=PF[S[st.s].ja+(st.dir==='o'?'':'i')],see=st.p===2||st.p===0&&doorSide(st.s,st.dir)===st.side;
- $('note').textContent=see&&(!fig||fig.est)?S[st.s].ja+'（'+(st.dir==='o'?'外':'内')+'回り）のホーム設備は、'+(fig?'停車位置の公開情報（号車とドア番号）から置いた目安です。実車の画面では未確認です。':'撮影素材がないため、号車とドア側だけを表示しています。'):''}
+ $('note').textContent=see&&(!fig||fig.est)?S[st.s].ja+'（'+(st.dir==='o'?'外':'内')+'回り）のホーム設備は、'+(fig?fig.est===2?'反対方向の実車映像を180°回して置いたものです。':'停車位置の公開情報（号車とドア番号）から置いた目安です。実車の画面では未確認です。':'撮影素材がないため、号車とドア側だけを表示しています。'):''}
 S.slice().sort((a,b)=>a.no-b.no).forEach(s=>{$('st').add(new Option('JY'+s.no+' '+s.ja,s.i))});
 $('dest').add(new Option('環状運転（○○方面）',-1));['大崎','品川','池袋','上野','東京','田町'].forEach(n=>$('dest').add(new Option(n+'ゆき',ix(n))));
 for(let i=1;i<12;i++)$('car').add(new Option(i+'号車',i));
