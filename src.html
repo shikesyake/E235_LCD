@@ -155,19 +155,20 @@ const PF={ // 無印＝外回りを右側の扉で見た配置。v:'l'＝左側�
 新宿:{l:[[317,572,0,'東改札・西改札','East Gate·West Gate'],[640,972,1,'中央東改札・中央西改札','Central East Gate·Central West Gate'],[1027,1232,1,'南改札・東南改札','South Gate·South East Gate'],[785,1290,0,'新南改札・甲州街道改札・ミライナタワー改札','New South Gate·Kōshū-Kaidō Gate·Miraina Tower Gate']],k:[['cdn',352],['ev',432],['cd',540],['cdn',673],['su',941],['cu',1100],['ev',1153],['nu',1207],['eu',1262]],stem:[[355,0],[431,0],[543,0],[676,1],[940,1],[1100,1],[1153,1],[1205,1],[1260,0]]}};
 
 /* 実車映像がない駅：階段などに近い「号車.ドア番号」（ドアは1号車側から1〜4）から置いた目安。末尾 i＝内回り
-   D下り階段 X下りエスカレーター Y下り階段＋エスカレーター U上り階段 E上りエスカレーター C上り階段＋エスカレーター Vエレベーター。先頭の * はホーム内側の段 */
-const PX=`有楽町 銀座口・日比谷口|Ginza Exit·Hibiya Exit|D3.3/中央口・中央西口|Central Exit·Central West Exit|Y5.4/国際フォーラム口・京橋口|International Forum Exit·Kyōbashi Exit|V6.3 D7.2
-有楽町i 国際フォーラム口・京橋口|International Forum Exit·Kyōbashi Exit|D9.3/中央口・中央西口|Central Exit·Central West Exit|Y9.1 V7.2/銀座口・日比谷口|Ginza Exit·Hibiya Exit|D4.15
-新橋 南改札・汐留地下改札|South Gate·Shiodome Underground Gate|D2.4 X5.1/北改札|North Gate|V5.25 Y6.2
-新橋i 北改札|North Gate|Y8.1 V7.1/南改札・汐留地下改札|South Gate·Shiodome Underground Gate|Y6.1 D3.4
-東京 八重洲南口・丸の内南口|Yaesu South Exit·Marunouchi South Exit|V1.35 D3.15/八重洲中央口・丸の内中央口|Yaesu Central Exit·Marunouchi Central Exit|D5.1 Y8.1/八重洲北口・丸の内北口|Yaesu North Exit·Marunouchi North Exit|V9.15 Y9.3
-東京i 八重洲北口・丸の内北口|Yaesu North Exit·Marunouchi North Exit|D10.3 V9.35/八重洲中央口・丸の内中央口|Yaesu Central Exit·Marunouchi Central Exit|Y8.4 D5.4/八重洲南口・丸の内南口|Yaesu South Exit·Marunouchi South Exit|Y3.4 V2.25
-神田 西口・南口|West Exit·South Exit|V1.1 X3.1 D3.3/東口・北口|East Exit·North Exit|D4.4 V5.25 X6.4
-神田i 東口・北口|East Exit·North Exit|X11.25 V10.25 D9.1/西口・南口|West Exit·South Exit|D6.1 X5.25 V3.25
-秋葉原 中央改札・電気街改札・昭和通り改札|Central Gate·Electric Town Gate·Shōwa-dōri Gate|X4.4 V6.3 X8.1 Y9.2/*中央・総武線5番線|Chūō-Sōbu Line Track 5|E2.4 U4.2 U6.2/*中央・総武線6番線|Chūō-Sōbu Line Track 6|U6.35 U8.3 E10.1
-秋葉原i 中央改札・電気街改札・昭和通り改札|Central Gate·Electric Town Gate·Shōwa-dōri Gate|Y7.3 X6.2 V4.4 X3.1/*中央・総武線6番線|Chūō-Sōbu Line Track 6|E8.2 U6.3 U4.35/*中央・総武線5番線|Chūō-Sōbu Line Track 5|U4.2 U2.3
-御徒町 南口|South Exit|D3.2 V3.4/北口|North Exit|D6.1 V7.1 X8.3
-御徒町i 北口|North Exit|X9.2 V7.2 D6.3/南口|South Exit|V4.1 D3.2
+   D下り階段 X下りエスカレーター Y下り階段＋エスカレーター U上り階段 E上りエスカレーター C上り階段＋エスカレーター Vエレベーター。先頭の * はホーム内側の段
+   末尾 r/l＝坂の高い側。外回りを左の扉から見た時の右/左で、駅の案内板（山手線 出口 のりかえ案内・外回り・2025年3月）から。隣り合うホームの内回りは、同じ改札の設備が同じ向きに並ぶものとして写した */
+const PX=`有楽町 銀座口・日比谷口|Ginza Exit·Hibiya Exit|D3.3l/中央口・中央西口|Central Exit·Central West Exit|V4.25 Y5.4l/国際フォーラム口・京橋口|International Forum Exit·Kyōbashi Exit|V6.3 D7.2r
+有楽町i 国際フォーラム口・京橋口|International Forum Exit·Kyōbashi Exit|D9.3r/中央口・中央西口|Central Exit·Central West Exit|Y9.1l V7.2/銀座口・日比谷口|Ginza Exit·Hibiya Exit|D4.15l
+新橋 南改札・汐留地下改札|South Gate·Shiodome Underground Gate|D2.4r X5.1l/北改札|North Gate|V5.25 Y6.2r
+新橋i 北改札|North Gate|Y8.1r V7.1/南改札・汐留地下改札|South Gate·Shiodome Underground Gate|Y6.1l D3.4r
+東京 八重洲南口・丸の内南口|Yaesu South Exit·Marunouchi South Exit|V1.35 D3.15l/八重洲中央口・丸の内中央口|Yaesu Central Exit·Marunouchi Central Exit|D5.1r Y8.1l/八重洲北口・丸の内北口|Yaesu North Exit·Marunouchi North Exit|V9.15 Y9.3r
+東京i 八重洲北口・丸の内北口|Yaesu North Exit·Marunouchi North Exit|D10.3r V9.35/八重洲中央口・丸の内中央口|Yaesu Central Exit·Marunouchi Central Exit|Y8.4l D5.4r/八重洲南口・丸の内南口|Yaesu South Exit·Marunouchi South Exit|Y3.4l V2.25
+神田 西口・南口|West Exit·South Exit|V1.1 X3.1l D3.3l/東口・北口|East Exit·North Exit|D4.4r V5.25 X6.4l
+神田i 東口・北口|East Exit·North Exit|X11.25l V10.25 D9.1r/西口・南口|West Exit·South Exit|D6.1l X5.25l V3.25
+秋葉原 中央改札・電気街改札・昭和通り改札|Central Gate·Electric Town Gate·Shōwa-dōri Gate|X4.4r V6.3 X8.1l Y9.2l/*中央・総武線5番線|Chūō-Sōbu Line Track 5|E2.4l U4.2l U6.2r/*中央・総武線6番線|Chūō-Sōbu Line Track 6|U6.35l U8.3r E10.1r
+秋葉原i 中央改札・電気街改札・昭和通り改札|Central Gate·Electric Town Gate·Shōwa-dōri Gate|Y7.3l X6.2l V4.4 X3.1r/*中央・総武線6番線|Chūō-Sōbu Line Track 6|E8.2r U6.3r U4.35l/*中央・総武線5番線|Chūō-Sōbu Line Track 5|U4.2r U2.3l
+御徒町 南口|South Exit|D3.2l V3.4/北口|North Exit|D5.4r V7.1 X8.3l
+御徒町i 北口|North Exit|X9.2l V7.2 D6.3r/南口|South Exit|V4.1 D3.2l
 上野i 公園口・パンダ橋口・入谷口・東上野口|Park Gate·Panda Bridge Exit·Iriya Gate·Higashi-Ueno Exit|U11.2 U10.3 V9.3 C7.3/広小路口・正面玄関口・浅草口|Central Gate|X5.4 D3.4/不忍口・山下口|Shinobazu Gate·Yamashita Exit|D2.3
 鶯谷 南口|South Exit|U1.1 V1.2 E2.3/北口|North Exit|D8.2
 鶯谷i 北口|North Exit|D9.2/南口|South Exit|E3.4 V2.2 U2.1
@@ -190,23 +191,23 @@ const PX=`有楽町 銀座口・日比谷口|Ginza Exit·Hibiya Exit|D3.3/中央
 新宿i 新南改札・甲州街道改札・ミライナタワー改札|New South Gate·Kōshū-Kaidō Gate·Miraina Tower Gate|E11.4/*南改札・東南改札|South Gate·South East Gate|U11.3 V11.1 C10.4/*中央東改札・中央西改札|Central East Gate·Central West Gate|D9.4 X8.1/東改札・西改札|East Gate·West Gate|Y5.25 V4.25 D3.25
 代々木i 西口・東口|West Exit·East Exit|D10.1 V9.25 D8.1/北口|North Exit|D5.1 X3.1
 原宿i 東口・西口|East Exit·West Exit|U9.4 U8.2 E7.15 V6.4/竹下口|Takeshita Exit|D4.25 D2.4
-恵比寿 西口|West Exit|D2.3 V4.15 X5.3/東口|East Exit|E6.2 U9.2
-恵比寿i 東口|East Exit|U9.2 E6.3/西口|West Exit|X5.3 V4.2 D2.3
-目黒 中央改札口|Central Gate|U5.3 V6.1 C7.4/東急連絡改札口|Tōkyū Transfer Gate|X10.4 D11.4
-目黒i 東急連絡改札口|Tōkyū Transfer Gate|D11.4 X10.25/中央改札口|Central Gate|C7.3 V5.3 U5.2
+恵比寿 西口|West Exit|D2.3r V4.15 X5.3l/東口|East Exit|E6.2l U9.2r
+恵比寿i 東口|East Exit|U9.2r E6.3l/西口|West Exit|X5.3l V4.2 D2.3r
+目黒 中央改札口|Central Gate|U5.3l V5.4 C7.4r/東急連絡改札口|Tōkyū Transfer Gate|X10.4r D11.4r
+目黒i 東急連絡改札口|Tōkyū Transfer Gate|D11.4r X10.25r/中央改札口|Central Gate|C7.3r V5.3 U5.2l
 田町i 北改札口|North Gate|U11.1 C9.1/南改札口|South Gate|U6.25 E5.25 V5.1 U4.25`;
 // 両方向が同じホームに着く駅では、外回りと内回りの図は互いに180°回した形になる（渋谷の両方向の実車で確認）
 const ISLE='五反田 目黒 恵比寿 高田馬場 目白 巣鴨 駒込'.split(' ');
 {const t=p=>({est:2,l:p.l.map(([a,b,...q])=>[...(p.v?[a+10,b+10]:[1296-b,1296-a]),...q]),k:p.k.map(([k,x,...q])=>[k,p.v?x+10:1296-x,...q]),stem:p.stem.map(([x,q])=>[p.v?x+10:1296-x,q])});PF.大塚=t(PF.大塚i);PF.五反田i=t(PF.五反田);PF.新大久保=t(PF.新大久保i);const w={sd:'su',su:'sd'};PF.新大久保.k.forEach(a=>a[0]=w[a[0]]||a[0])}
-PX.split('\n').forEach(q=>{const [n,...v]=q.split(' '),inn=n.endsWith('i'),F=[];
- const G=v.join(' ').split('/').map(g=>{const [j,e,f]=g.split('|'),row=+(j[0]==='*');return {j:j.replace('*',''),e,row,f:f.split(' ').map(t=>{const [c,d]=t.slice(1).split('.'),u=+c-1+(+(d[0]+'.'+(d[1]||0))-.5)/4,a={t:{D:'su',X:'xd',Y:'dx',U:'nu',E:'eu',C:'ecu',V:'ev'}[t[0]],x:63+106.8*(inn?11-u:u),row};F.push(a);return a})}});
+PX.split('\n').forEach(q=>{const [n,...v]=q.split(' '),inn=n.endsWith('i'),F=[];let B=1;
+ const G=v.join(' ').split('/').map(g=>{const [j,e,f]=g.split('|'),row=+(j[0]==='*');return {j:j.replace('*',''),e,row,f:f.split(' ').map(t=>{const [c,d]=t.slice(1).split('.'),h=t.match(/[rl]$/)?.[0],u=+c-1+(+(d[0]+'.'+(parseInt(d.slice(1))||0))-.5)/4,a={t:{D:'su',X:'xd',Y:'dx',U:'nu',E:'eu',C:'ecu',V:'ev'}[t[0]],x:63+106.8*(inn?11-u:u),row,h,v:+(h?(h==='r')!==('XY'.includes(t[0])!==inn):inn&&t[0]!=='V'&&ISLE.includes(n.slice(0,-1)))};if(h)B=2;F.push(a);return a})}});
  // 近すぎる絵は54ずつ離す
  F.sort((a,b)=>a.x-b.x);for(let k=0;k<60;k++){for(let i=1;i<F.length;i++){const d=54-(F[i].x-F[i-1].x);if(d>0){F[i-1].x-=d/2;F[i].x+=d/2}}F.forEach(a=>a.x=Math.min(1246,Math.max(34,a.x)))}F.forEach(a=>a.x=Math.round(a.x));
  // 名前の札：自分の絵を覆い、となりとぶつからない範囲で、字がつぶれない幅まで広げる
  const l=G.map(g=>{const X=g.f.map(a=>a.x),a=Math.min(...X),b=Math.max(...X);return {g,a,b,p:a-22,q:b+22,w:Math.max(134,b-a+66,.9*25*[...g.j].length+14,.9*9*g.e.length+12)}});
  [0,1].forEach(row=>{const A=l.filter(o=>o.g.row===row).sort((a,b)=>a.a-b.a);for(let i=1;i<A.length;i++)if(A[i].p-A[i-1].q<8){const m=(A[i-1].b+A[i].a)/2;A[i-1].q=m-4;A[i].p=m+4}
   for(let k=0;k<300;k++)A.forEach((o,i)=>{if(o.q-o.p<o.w&&o.p-2>=Math.max(-5,i?A[i-1].q+8:-5))o.p-=2;if(o.q-o.p<o.w&&o.q+2<=Math.min(1285,i<A.length-1?A[i+1].p-8:1285))o.q+=2})});
- PF[n]={est:1,l:l.map(o=>[Math.round(Math.max(-5,o.p)),Math.round(Math.min(1285,o.q)),o.g.row,o.g.j,o.g.e]),k:F.map(a=>[a.t,a.x,+(inn&&a.t!=='ev'&&ISLE.includes(n.slice(0,-1)))]),stem:F.map(a=>[a.x,a.row])}});
+ PF[n]={est:1,b:B>1,l:l.map(o=>[Math.round(Math.max(-5,o.p)),Math.round(Math.min(1285,o.q)),o.g.row,o.g.j,o.g.e]),k:F.map(a=>[a.t,a.x,a.v]),stem:F.map(a=>[a.x,a.row])}});
 
 /* ========== 描画の部品 ========== */
 const G='#7cc32f',MK='#a5192e',YE='#fcb92b',BG='#ededf2',HD='#3b3c3e',IK='#1c1c20';
@@ -561,7 +562,7 @@ function trkShow(ms){const T=trk;T.q=T.h.at(-1).q;const k=[T.dir,T.s,T.p].join()
   T.op=c?c.o:null;T.dly=c?c.d:0;cfg.op=c?{dir:T.dir,o:c.o,key:T.dir+c.o.id+c.o.a[0].no}:null;
   if(c){opE=c.o.E;opK=c.i}const e=T.e=c?opE[opK]:null;opLead=Math.max(24e3,e&&e.out&&!T.p?(e.out-c.t-9.7)*1e3:0);
   set({dir:T.dir,s:T.s,p:T.p,dest:e?e.dest:-1,lap:!!(e&&e.out&&e.s===e.dest)});opList();if(e)$('tr').value=e.x}trkSay()}
-function trkSay(){const T=trk,e=T.e,l=Math.round(T.dly/60);$('run').textContent=T.msg||(T.s<0?'位置を調べています…':['','次は ','まもなく '][T.p]+S[T.s].ja+(T.p?'　あと約'+(T.d>=1e3?(T.d/1e3).toFixed(1)+'km':Math.round(T.d/10)*10+'m')+(T.still?'・駅間で停車中':''):'　停車中')+'\n'+(e?T.op.id+'運用　'+e.t.no+'　'+hm(e.v)+(opE[opK+(T.p?3-T.p:0)]?.out?' 発':' 着')+(l>1?'・約'+l+'分遅れ':''):'列車は特定できていません')+(T.sure?'':'　'+(T.dir==='o'?'外':'内')+'回り（判定中）'))}
+function trkSay(){const T=trk,e=T.e,l=Math.round(T.dly/60);$('run').textContent=T.msg||(T.s<0?'現在地を捕捉中':['','次は ','まもなく '][T.p]+S[T.s].ja+(T.p?'　あと約'+(T.d>=1e3?(T.d/1e3).toFixed(1)+'km':Math.round(T.d/10)*10+'m')+(T.still?'・駅間で停車中':''):'　停車中')+'\n'+(e?T.op.id+'運用　'+e.t.no+'　'+hm(e.v)+(opE[opK+(T.p?3-T.p:0)]?.out?' 発':' 着')+(l>1?'・約'+l+'分遅れ':''):'列車は特定できていません')+(T.sure?'':'　'+(T.dir==='o'?'外':'内')+'回り（判定中）'))}
 // 測位が途切れたとき：駅の直前なら停まったとみなし、ほかは待つ
 function trkTick(){const T=trk,g=Date.now()-T.last;if(!T.last||T.s<0||g<12e3||T.g===(g/5e3|0))return;T.g=g/5e3|0;if(T.p===2&&T.d<200){T.p=0;T.at=T.h.at(-1).q;T.t0=Date.now();trkShow(Date.now())}else if(g>2e4&&!T.msg){T.msg='位置が届くのを待っています（'+S[T.s].ja+(T.p?'の手前':'')+'）';trkSay()}}
 let wake=null;const awake=()=>{if(trk&&!document.hidden)navigator.wakeLock?.request('screen').then(w=>{if(trk)wake=w;else w.release()}).catch(()=>{})};document.addEventListener('visibilitychange',awake);
@@ -662,7 +663,7 @@ function sync(){lockUI();$('dir').value=st.dir;$('st').value=st.s;$('stn').datas
  document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').textContent=cfg.play?'停止する':'自動で走らせる';$('play').hidden=$('spw').hidden=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'追いかけるのをやめる':'GPSで追いかける';if(!cfg.op&&!trk)$('run').textContent=['','次は ','まもなく '][st.p]+S[st.s].ja+(st.p?'':'　停車中')+'\n手動　'+(st.dir==='o'?'外':'内')+'回り';$('tmw').hidden=cfg.clk!=='fix';$('clk').value=cfg.clk;
  stage.setAttribute('aria-label','車内LCD：'+['ただいま ','次は ','まもなく '][st.p]+S[st.s].ja);
  const fig=PF[S[st.s].ja+(st.dir==='o'?'':'i')],see=st.p===2||st.p===0&&doorSide(st.s,st.dir)===st.side;
- $('note').textContent=see&&(!fig||fig.est)?S[st.s].ja+'（'+(st.dir==='o'?'外':'内')+'回り）のホーム設備は、'+(fig?fig.est===2?'反対方向の実車映像を180°回して置いたものです。':'停車位置の公開情報（号車とドア番号）から置いた目安です。実車の画面では未確認です。':'撮影素材がないため、号車とドア側だけを表示しています。'):''}
+ $('note').textContent=see&&(!fig||fig.est)?S[st.s].ja+'（'+(st.dir==='o'?'外':'内')+'回り）のホーム設備は、'+(fig?fig.est===2?'反対方向の実車映像を180°回して置いたものです。':(fig.b?'駅の案内板と':'')+'停車位置の公開情報から置いた目安です。実車の画面では未確認です。':'撮影素材がないため、号車とドア側だけを表示しています。'):''}
 S.slice().sort((a,b)=>a.no-b.no).forEach(s=>{const o=new Option(s.ja,s.i);o.className='num';o.dataset.no=s.no;$('st').add(o)});
 $('dest').add(new Option('環状運転（○○方面）',-1));['大崎','品川','池袋','上野','東京','田町'].forEach(n=>$('dest').add(new Option(n+'ゆき',ix(n))));
 for(let i=1;i<12;i++)$('car').add(new Option(i+'号車',i));
