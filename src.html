@@ -67,9 +67,10 @@ summary{cursor:pointer;font-family:"LUB"}
 <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
  <label class="f">駅<span class="num" id="stn"><select id="st"></select></span></label>
  <label class="f">行先<select id="dest"></select></label>
- <label class="f">号車<select id="car"></select></label>
 </div>
 <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+ <label class="f">号車<select id="car"></select></label>
+ <label class="f">見る扉<select id="side"><option value="r">進行方向 右側</option><option value="l">進行方向 左側</option></select></label>
  <div class="seg" id="phase"><button data-p="0">ただいま</button><button data-p="1">次は</button><button data-p="2">まもなく</button></div>
  <div class="pages"><div id="pages" role="group" aria-label="この状態のページ"></div><label class="chk"><input type="checkbox" id="hold">このページで止める</label></div>
  <div class="row nav"><button id="prev" aria-label="前の場面">‹ 戻る</button><button id="play">自動で走らせる</button><button id="next" aria-label="次の場面">進む ›</button></div>
@@ -78,7 +79,6 @@ summary{cursor:pointer;font-family:"LUB"}
 </div>
 <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
  <label class="f">走行中<select id="info"><option value="">路線図</option><option value="info">運行情報</option><option value="sec">特別警戒のお知らせ</option><option value="mnr">優先席・マナーモード</option></select></label>
- <label class="f">見る扉<select id="side"><option value="r">進行方向 右側</option><option value="l">進行方向 左側</option></select></label>
  <div class="f" role="group" aria-label="異常時">異常時<div class="row"><button id="em" aria-pressed="false">急停車</button><button id="sus" aria-pressed="false">運転見合わせ</button></div></div>
  <label class="chk"><input type="checkbox" id="cam">写真の色味（青紫）に寄せる</label>
  <details><summary>運行情報の文面</summary>
