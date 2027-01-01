@@ -577,7 +577,7 @@ function trkOn(){if(trk)return;const say=m=>{$('run').textContent=m};
 // やめると、追っていた列車をダイヤどおりに走らせる
 function trkOff(){if(!trk)return;navigator.geolocation.clearWatch(trk.id);const k=cfg.op&&cfg.op.key;trk=null;wake?.release();wake=null;cfg.op=null;if(k)pickOp(k);else{sync();opList()}}
 /* ========== 進行 ========== */
-const st={dir:'o',s:ix('渋谷'),p:0,dest:-1,car:5,side:'r'};
+const st={dir:'o',s:ix('大崎'),p:0,dest:-1,car:5,side:'r'};
 // 運行情報（実車映像の文面）。組A＝21時台の渋谷、組B＝18時台の新橋〜大崎、組C＝19時20分頃の大塚・池袋、組D＝19時29分頃の新大久保、組E＝19時50分頃の品川〜田町（CDEは内回り）
 const SETS={a:[{j:'【東北新幹線　お知らせ】\nＪＲ東日本では年末年始期間中の混雑予測を発表しました。「ＪＲＥ　年末年始　混雑予測」で検索し、混雑を避けた旅行計画にお役立てください。',e:['Jōetsu Shinkansen','Inbound and outbound lines','Notice','Notice']}],b:[
 {j:'【湘南新宿ライン　遅延】\n湘南新宿ラインは、高崎線内での線路に支障物の影響で、新宿駅以南の東海道線の一部列車に遅れと運休がでています。',e:['Shōnan-Shinjuku Line','Inbound and outbound lines','Delay','Obstacle on tracks']},
