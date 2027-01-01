@@ -271,9 +271,9 @@ function header(lang){const s=S[st.s],p=st.p;let o=R(0,0,1280,220,HD)+R(308,8,53
  if(lang==='en')o+=T(X-4,192.3,s.en,145.5,'hb',{...W,a:'middle',mx:686,ex:1.055});
  else{const nm=lang==='ka'?s.kana:s.ja,n=[...nm].length;
   if(isKanji(nm)&&n<=4){const w=[0,0,442,617,682][n];o+=just(X-w/2,X+w/2,138,nm,142,'b',{...W,k:-.4,ex:1.014})}
-  else if(lang==='ka'){ // ひらがな：実車の字は1.1倍ほど横に広く、字面の間がほぼ13.5でそろう（東京の写真）
-   cv.font=fontOf('b',142);const g=[...nm].map(c=>{const m=cv.measureText(c);return {c,l:-m.actualBoundingBoxLeft*1.107,w:(m.actualBoundingBoxRight+m.actualBoundingBoxLeft)*1.107}}),e=Math.min(1,690/(g.reduce((a,b)=>a+b.w,0)+13.5*(n-1)));let x=X+1-e*(g.reduce((a,b)=>a+b.w,0)+13.5*(n-1))/2;
-   g.forEach(a=>{o+=T(x-a.l*e,192.5,a.c,142,'b',{...W,k:-.4,ex:1.107*e});x+=(a.w+13.5)*e})}
+  else if(lang==='ka'){ // ひらがな：字面の間がほぼそろう。4文字まで19.6、5文字から14.5（品川・東京の写真）。太らせた線の幅も字面に含める
+   cv.font=fontOf('b',142);const E=1.02,gp=n<5?19.6:14.5,kk=FA.b?Math.max(0,FA.b.d*142-.4):0,g=[...nm].map(c=>{const m=cv.measureText(c),l=-m.actualBoundingBoxLeft-kk/2;return {c,l:l*E,w:(m.actualBoundingBoxRight+kk/2-l)*E}}),W0=g.reduce((a,b)=>a+b.w,0)+gp*(n-1),e=Math.min(1,690/W0);let x=X+1-e*W0/2;
+   g.forEach(a=>{o+=T(x-a.l*e,192.5,a.c,142,'b',{...W,k:-.4,ex:E*e});x+=(a.w+gp)*e})}
   else o+=T(X,189.5,nm,142,'b',{...W,k:-.4,a:'middle',mx:690})}
  const c=clock();
  // 時計・号車は Helvetica Light（渋谷の写真で確認）。Light が無い時は Roman の縁を地の色で削って同じ線幅にする
@@ -289,9 +289,9 @@ function times(){const r=[];let i=st.s,m=0;if(st.p){m=segMin(step(i,-1));r.push(
 const LX=i=>i<15?137+72*i:137+72*(29-i),LY=i=>i<15?530:409.5;
 const LOOPF='のりかえ、待合せ時間は含まれません。電車により多少時間が異なります。',LOOPE='Transfer and waiting times are not included. Times may differ by train.';
 function loop(lang){let o=R(0,220,1280,500,BG);
- o+=`<path fill-rule="evenodd" fill="${G}" d="M106 386H1178A83.5 83.5 0 0 1 1178 553H106A83.5 83.5 0 0 1 106 386ZM96 433.5A27 27 0 0 0 69 460.5V479.5A27 27 0 0 0 96 506.500H1188A27 27 0 0 0 1215 479.5V460.5A27 27 0 0 0 1188 433.5Z"/>`;
+ o+=`<path fill-rule="evenodd" fill="${G}" d="M93.200 385.600H1189.200A72 72 0 0 1 1261.200 457.600V482A72 72 0 0 1 1189.200 554H93.200A72 72 0 0 1 21.200 482V457.600A72 72 0 0 1 93.200 385.600ZM92.800 432.800A24 24 0 0 0 68.800 456.800V482.800A24 24 0 0 0 92.800 506.800H1190.300A24 24 0 0 0 1214.300 482.800V456.800A24 24 0 0 0 1190.300 432.800Z"/>`;
  const q=st.dir==='o'?1:-1;
- o+=`<path d="M20 ${470}L45.500 ${470-11*q}L71 470M1213 471L1238.500 ${471+11*q}L1264 471" fill="none" stroke="${BG}" stroke-width="4"/>`;
+ o+=`<path d="M18 ${471.5}L45 ${470.5-10.5*q}L72 471.500M1211 469L1238.300 ${470+10.5*q}L1265 469" fill="none" stroke="${BG}" stroke-width="5"/>`;
  const t=times(),tm=new Map(t.map(a=>[a.i,a.m])),last=t.length?t[t.length-1].i:-1;
  // 段ごとの最後の数字に（分）
  const unit=new Set();['a','b'].forEach((_,row)=>{const l=t.filter(a=>(a.i<15)===!row);if(l.length)unit.add(l[l.length-1].i)});
@@ -303,8 +303,8 @@ function loop(lang){let o=R(0,220,1280,500,BG);
    if(s.ja==='高輪ゲートウェイ')o+=T(x-22,582,'Takanawa',27,f,{k,a:'end',rot:-60})+T(x+15,568,'Gateway',27,f,{k,a:'end',rot:-60});
    else{const w=mw(s.en,z,f),m=i<15?166:160,sx=w>m?m/w:1;o+=`<g transform="translate(${i<15?x+11:x+11} ${i<15?567:380}) rotate(-60) scale(${sx.toFixed(3)} 1)">${T(0,0,s.en,z,f,{k,a:i<15?'end':''})}</g>`}}
   else{const f=B?'b':'r',k=B?1.1:.75,z=32.5,V=31.6;
-   if(s.ja==='高輪ゲートウェイ'){o+=[...'高輪'].map((c,j)=>`<g transform="translate(${x+16} ${579+22*j}) scale(1 .74)">${T(0,12,c,31,f,{k,a:'middle'})}</g>`).join('');
-    o+=[...'ゲートウェイ'].map((c,j)=>c==='ー'?`<path d="M${x-15} ${582+21*j}v15" stroke="${IK}" stroke-width="3"/>`:`<g transform="translate(${x-15+(c==='ェ'?2:0)} ${589+20.6*j}) scale(1 .86)">${T(0,10,c,27,f,{k,a:'middle'})}</g>`).join('')}
+   if(s.ja==='高輪ゲートウェイ'){o+=[...'高輪'].map((c,j)=>`<g transform="translate(${x+16} ${579+21.4*j}) scale(1 .74)">${T(0,12,c,31,f,{k,a:'middle'})}</g>`).join('');
+    o+=[...'ゲートウェイ'].map((c,j)=>c==='ー'?`<path d="M${x-15.5} ${583.3-.2+17.5*j/1}v17.5" stroke="${IK}" stroke-width="3.400"/>`:`<g transform="translate(${x-15.7+(c==='ェ'?2:0)} ${[590.3,0,634,655.5,673.4,695.3][j]}) scale(1.15 .88)">${T(0,10,c,27,f,{k,a:'middle'})}</g>`).join('')}
    else{const a=[...s.ja];a.forEach((c,j)=>{const yc=i<15?584+V*j:357-V*(a.length-1-j);o+=T(x,yc+12.2,c,z,f,{k,a:'middle'})})}}});
  const x=LX(st.s),y=LY(st.s),dirX=(st.s<15)===(st.dir==='o')?-1:1;
  if(st.p===0){const d=dirX;o+=P(`M${x+39*d} ${y}L${x+28.6*d} ${y-31}H${x-38.3*d}V${y+31}H${x+28.6*d}Z`,BG)+`<g class="pulse" data-x="${x}" data-y="${y}" data-m=".785" data-w="0">${P(`M${34.5*d} 0L${25.5*d} -27.800H${-33.3*d}V27.800H${25.5*d}Z`,MK)}</g>`+Ci(x,y,10.5,'#fafaff')}
