@@ -10,6 +10,8 @@ src=open('src.html',encoding='utf8').read()
 src=src.replace('/*OPS*/null',open('ops.json',encoding='utf8').read())   # 全運用（平日・土休日・年末年始）
 txt=set(re.sub(r'<style>.*?</style>','',src,flags=re.S))|set(map(chr,range(32,127)))|set('āīūēōĀĪŪĒŌ')
 kana=set(map(chr,range(0x3041,0x30ff)))
+import json
+src=src.replace("/*CHARS*/''",json.dumps(''.join(sorted(c for c in txt|kana if ord(c)>0x2ff)),ensure_ascii=False))   # Adobe Fonts に先に頼む字
 full=set()
 for a in range(0x88,0x99):   # JIS第1水準＋記号・全角英数（運行情報の自由入力用）
     for b in range(0x40,0xfd):

@@ -29,7 +29,7 @@ legend{padding:0;font-family:"LUB";font-size:14px;margin-bottom:8px}
 .src{color:var(--sub);font-size:13px;margin:18px 0 0}
 .wide{grid-column:1/-1}.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:0 28px}.ops legend{grid-column:1/-1}#gpsw,#run{grid-column:1/-1}#gpsw{margin-bottom:10px}#run{margin:4px 0 0;font-size:15px;min-height:1.6em}[hidden]{display:none!important}
 label.f{display:grid;grid-template-columns:5.2em 1fr;align-items:center;gap:8px;margin-bottom:8px;color:var(--sub)}
-select,input[type=time],input[type=text],textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;min-height:40px;padding:6px 8px;width:100%;min-width:0}
+select,input[type=time],input[type=text],#kit,textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;min-height:40px;padding:6px 8px;width:100%;min-width:0}
 input,select,textarea{font-size:16px}
 textarea{min-height:120px;resize:vertical}
 button{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;min-height:40px;padding:6px 13px;cursor:pointer;white-space:nowrap}
@@ -76,6 +76,8 @@ summary{cursor:pointer;font-family:"LUB"}
   <label class="f">走行中<select id="info"><option value="">路線図</option><option value="info">運行情報</option><option value="sec">特別警戒のお知らせ</option><option value="mnr">優先席・マナーモード</option></select></label>
   <label class="chk"><input type="checkbox" id="cam">写真の色味（青紫）に寄せる</label>
   <label class="f">見る扉<select id="side"><option value="r">進行方向 右側</option><option value="l">進行方向 左側</option></select></label>
+ <label class="f">Adobe Fonts<input id="kit" placeholder="プロジェクトID" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <p id="kits" aria-live="polite"></p>
  </fieldset>
 </div>
 <details><summary>運行情報の文面</summary>
@@ -208,11 +210,16 @@ PX.split('\n').forEach(q=>{const [n,...v]=q.split(' '),inn=n.endsWith('i'),F=[];
 const G='#7cc32f',MK='#a5192e',YE='#fcb92b',BG='#ededf2',HD='#3b3c3e',IK='#1c1c20';
 const cv=document.createElement('canvas').getContext('2d');
 const FF={r:'LU',b:'LUB',h:'HV',hb:'HVB',hi:'HVI',f:'FR',m:'LM',sc:'SC',ko:'KO',scb:'SCB',kob:'KOB'};
+/* Adobe Fonts（契約者本人のWebプロジェクトから配信）。内蔵はできないため、プロジェクトIDがある時だけ読み込み、無い字や読めない環境では内蔵の代用書体になる */
+const KIT=''; // ここにプロジェクトIDを書くと、毎回その書体で開く
+const CHARS=/*CHARS*/'',ASCII=String.fromCharCode(...Array(94).keys()).replace(/[^]/g,(c,i)=>String.fromCharCode(33+i))+'āīūēōĀĪŪĒŌ';
+const AD={jp:'a-otf-ud-shin-go-pr6n',en:'helvetica-lt-pro'},FA={}; // FA[役割]={css,stem差}
+const fontOf=(f,z)=>FA[f]?`${FA[f].st} ${FA[f].w} ${z}px "${FA[f].n}",${FF[f]}`:`${z}px ${FF[f]}`;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const mw=(s,z,f)=>{cv.font=`${z}px ${FF[f]}`;return cv.measureText(s).width};
+const mw=(s,z,f)=>{cv.font=fontOf(f,z);return cv.measureText(s).width};
 // o: a(揃え) w(この幅に合わせる) mx(最大幅) k(太らせ) c(色) ls(字間)
 function T(x,y,s,z,f,o={}){let w=mw(s,z,f)+(o.ls||0)*([...s].length-1),sx=1;if(o.ex){w*=1;sx=o.ex;if(o.mx&&w*sx>o.mx)sx=o.mx/w}else if(o.w)sx=o.w/w;else if(o.mx&&w>o.mx)sx=o.mx/w;
- const c=o.c||IK;return `<text transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" font-family="${FF[f]}" font-size="${z}" fill="${c}"${o.a?` text-anchor="${o.a}"`:''}${o.k?` stroke="${c}" stroke-width="${o.k}" stroke-linejoin="round"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${esc(s)}</text>`}
+ const c=o.c||IK,A=FA[f],k=A?Math.max(0,(o.k||0)+A.d*z):o.k;return `<text transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" font-family="${A?`'${A.n}',`:''}${FF[f]}"${A?` font-weight="${A.w}" font-style="${A.st}"`:''} font-size="${z}" fill="${c}"${o.a?` text-anchor="${o.a}"`:''}${k?` stroke="${c}" stroke-width="${+k.toFixed(2)}" stroke-linejoin="round"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${esc(s)}</text>`}
 const R=(x,y,w,h,c,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}" ${e}/>`;
 const Ci=(x,y,r,c,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`;
 const P=(d,c,e='')=>`<path d="${d}" fill="${c}" ${e}/>`;
@@ -678,6 +685,26 @@ function emergency(){const Y='#dfba32',I='#cfa92e',K='#0c0b08',t=(x,y,s,z,w)=>T(
  +T(150,228,'急停車します！',152,'b',{w:1040,k:8,c:'#d0101b'})+t(203,381,'お近くの手すりや吊り革に',74,874)+t(326,460,'おつかまりください。',74,722)+t(297,596,'走行中安全確保のためやむを得ず急停車',39,686)+t(299,641,'することがありますのでご注意下さい。',39,686)}
 let emEl,emK='';function em(k){if(emK===(k||''))return;if(emEl)emEl.remove();emEl=null;emK=k||'';if(k){emEl=svg(k==='em'?emergency():suspended());stage.insertBefore(emEl,$('tint'))}['em','sus'].forEach(b=>$(b).setAttribute('aria-pressed',emK===b))}
 ['em','sus'].forEach(b=>$(b).onclick=()=>em(emK===b?'':b));
+// 縦線の太さ（1em あたり）。日本語は「十」の縦画、欧文は「l」で測る
+function stem(font,ch){const c=document.createElement('canvas');c.width=c.height=400;const x=c.getContext('2d',{willReadFrequently:true});x.font=font;x.fillText(ch,60,280);const d=x.getImageData(0,ch==='十'?165:200,400,1).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i];return n/255/200}
+function fitFonts(){const all=[...document.fonts].filter(a=>a.status==='loaded'),face=(n,ok,to)=>all.filter(a=>a.family.replace(/["']/g,'')===n).map(a=>({w:parseInt(a.weight)||400,i:a.style!=='normal'})).filter(ok).sort((a,b)=>Math.abs(a.w-to)-Math.abs(b.w-to))[0];
+ // 実車に合わせた太さ（代用書体＋太らせ）を保つよう、書体ごとの線の太さの差を補う。極端に細い字しか無い役割は内蔵のまま
+ const R={r:[AD.jp,a=>!a.i&&a.w<=500,300],b:[AD.jp,a=>!a.i&&a.w>=400,500],h:[AD.en,a=>!a.i&&a.w<=500,300],hb:[AD.en,a=>!a.i&&a.w>=600,700],hi:[AD.en,a=>a.i&&a.w<=500,300]};let n=0;
+ for(const f in R){const [nm,ok,to]=R[f],a=face(nm,ok,to);delete FA[f];if(!a)continue;n++;const st=a.i?'italic':'normal',ch=nm===AD.jp?'十':'l';FA[f]={n:nm,w:a.w,st,d:f==='hi'?0:stem(`200px ${FF[f]}`,ch)-stem(`${st} ${a.w} 200px "${nm}",${FF[f]}`,ch)}}
+ hk=bk='';return n}
+const kitSay=m=>$('kits').textContent=m;let kitT;
+function kitLoad(id){if(document.querySelector('script[data-kit]')){if(id!==kitLoad.id)kitSay('次に開いたときから切り替わります。');return}if(!id)return;kitLoad.id=id;kitSay('読み込んでいます…');
+ // 使う字と太さを先に全部そろえる（日本語は画面に出た字だけが配信されるため）
+ const p=document.createElement('div');p.setAttribute('aria-hidden','true');p.style.cssText='position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden';
+ p.innerHTML=[300,400,500].map(w=>`<p style="font:${w} 10px '${AD.jp}'">十0123456789'&amp;${esc(CHARS)}</p>`).join('')+['300','400','700','italic 300','italic 400'].map(w=>`<p style="font:${w} 10px '${AD.en}'">${esc(ASCII)}</p>`).join('');document.body.append(p);
+ const done=()=>{clearTimeout(kitT);kitT=setTimeout(()=>{const n=fitFonts();kitSay(n?'Adobe Fontsで表示中'+(FA.r?'':'（UD新ゴなし）')+(FA.h?'':'（Helveticaなし）'):'プロジェクトにUD新ゴ・Helvetica LT Proが見つかりません。')},150)};
+ document.fonts.addEventListener('loadingdone',()=>{if(kitLoad.ok)done()});
+ const e=document.createElement('script');e.dataset.kit=id;e.async=true;e.src='https://use.typekit.net/'+id+'.js';
+ const bad=()=>kitSay('読み込めませんでした。IDと通信を確認してください（内蔵の書体で表示しています）。');e.onerror=()=>{e.remove();p.remove();bad()};
+ e.onload=()=>{try{Typekit.load({kitId:id,scriptTimeout:3000,async:true,active(){kitLoad.ok=1;done()},inactive:bad})}catch{bad()}};document.head.append(e)}
+{const key='e235-kit',get=()=>{try{return localStorage.getItem(key)||''}catch{return ''}};$('kit').value=get()||KIT;
+ // 埋め込みコードをそのまま貼っても、IDだけを取り出す
+ $('kit').onchange=()=>{const v=$('kit').value.trim(),m=v.match(/typekit\.net\/([a-z0-9]{5,10})/)||v.match(/kitId\W+([a-z0-9]{5,10})/)||v.match(/^([a-z0-9]{5,10})$/);if(v&&!m)return kitSay('プロジェクトIDは英数字7文字ほどの文字列です。');const id=m?m[1]:'';$('kit').value=id;try{id?localStorage.setItem(key,id):localStorage.removeItem(key)}catch{}kitLoad(id)};kitLoad($('kit').value)}
 Promise.all(['LU','LUB','HV','HVB','HVI','FR','LM'].map(f=>document.fonts.load('20px '+f,'渋Aあ')).concat([['SC','现'],['KO','현'],['SCB','优'],['KOB','노']].map(([f,c])=>document.fonts.load('20px '+f,c)))).catch(()=>{}).then(()=>{opList();
  // 開いたとき：いま走っている外回りのうち、新宿にいちばん近い列車
  const c=opsOf(kindNow(),'o').filter(o=>{const [a,b]=span(o),t=opSec(o);return t>=a&&t<=b}).map(o=>{const t=opSec(o),e=opEvents(o,'o').findLast(e=>e.c<=t);return [(e.s+3)%30,o]}).sort((a,b)=>a[0]-b[0])[0];
