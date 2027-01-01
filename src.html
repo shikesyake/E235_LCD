@@ -47,7 +47,7 @@ button[aria-pressed=true],button[aria-pressed=true]:hover{background:#37383b;bor
 .chk input{width:18px;height:18px;accent-color:var(--green)}
 #note{color:var(--sub);font-size:13px;margin:12px 0 0}
 details{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
-summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}#p3>.chk:first-child{margin-top:0}
+summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px;margin-top:10px}
 </style>
 </head>
@@ -55,7 +55,7 @@ summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}#
 <main>
 <div id="stage" role="img" aria-label="車内LCD"><div id="tint"></div></div>
 <div class="bar"><p id="run" aria-live="polite"></p><div class="row"><button id="gps" aria-pressed="false">乗車中の列車に連動</button><button id="full">全画面</button></div></div>
-<div class="tabs" role="tablist" aria-label="操作"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">運用</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">列車</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">表示</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">設定</button></div>
+<div class="tabs" role="tablist" aria-label="操作"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">運用</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">列車</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">表示</button></div>
 <div class="pane" role="tabpanel" id="p0" aria-labelledby="t0">
  <label class="f long">方向<select id="dir"><option value="o">外回り(時計回り,JY30→JY1)</option><option value="i">内回り(反時計回り,JY1→JY30)</option></select></label>
  <label class="f">ダイヤ<select id="kind"><option value="a">今日</option><option value="w">平日</option><option value="h">土曜・休日</option><option value="s">大みそか（終夜運転）</option></select></label>
@@ -63,6 +63,7 @@ summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}#
  <label class="f">列車番号<select id="tr"></select></label>
  <label class="f">時刻<select id="clk"><option value="now">リアルタイム</option><option value="fix">指定時刻から</option></select></label>
  <label class="f" id="tmw" hidden>指定時刻<input type="time" id="tm" value="21:38"></label>
+ <p class="src">運用と時刻はJR東日本の時刻表（2027年1月号・12月31日取得）から。到着と「まもなく」の秒は目安。</p>
 </div>
 <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
  <label class="f">駅<span class="num" id="stn"><select id="st"></select></span></label>
@@ -77,18 +78,15 @@ summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}#
  <label class="f" id="spw" style="margin-top:8px">進み方<select id="speed"><option value="fast">短縮（1駅 約60秒）</option><option value="real">実際の所要時間</option></select></label>
  <p id="note" aria-live="polite"></p>
  <details id="ext"><summary>特別な画面</summary>
-  <label class="f">走行中<select id="info"><option value="">路線図</option><option value="info">運行情報</option><option value="sec">特別警戒のお知らせ</option><option value="mnr">優先席・マナーモード</option></select></label>
   <div class="f" role="group" aria-label="異常時">異常時<div class="row"><button id="em" aria-pressed="false">急停車</button><button id="sus" aria-pressed="false">運転見合わせ</button></div></div>
+  <label class="f">走行中<select id="info"><option value="">路線図</option><option value="info">運行情報</option><option value="sec">特別警戒のお知らせ</option><option value="mnr">優先席・マナーモード</option></select></label>
+  <label class="chk"><input type="checkbox" id="cam">写真の色味（青紫）に寄せる</label>
  </details>
-</div>
-<div class="pane" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
- <label class="chk"><input type="checkbox" id="cam">写真の色味（青紫）に寄せる</label>
  <details><summary>運行情報の文面</summary>
   <div class="two"><label class="f">文面の組<select id="iset"><option value="b">運転見合わせ・遅延（8件）</option><option value="a">年末年始のお知らせ（1件）</option><option value="c">強風などの遅延（3件）</option><option value="d">新幹線遅延・直通運転中止（2件）</option><option value="e">快速遅延・一部運休（3件）</option></select></label><label class="f">編集する<select id="ii"></select></label></div>
   <div class="two"><div><label for="ij">日本語（1行目が見出し）</label><textarea id="ij"></textarea></div>
   <div><label class="f">Line<input type="text" id="e0"></label><label class="f">Direction<input type="text" id="e1"></label><label class="f">Status<input type="text" id="e2"></label><label class="f">Cause<input type="text" id="e3"></label></div></div>
  </details>
- <p class="src">運用と時刻はJR東日本の時刻表（2027年1月号・12月31日取得）から。到着と「まもなく」の秒は目安。</p>
 </div>
 <p class="src foot">個人が作った非公式の再現で、JR東日本とは関係ありません。</p>
 </main>
@@ -673,8 +671,8 @@ for(let i=1;i<12;i++)$('car').add(new Option(i+'号車',i));
 const manual=()=>{if(cfg.op)pickOp('')};
 // 追跡中は位置で決まるので、号車と見る扉だけを選べるようにする
 const lockUI=()=>document.querySelectorAll('.pane :is(select,input,textarea,button):not(#car,#side)').forEach(e=>e.disabled=!!trk);
-{const tb=[0,1,2,3].map(i=>$('t'+i)),pick=i=>tb.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;$('p'+j).hidden=i!==j});
-tb.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const k={ArrowRight:i+1,ArrowLeft:i+3,Home:0,End:3}[e.key];if(k!==undefined){e.preventDefault();pick(k%4);tb[k%4].focus()}}})}
+{const tb=[0,1,2].map(i=>$('t'+i)),pick=i=>tb.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;$('p'+j).hidden=i!==j});
+tb.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const k={ArrowRight:i+1,ArrowLeft:i+2,Home:0,End:2}[e.key];if(k!==undefined){e.preventDefault();pick(k%3);tb[k%3].focus()}}})}
 $('gps').onclick=()=>trk?trkOff():trkOn();
 $('dir').onchange=e=>{const dir=e.target.value;manual();set({dir});opList()};$('side').onchange=e=>{set({side:e.target.value});if(cfg.op&&!trk)opK=-1};$('dest').onchange=e=>{const dest=+e.target.value;manual();set({dest})};
 $('st').onchange=e=>{const s=+e.target.value;if(!(cfg.op&&opSeek(a=>a.s===s&&a.p===0)))set({s})};
