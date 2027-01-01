@@ -209,17 +209,20 @@ PX.split('\n').forEach(q=>{const [n,...v]=q.split(' '),inn=n.endsWith('i'),F=[];
 /* ========== 描画の部品 ========== */
 const G='#7cc32f',MK='#a5192e',YE='#fcb92b',BG='#ededf2',HD='#3b3c3e',IK='#1c1c20';
 const cv=document.createElement('canvas').getContext('2d');
-const FF={r:'LU',b:'LUB',h:'HV',hb:'HVB',hi:'HVI',f:'FR',m:'LM',sc:'SC',ko:'KO',scb:'SCB',kob:'KOB'};
+const FF={r:'LU',b:'LUB',h:'HV',ht:'HV',hb:'HVB',hi:'HVI',f:'FR',m:'LM',sc:'SC',ko:'KO',scb:'SCB',kob:'KOB'};
 /* Adobe Fonts（契約者本人のWebプロジェクトから配信）。内蔵はできないため、プロジェクトIDがある時だけ読み込み、無い字や読めない環境では内蔵の代用書体になる */
-const KIT=''; // ここにプロジェクトIDを書くと、毎回その書体で開く
+const KIT='qdw6xze'; // 最初から使うプロジェクトID（空白区切りで複数可。日本語は専用のプロジェクトになるため）
 const CHARS=/*CHARS*/'',ASCII=String.fromCharCode(...Array(94).keys()).replace(/[^]/g,(c,i)=>String.fromCharCode(33+i))+'āīūēōĀĪŪĒŌ';
-const AD={jp:'a-otf-ud-shin-go-pr6n',en:'helvetica-lt-pro'},FA={}; // FA[役割]={css,stem差}
+// 英字は Helvetica Neue（渋谷の写真と輪郭を重ねて判定：Neue 0.986／LT 0.895）。無ければ Helvetica LT
+const AD={jp:'a-otf-ud-shin-go-pr6n',en:['helvetica-neue-lt-pro','helvetica-lt-pro']},FA={}; // FA[役割]={css,stem差}
 const fontOf=(f,z)=>FA[f]?`${FA[f].st} ${FA[f].w} ${z}px "${FA[f].n}",${FF[f]}`:`${z}px ${FF[f]}`;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const mw=(s,z,f)=>{cv.font=fontOf(f,z);return cv.measureText(s).width};
+// 実車の「・」は半角ほどの幅。UD新ゴの「・」は全角なので、そこだけ内蔵書体を使う
+const dot=(s,f)=>FA[f]?.n===AD.jp&&s.includes('・');
+const mw=(s,z,f)=>{if(dot(s,f)){const p=s.split('・');cv.font=`${z}px ${FF[f]}`;const d=cv.measureText('・').width;return p.reduce((a,q)=>a+(q?mw(q,z,f):0),d*(p.length-1))}cv.font=fontOf(f,z);return cv.measureText(s).width};
 // o: a(揃え) w(この幅に合わせる) mx(最大幅) k(太らせ) c(色) ls(字間)
 function T(x,y,s,z,f,o={}){let w=mw(s,z,f)+(o.ls||0)*([...s].length-1),sx=1;if(o.ex){w*=1;sx=o.ex;if(o.mx&&w*sx>o.mx)sx=o.mx/w}else if(o.w)sx=o.w/w;else if(o.mx&&w>o.mx)sx=o.mx/w;
- const c=o.c||IK,A=FA[f],k=A?Math.max(0,(o.k||0)+A.d*z):o.k;return `<text transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" font-family="${A?`'${A.n}',`:''}${FF[f]}"${A?` font-weight="${A.w}" font-style="${A.st}"`:''} font-size="${z}" fill="${c}"${o.a?` text-anchor="${o.a}"`:''}${k?` stroke="${c}" stroke-width="${+k.toFixed(2)}" stroke-linejoin="${A?'miter" stroke-miterlimit="2.5':'round'}"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${esc(s)}</text>`}
+ const c=o.c||IK,A=FA[f],k=A?Math.max(0,(o.k||0)+A.d*z):o.k;return `<text transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" font-family="${A?`'${A.n}',`:''}${FF[f]}"${A?` font-weight="${A.w}" font-style="${A.st}"`:''} font-size="${z}" fill="${c}"${o.a?` text-anchor="${o.a}"`:''}${k>0?` stroke="${c}" stroke-width="${+k.toFixed(2)}" stroke-linejoin="${A?'miter" stroke-miterlimit="2.5':'round'}"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${dot(s,f)?esc(s).replaceAll('・',`<tspan font-family="${FF[f]}" font-weight="400">・</tspan>`):esc(s)}</text>`}
 const R=(x,y,w,h,c,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}" ${e}/>`;
 const Ci=(x,y,r,c,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`;
 const P=(d,c,e='')=>`<path d="${d}" fill="${c}" ${e}/>`;
@@ -239,20 +242,20 @@ function header(lang){const s=S[st.s],p=st.p;let o=R(0,0,1280,220,HD)+R(309,8,54
   if(lang==='en')o+=T(19,124,'for',28,'h',{...W,ex:1.15})+T(161,180,d.en,50,'h',{...W,a:'middle',mx:274,k:.9,ex:1.08});
   else{const n=[...d.ja].length;o+=n<4?just(61,245,138,d.ja,62,'r',{...W,k:1.3}):T(153,161,d.ja,62,'r',{...W,k:1.3,a:'middle',mx:262});o+=T(291,205,'ゆき',30,'r',{...W,k:.5,a:'end'})}
  }else{const [a,b]=destOf(st.s).map(j=>S[j]);
-  if(lang==='en')o+=T(16,122.5,'Bound for',31,'h',{...W,ex:1.1,k:.3})+((a.en+b.en).length<11?T(15,166,a.en+'&'+b.en,41.5,'h',{...W,k:.9,mx:286,ex:1.1}):T(16,165.5,a.en+'&',41.5,'h',{...W,k:.9,mx:284,ex:1.1})+T(16,207.5,b.en,41.5,'h',{...W,k:.9,mx:284,ex:1.1}));
+  if(lang==='en')o+=T(16,122.5,'Bound for',31,'h',{...W,ex:1.068,k:.3})+((a.en+b.en).length<11?T(15,166,a.en+'&'+b.en,44.5,'h',{...W,k:.5,mx:286,ex:1.055}):T(16,165.5,a.en+'&',44.5,'h',{...W,k:.5,mx:284,ex:1.055})+T(16,207.5,b.en,44.5,'h',{...W,k:.5,mx:284,ex:1.055}));
   else o+=just(26,149,138,a.ja,62,'r',{...W,k:1.3})+Ci(159,137,5.6,W.c)+just(169,290,138,b.ja,62,'r',{...W,k:1.3})+T(289,205,'方面',30,'r',{...W,k:.5,a:'end'})}
  const lab={ja:['ただいま','次は','まもなく'],ka:['ただいま','つぎは','まもなく'],en:['Now stopping at','Next','Arriving at']}[lang][p];
- o+=lang==='en'?T(377,54,lab,48,'h',{...W,k:.9,ex:1.08}):T(379,52,lab,41.5,'r',{...W,k:.9,ls:lab==='次は'?1:-.5});
+ o+=lang==='en'?T(377,54,lab,49.3,'h',{...W,k:.5,ex:1.07}):T(379,52,lab,41.5,'r',{...W,k:1.1,ls:lab==='次は'?1:.7});
  o+=s.code?R(369,66,126,153,'#2c2d2f',14):R(374,92,126,127,'#2c2d2f',17);if(s.code)o+=T(437,99,s.code,35,'f',{...W,a:'middle'});
  o+=badge(384,102,106,107,s.no,9.5);
  const X=870;
- if(lang==='en')o+=T(X-4,196,s.en,151,'hb',{...W,a:'middle',mx:690});
+ if(lang==='en')o+=T(X-5,195,s.en,145.5,'hb',{...W,a:'middle',mx:690,ex:1.06});
  else{const nm=lang==='ka'?s.kana:s.ja,n=[...nm].length;
-  if(isKanji(nm)&&n<=4){const w=[0,0,442,617,682][n];o+=just(X-w/2,X+w/2,141,nm,144,'b',W)}
-  else o+=T(X,193,nm,lang==='ka'?142:144,'b',{...W,a:'middle',mx:690})}
- const c=clock();o+=T(1029,57,c,49,'h',{...W,a:'middle',w:128});
- o+=lang==='en'?T(1219,35,'Car No.',18.5,'h',{...W,a:'end'}):T(1246,86,'号車',23.5,'r',{...W,a:'middle',k:.3});
- o+=T(1247,62,String(st.car),58,'hi',{...W,a:'middle',mx:62});
+  if(isKanji(nm)&&n<=4){const w=[0,0,442,617,682][n];o+=just(X-w/2,X+w/2,141,nm,144,'b',{...W,k:-2})}
+  else o+=T(X,193,nm,lang==='ka'?142:144,'b',{...W,k:-2,a:'middle',mx:690})}
+ const c=clock();o+=T(1029,58,c,51.8,'ht',{...W,a:'middle',w:129.5});
+ o+=lang==='en'?T(1219,35,'Car No.',18.5,'ht',{...W,a:'end'}):T(1246,86,'号車',23.5,'r',{...W,a:'middle',k:.3});
+ o+=T(st.car>9?1249:1247,61,String(st.car),61,'hi',{...W,a:'middle',mx:55});
  return o}
 
 /* ========== 全線図 ========== */
@@ -323,7 +326,7 @@ function zoomMap(lang){const M=st.dir==='i';const fx=x=>M?1280-x:x; // 内回り
   const [x1,x2,yc,sz]=z.t,w=x2-x1,A=M?1280-x2:x1,B=M?1280-x1:x2;
   if(lang==='en'&&s.ja==='高輪ゲートウェイ'){const e=sz*.6;o+=T(M?A+2:B+3-e,yc-3,'Takanawa',e,'hb',{c:gr,a:M?'':'end'})+T(M?A+2+e:B+3,yc-3+e*.9,'Gateway',e,'hb',{c:gr,a:M?'':'end'})}
   else if(lang==='en'){const e=ES[k];o+=T(M?A+2:B+2,yc+e*.36+6-k,s.en,e,'hb',{c:gr,a:M?'':'end',mx:w*1.155})}
-  else{const n=[...s.ja].length;if(n<=3)o+=just(A-1,B+1,yc,s.ja,sz,'r',{k:sz*.026,c:gr});else o+=T(M?A:B,yc+sz*.38,s.ja,sz,'r',{k:sz*.02,c:gr,a:M?'':'end',mx:n>4?w*1.155:w*1.145})}});
+  else{const n=[...s.ja].length;if(n<=3)o+=just(A-1,B+1,yc,s.ja,sz,'r',{k:sz*.008,c:gr});else o+=T(M?A:B,yc+sz*.38,s.ja,sz,'r',{k:sz*.005,c:gr,a:M?'':'end',mx:n>4?w*1.155:w*1.145})}});
  // （分）
  const ls=q.filter(a=>a.m!==undefined&&!(st.p&&a.i===st.s)).length+(st.p?1:0);
  const li=st.p?ls-1:ls;if(li>0&&li<5){const z=ZP[li],u=lang==='en'?'(min)':'(分)',w=[0,38,36,34,32][li];o+=T(M?fx(z.x)+z.r+4:z.x+z.r+4,z.y+6,u,w*.55,lang==='en'?'h':'r',{w:lang==='en'?w*1.15:w,k:.7})}
@@ -390,7 +393,7 @@ function platform(lang,page){const s=S[st.s],near=doorSide(st.s,st.dir)===st.sid
  const pf=PF[s.ja+(st.dir==='o'?'':'i')];if(pf){const FL=L!==(pf.v==='l'),mx=x=>FL?1280-x:x;const ly=r=>near?(r?403:231):(r?428:482);
   const ky=t=>near&&pf.l.some(a=>a[2])?({ev:331,ecd:334,eu:332,ed:332,cxu:333}[t]||350):({ev:367,cd:371,dx:371,cdn:371,cu:371,cx:371,lu:371,lx:371,ecu:367,ecd:367,mu:367,md:367,nu:371,nd:371,eu:366,ed:366}[t]||386);
   pf.stem.forEach(([x,r])=>{const a=near?(r?355:276):380,b=near?(r?403:!pf.l.some(a=>a[2])&&pf.k.some(k=>(k[0][0]==='s'||k[0]==='xd')&&Math.abs(k[1]-x)<12)?368:342):(r?428:482);o.push(R(mx(x)-3.5,a,7,b-a,'#f0f0f6'),R(mx(x)-1.5,a,3,b-a,'#777985'))});
-  pf.l.forEach(([a,b,r,j,e])=>{const x=FL?1280-b:a,w=b-a,y=ly(r),c=x+w/2;o.push(R(x,y,w,45,'#f1e74b',0,'stroke="#cfcf9a" stroke-width="1.500"'),T(c,y+24,j,25.5,'r',{a:'middle',k:.5,mx:w-12}),T(c,y+40.5,e,15.4,'hb',{a:'middle',ex:1.1,mx:w-10}))});
+  pf.l.forEach(([a,b,r,j,e])=>{const x=FL?1280-b:a,w=b-a,y=ly(r),c=x+w/2;o.push(R(x,y,w,45,'#f1e74b',0,'stroke="#cfcf9a" stroke-width="1.500"'),T(c,y+24,j,25.5,'r',{a:'middle',k:.5,mx:w-12}),T(c,y+40.5,e,15.6,'hb',{a:'middle',ex:1.068,mx:w-10}))});
   pf.k.forEach(([t,x,v])=>{const g=v?`<g transform="translate(${2*x} 0) scale(-1 1)">${fac(t,x,ky(t))}</g>`:fac(t,x,ky(t));o.push(FL?`<g transform="translate(1280 0) scale(-1 1)">${g}</g>`:g)})}
  // 下段：ドア案内 ⇔ 乗換
  if(page===1)o.push(R(0,535,1280,185,'#f0f0f6'),botTransfer(s));
@@ -409,24 +412,24 @@ function botTransfer(s){const L=trOf(s)||[],n=L.length;let o='';
   const it=L.map(t=>({t,ic:t[0].split(' '),w:0}));it.forEach(a=>a.w=41*a.ic.length+Math.max(mw(a.t[1].replace('|',''),34.5,'r'),mw(a.t[2].replace('|',''),22,'h')*1.03));
   const sum=it.reduce((a,b)=>a+b.w,0),g=n>1?Math.min(76,(1200-sum)/(n-1)):0,f=Math.min(1,1200/(sum+g*(n-1)));let x=(1280-(sum+g*(n-1))*f)/2;
   it.forEach((a,k)=>{const q=s.ja==='大崎'?(st.dir==='i'?[167,517,922]:[47,398,630,1037])[k]:x;a.ic.forEach((c,j)=>o+=icon(q+41*j,580,c,37));const tx=q+41*a.ic.length,mxw=(a.w-41*a.ic.length)*f+2;
-   o+=T(tx,593,a.t[1].replace('|',''),34.5,'r',{k:.6,mx:mxw})+T(tx,620,a.t[2].replace('|',''),22,'h',{k:.9,mx:mxw+4,ls:.5});x+=(a.w+g)*f})
+   o+=T(tx,593,a.t[1].replace('|',''),34.5,'r',{k:.6,mx:mxw})+(e=>T(tx,620,e,22,'hb',{w:Math.min(mxw+4,mw(e,22,'h')+.5*(e.length-1))}))(a.t[2].replace('|',''));x+=(a.w+g)*f})
  }else{ // 渋谷の実車配置（4列×2段）に合わせる
-  const col=Math.ceil(n/2),ENX=1.1,wide=L[0][1].includes('|');
-  if(s.ja==='品川')L.forEach((t,k)=>{const x=[135,494,1002,135,494,798][k],y=555+67*(k>2);o+=icon(x,y-2,t[0],27)+T(x+34,y+7,t[1],27,'r',{k:.5})+T(x+33,y+30.5,t[2],18.5,'h',{k:.7,ex:1.2})});
+  const col=Math.ceil(n/2),ENX=1.068,wide=L[0][1].includes('|');
+  if(s.ja==='品川')L.forEach((t,k)=>{const x=[135,494,1002,135,494,798][k],y=555+67*(k>2);o+=icon(x,y-2,t[0],27)+T(x+34,y+7,t[1],27,'r',{k:.5})+T(x+33,y+30.5,t[2],18.5,'hb',{w:mw(t[2],18.5,'h')*1.2})});
   else if(wide)L.forEach((t,k)=>{const r=k<3?0:1,c=r?k-3:[0,2,3][k],x=[129,367,676,1009][c],y=550+67*r,ic=t[0].split(' '),tx=x+32*ic.length+1,mx=(r||k?[232,302,326,262][c]:530)-33*ic.length-8;
-   ic.forEach((q,j)=>o+=icon(x+32*j,y-2,q,27));o+=T(tx,y+7,t[1].replace('|',''),27,'r',{k:.5,mx})+T(tx,y+30,t[2].replace('|',''),18,'h',{k:.5,mx})});
-  else{const C=col>4?5:col,ic=L.map(t=>t[0].split(' ')),jw=L.map(t=>mw(t[1].replace('|',''),27.6,'r')),ew=L.map(t=>mw(t[2].replace('|',''),18.6,'hb')*ENX),cw=[...Array(C)].map((_,c)=>Math.max(0,...L.map((t,k)=>k%C===c?33*ic[k].length+Math.max(jw[k],ew[k]):0)));
+   ic.forEach((q,j)=>o+=icon(x+32*j,y-2,q,27));o+=T(tx,y+7,t[1].replace('|',''),27,'r',{k:.5,mx})+T(tx,y+30,t[2].replace('|',''),18.5,'hb',{mx})});
+  else{const C=col>4?5:col,ic=L.map(t=>t[0].split(' ')),jw=L.map(t=>mw(t[1].replace('|',''),27.6,'r')),ew=L.map(t=>mw(t[2].replace('|',''),19.3,'hb')*ENX),cw=[...Array(C)].map((_,c)=>Math.max(0,...L.map((t,k)=>k%C===c?33*ic[k].length+Math.max(jw[k],ew[k]):0)));
    const sum=cw.reduce((a,b)=>a+b,0),gp=Math.min(54,Math.max(18,(1216-sum)/(C-1))),f=Math.min(1,(1216-gp*(C-1))/sum),x0=648-(sum*f+gp*(C-1))/2;
    L.forEach((t,k)=>{const c=k%C,r=Math.floor(k/C),x=x0+cw.slice(0,c).reduce((a,b)=>a+b*f+gp,0),y=554.5+64.7*r,tx=x+33*ic[k].length,mx=cw[c]*f-33*ic[k].length+1;
-    ic[k].forEach((q,j)=>o+=icon(x+32*j,y-2,q,27));o+=T(tx,y+7,t[1].replace('|',''),27.6,'r',{k:.5,mx})+T(tx,y+29.5,t[2].replace('|',''),18.6,'hb',{ex:ENX,mx})})}}
+    ic[k].forEach((q,j)=>o+=icon(x+32*j,y-2,q,27));o+=T(tx,y+7,t[1].replace('|',''),27.6,'r',{k:.5,mx})+T(tx,y+29.5,t[2].replace('|',''),19.3,'hb',{ex:ENX,mx})})}}
  const d=DATE[s.ja+(st.dir==='o'?'':'i')];if(d){if(d[2])o+=T(1272,672,'※駅改良工事中のため、一部変更になることがあります。',16,'r',{a:'end',k:.3,w:375});o+=T(1276,693,d[0],21,'r',{a:'end',k:.3,ls:1.6})+T(1276,711,d[1],17.5,'h',{a:'end',k:.4,ls:.8})}
  return o}
 /* ========== のりかえ案内（こちら側のドアが開いた直後の全面ページ。渋谷の実車映像から） ========== */
 function transferPage(){let o=R(0,220,1280,500,'#f0f0f6')+R(0,220,1280,42,'#dcdce7')+T(483,253,'のりかえ案内',30,'r',{k:.4})+T(690,252,'Transfer',29,'h',{w:118});
  const L=trOf(S[st.s])||[],big=L.filter(t=>t[1].includes('|')),L3=L.filter(t=>!t[1].includes('|')),nc=Math.min(3,L3.length);
- const wd=t=>57*t[0].split(' ').length+Math.max(mw(t[1],43.5,'r'),mw(t[2],27.5,'h')+.5*t[2].length),cw=[0,1,2].slice(0,nc).map(c=>Math.max(...L3.filter((_,k)=>k%3===c).map(wd)));
+ const wd=t=>57*t[0].split(' ').length+Math.max(mw(t[1],43.5,'r'),mw(t[2],25.7,'hb')*1.065),cw=[0,1,2].slice(0,nc).map(c=>Math.max(...L3.filter((_,k)=>k%3===c).map(wd)));
  const gp=Math.max(24,(1280-cw.reduce((a,b)=>a+b,0))/(nc+1)),xs=S[st.s].ja==='渋谷'?[106,527,894]:cw.reduce((a,w,c)=>[...a,a[c]+w+gp],[Math.min(gp,106)]);
- const put=(t,x,y,mx)=>{const ic=t[0].split(' '),tx=x+57*ic.length;ic.forEach((q,j)=>o+=icon(x+50*j,y,q,45));o+=T(tx,y+16.5,t[1].replace('|',''),43.5,'r',{k:.7,mx:mx-57*ic.length})+T(tx,y+50,t[2].replace('|',''),27.5,'h',{k:.8,mx:mx-57*ic.length,ls:.5})};
+ const put=(t,x,y,mx)=>{const ic=t[0].split(' '),tx=x+57*ic.length;ic.forEach((q,j)=>o+=icon(x+50*j,y,q,45));o+=T(tx,y+16.5,t[1].replace('|',''),43.5,'r',{k:.7,mx:mx-57*ic.length})+T(tx,y+50,t[2].replace('|',''),25.7,'hb',{ex:1.065,mx:mx-57*ic.length})};
  if(S[st.s].ja!=='渋谷'){let z=1.15,rows;for(;;){rows=[[]];let x=0;L.forEach(t=>{const w=wd(t)*z,q0=rows.at(-1);if(q0.length&&(x+85+w>1110||t[1].includes('|')||q0.br)){rows.push([]);x=0}const q=rows.at(-1),a=q.length?x+85:0;q.push([t,a]);if(t[1].includes('|'))q.br=1;x=a+w});if(rows.length<3||z===1)break;z=1}
   const W=Math.min(1110,Math.max(...rows.map(q=>q.at(-1)[1]+wd(q.at(-1)[0])*z))),x0=(1280-W)/2,dy=Math.min(119*z,400/rows.length);rows.forEach((q,j)=>q.forEach(([t,a])=>o+=`<g transform="translate(${x0+a} ${437+dy*(j-(rows.length-1)/2)}) scale(${z}) translate(${-x0-a} -321)">${(o0=>{const k=o;put(t,x0+a,321,(1262-x0-a)/z);const g=o.slice(k.length);o=k;return g})()}</g>`));return o}
  big.forEach((t,k)=>put(t,xs[0],321+122.5*k,1160));L3.forEach((t,k)=>{const c=k%3;put(t,xs[c],321+122.5*(big.length+Math.floor(k/3)),c<nc-1?xs[c+1]-xs[c]-12:1262-xs[c])});
@@ -689,22 +692,23 @@ let emEl,emK='';function em(k){if(emK===(k||''))return;if(emEl)emEl.remove();emE
 function stem(font,ch){const c=document.createElement('canvas');c.width=c.height=400;const x=c.getContext('2d',{willReadFrequently:true});x.font=font;x.fillText(ch,60,280);const d=x.getImageData(0,ch==='十'?165:200,400,1).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i];return n/255/200}
 function fitFonts(){const all=[...document.fonts].filter(a=>a.status==='loaded'),face=(n,ok,to)=>all.filter(a=>a.family.replace(/["']/g,'')===n).map(a=>({w:parseInt(a.weight)||400,i:a.style!=='normal'})).filter(ok).sort((a,b)=>Math.abs(a.w-to)-Math.abs(b.w-to))[0];
  // 実車に合わせた太さ（代用書体＋太らせ）を保つよう、書体ごとの線の太さの差を補う。配信されるUD新ゴはLだけなので、駅名もLを太らせて描く（角が丸まらないよう留め継ぎ）。欧文の太字・斜体は無ければ内蔵のまま
- const R={r:[AD.jp,a=>!a.i&&a.w<=500,300],b:[AD.jp,a=>!a.i,500],h:[AD.en,a=>!a.i&&a.w<=500,300],hb:[AD.en,a=>!a.i&&a.w>=600,700],hi:[AD.en,a=>a.i&&a.w<=500,300]};let n=0;
- for(const f in R){const [nm,ok,to]=R[f],a=face(nm,ok,to);delete FA[f];if(!a)continue;n++;const st=a.i?'italic':'normal',ch=nm===AD.jp?'十':'l';FA[f]={n:nm,w:a.w,st,d:f==='hi'?0:stem(`200px ${FF[f]}`,ch)-stem(`${st} ${a.w} 200px "${nm}",${FF[f]}`,ch)}}
+ const R={r:[AD.jp,a=>!a.i&&a.w<=500,300],b:[AD.jp,a=>!a.i,500],h:[AD.en,a=>!a.i&&a.w<=500,400],ht:[AD.en,a=>!a.i&&a.w<=500,300],hb:[AD.en,a=>!a.i&&a.w>=600,700],hi:[AD.en,a=>a.i&&a.w<=500,300]};let n=0;
+ for(const f in R){const [ns,ok,to]=R[f],nm=[ns].flat().find(q=>face(q,ok,to)),a=nm&&face(nm,ok,to);delete FA[f];if(!a)continue;n++;const st=a.i?'italic':'normal',ch=nm===AD.jp?'十':'l';FA[f]={n:nm,w:a.w,st,d:f==='hi'||f==='ht'?0:stem(`200px ${FF[f]}`,ch)-stem(`${st} ${a.w} 200px "${nm}",${FF[f]}`,ch)}}
  hk=bk='';return n}
 const kitSay=m=>$('kits').textContent=m;let kitT;
-function kitLoad(id){if(document.querySelector('script[data-kit]')){if(id!==kitLoad.id)kitSay('次に開いたときから切り替わります。');return}if(!id)return;kitLoad.id=id;kitSay('読み込んでいます…');
+function kitLoad(id){if(kitLoad.id){if(id!==kitLoad.id)kitSay('次に開いたときから切り替わります。');return}if(!id)return;kitLoad.id=id;kitSay('読み込んでいます…');
  // 使う字と太さを先に全部そろえる（日本語は画面に出た字だけが配信されるため）
  const p=document.createElement('div');p.setAttribute('aria-hidden','true');p.style.cssText='position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden';
- p.innerHTML=[300,400,500].map(w=>`<p style="font:${w} 10px '${AD.jp}'">十0123456789'&amp;${esc(CHARS)}</p>`).join('')+['300','400','700','italic 300','italic 400'].map(w=>`<p style="font:${w} 10px '${AD.en}'">${esc(ASCII)}</p>`).join('');document.body.append(p);
- const done=()=>{clearTimeout(kitT);kitT=setTimeout(()=>{const n=fitFonts();kitSay(n?'Adobe Fontsで表示中'+(FA.r?'':'（UD新ゴなし）')+(FA.h?'':'（Helveticaなし）'):'プロジェクトにUD新ゴ・Helvetica LT Proが見つかりません。')},150)};
+ p.innerHTML=[300,400,500].map(w=>`<p style="font:${w} 10px '${AD.jp}'">十0123456789'&amp;${esc(CHARS)}</p>`).join('')+AD.en.flatMap(n=>['300','400','700','italic 300','italic 400'].map(w=>`<p style="font:${w} 10px '${n}'">${esc(ASCII)}</p>`)).join('');document.body.append(p);
+ const done=()=>{clearTimeout(kitT);kitT=setTimeout(()=>{const n=fitFonts();kitSay(n?'Adobe Fontsで表示中'+(FA.r?'':'（UD新ゴなし）')+(FA.h?'':'（Helvetica Neueなし）'):'プロジェクトにUD新ゴ・Helvetica Neue LT Proが見つかりません。')},150)};
  document.fonts.addEventListener('loadingdone',()=>{if(kitLoad.ok)done()});
- const e=document.createElement('script');e.dataset.kit=id;e.async=true;e.src='https://use.typekit.net/'+id+'.js';
- const bad=()=>kitSay('読み込めませんでした。IDと通信を確認してください（内蔵の書体で表示しています）。');e.onerror=()=>{e.remove();p.remove();bad()};
- e.onload=()=>{try{Typekit.load({kitId:id,scriptTimeout:3000,async:true,active(){kitLoad.ok=1;done()},inactive:bad})}catch{bad()}};document.head.append(e)}
-{const key='e235-kit',get=()=>{try{return localStorage.getItem(key)||''}catch{return ''}};$('kit').value=get()||KIT;
- // 埋め込みコードをそのまま貼っても、IDだけを取り出す
- $('kit').onchange=()=>{const v=$('kit').value.trim(),m=v.match(/typekit\.net\/([a-z0-9]{5,10})/)||v.match(/kitId\W+([a-z0-9]{5,10})/)||v.match(/^([a-z0-9]{5,10})$/);if(v&&!m)return kitSay('プロジェクトIDは英数字7文字ほどの文字列です。');const id=m?m[1]:'';$('kit').value=id;try{id?localStorage.setItem(key,id):localStorage.removeItem(key)}catch{}kitLoad(id)};kitLoad($('kit').value)}
+ const bad=()=>{if(!kitLoad.ok)kitSay('読み込めませんでした。IDと通信を確認してください（内蔵の書体で表示しています）。')};
+ const next=([k,...rest])=>{if(!k){if(!kitLoad.ok&&!kitLoad.wait){p.remove();kitLoad.id='';bad()}return}
+  const e=document.createElement('script');e.async=true;e.src='https://use.typekit.net/'+k+'.js';e.onerror=()=>{e.remove();next(rest)};
+  e.onload=()=>{kitLoad.wait=1;try{Typekit.load({kitId:k,scriptTimeout:3000,async:true,active(){kitLoad.ok=1;done()},inactive:bad})}catch{bad()}next(rest)};document.head.append(e)};next(id.split(' '))}
+{const key='e235-kit';let v0=null;try{v0=localStorage.getItem(key)}catch{}$('kit').value=v0??KIT;
+ // 埋め込みコードをそのまま貼っても、IDだけを取り出す。空にすると内蔵書体
+ $('kit').onchange=()=>{const v=$('kit').value.trim(),m=[...v.matchAll(/typekit\.net\/([a-z0-9]{5,10})|kitId\W+([a-z0-9]{5,10})/g)].map(a=>a[1]||a[2]),w=m.length?[...new Set(m)]:v.split(/[\s,、]+/).filter(Boolean);if(w.some(a=>!/^[a-z0-9]{5,10}$/.test(a)))return kitSay('プロジェクトIDは英数字7文字ほどの文字列です。');const id=w.join(' ');$('kit').value=id;try{localStorage.setItem(key,id)}catch{}kitLoad(id)};kitLoad($('kit').value)}
 Promise.all(['LU','LUB','HV','HVB','HVI','FR','LM'].map(f=>document.fonts.load('20px '+f,'渋Aあ')).concat([['SC','现'],['KO','현'],['SCB','优'],['KOB','노']].map(([f,c])=>document.fonts.load('20px '+f,c)))).catch(()=>{}).then(()=>{opList();
  // 開いたとき：いま走っている外回りのうち、新宿にいちばん近い列車
  const c=opsOf(kindNow(),'o').filter(o=>{const [a,b]=span(o),t=opSec(o);return t>=a&&t<=b}).map(o=>{const t=opSec(o),e=opEvents(o,'o').findLast(e=>e.c<=t);return [(e.s+3)%30,o]}).sort((a,b)=>a[0]-b[0])[0];
