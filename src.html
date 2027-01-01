@@ -25,7 +25,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(10px,2.4vw,32px) clamp(10px,2.
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row+.row,.seg+.row,.f+.row{margin-top:8px}
 .pages{margin:8px 0;padding:8px 10px 2px;border-left:3px solid var(--green)}#pages{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}#pages.many{grid-template-columns:repeat(4,1fr)}#pages:not(.many) button:first-child:nth-last-child(odd){grid-column:1/-1}#pages button{padding:6px 4px}
-@media(max-width:480px){.f.long{grid-template-columns:1fr;gap:2px}}@media(max-width:380px){.f.long select{font-size:15px}}
+@media(max-width:380px){.f.long{grid-template-columns:1fr;gap:2px}}
 /* 駅ナンバリングのロゴ。一覧の中は、対応するブラウザ（Chrome 135〜）だけに出る */
 .num{position:relative;display:block}.num::before,.num::after{box-sizing:border-box;position:absolute;left:8px;top:50%;width:32px;text-align:center;font-family:"FR";line-height:1;pointer-events:none;color:#1c1c20}
 .num::before{content:"JY";height:32px;margin-top:-16px;padding-top:3px;font-size:10.5px;background:#fbfbff;border:2.5px solid #7cc32f;border-radius:5px;z-index:1}.num::after{content:attr(data-no);margin-top:-3px;font-size:15px;z-index:2}
@@ -54,7 +54,7 @@ summary{cursor:pointer;font-family:"LUB"}
 <body>
 <main>
 <div id="stage" role="img" aria-label="車内LCD"><div id="tint"></div></div>
-<div class="bar"><p id="run" aria-live="polite"></p><div class="row"><button id="gps" aria-pressed="false">GPSで追いかける</button><button id="full">全画面</button></div></div>
+<div class="bar"><p id="run" aria-live="polite"></p><div class="row"><button id="gps" aria-pressed="false">乗車中の列車に連動</button><button id="full">全画面</button></div></div>
 <div class="tabs" role="tablist" aria-label="操作"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">運用</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">列車</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">表示</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">設定</button></div>
 <div class="pane" role="tabpanel" id="p0" aria-labelledby="t0">
  <label class="f">ダイヤ<select id="kind"><option value="a">今日</option><option value="w">平日</option><option value="h">土曜・休日</option><option value="s">大みそか（終夜運転）</option></select></label>
@@ -64,7 +64,7 @@ summary{cursor:pointer;font-family:"LUB"}
  <label class="f" id="tmw" hidden>時刻<input type="time" id="tm" value="21:38"></label>
 </div>
 <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
- <label class="f long">方向<select id="dir"><option value="o">外回り（大崎→新宿→池袋→東京→品川）</option><option value="i">内回り（大崎→品川→東京→池袋→新宿）</option></select></label>
+ <label class="f long">方向<select id="dir"><option value="o">外回り(時計回り,JY30→JY1)</option><option value="i">内回り(反時計回り,JY1→JY30)</option></select></label>
  <label class="f">駅<span class="num" id="stn"><select id="st"></select></span></label>
  <label class="f">行先<select id="dest"></select></label>
  <label class="f">号車<select id="car"></select></label>
@@ -523,7 +523,7 @@ function opTick(now){const t=opSec(cfg.op.o);let i=opE.findLastIndex(e=>e.c<=t);
  $('run').textContent=['','次は ','まもなく '][e.p]+S[e.s].ja+(e.p?'':'　停車中')+'\n'+cfg.op.o.id+'運用　'+e.t.no+'　'+hm(e.v)+(fin?' 着・運用終わり':e.p&&opE[i+2-e.p+1]===undefined?' 着':' 発')}
 const opGo=i=>{i=Math.max(0,Math.min(opE.length-1,i));setClock(opE[i].c+.05);opK=-1;opList();opTick(performance.now())};
 function opSeek(f){for(let d=0;d<opE.length;d++)for(const i of [opK+d,opK-d])if(opE[i]&&f(opE[i])){opGo(i);return true}return false}
-/* ========== GPSで追いかける ========== */
+/* ========== 乗車中の列車に連動 ========== */
 // 駅の緯度・経度（Sと同じ並び：新宿→代々木→…→新大久保）。位置は端末の中だけで使い、どこにも送らない
 const GEO=[[35.689606,139.700571],[35.683061,139.702042],[35.670619,139.702592],[35.658517,139.701331],[35.646692,139.710106],[35.633998,139.715828],[35.625892,139.723822],[35.619772,139.728439],[35.62876,139.738464],[35.635708,139.740308],[35.645736,139.747575],[35.655503,139.757142],[35.666231,139.758647],[35.675069,139.763328],[35.681236,139.767125],[35.69169,139.770883],[35.698353,139.773114],[35.707394,139.774219],[35.714167,139.777425],[35.72025,139.778969],[35.727772,139.770856],[35.732108,139.766773],[35.738144,139.761016],[35.736489,139.746875],[35.733492,139.739344],[35.731731,139.728683],[35.729503,139.7109],[35.721242,139.706228],[35.712158,139.703819],[35.701306,139.700044]]
  .map(([a,b])=>[(b-139.74)*90420,(a-35.68)*110950]),far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -660,7 +660,7 @@ function go(k,a){let {s,p}=st;if(k>0){if(p===0){if(s===st.dest&&a&&st.org!==unde
 let pStart=0;
 function set(o){em(false);const keep=cfg.hold&&pages().L[pgI]?.[0];if(st.p===1&&cfg.info)cfg.base=(cfg.base+Math.floor((performance.now()-start)/24e3))%cfg.it.length;infoK=0;Object.assign(st,o);start=pStart=performance.now();hk=bk='';sync();cfg.holdAt=undefined;if(keep){const j=pages().L.findIndex(x=>x[0]===keep);if(j>0)jump(j)}}
 function sync(){lockUI();$('dir').value=st.dir;$('st').value=st.s;$('stn').dataset.no=S[st.s].no;$('dest').value=st.dest;$('car').value=st.car;$('side').value=st.side;$('info').value=cfg.run||(cfg.info?'info':'');
- document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').textContent=cfg.play?'停止する':'自動で走らせる';$('play').hidden=$('spw').hidden=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'追いかけるのをやめる':'GPSで追いかける';if(!cfg.op&&!trk)$('run').textContent=['','次は ','まもなく '][st.p]+S[st.s].ja+(st.p?'':'　停車中')+'\n手動　'+(st.dir==='o'?'外':'内')+'回り';$('tmw').hidden=cfg.clk!=='fix';$('clk').value=cfg.clk;
+ document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').textContent=cfg.play?'停止する':'自動で走らせる';$('play').hidden=$('spw').hidden=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'連動を解除':'乗車中の列車に連動';if(!cfg.op&&!trk)$('run').textContent=['','次は ','まもなく '][st.p]+S[st.s].ja+(st.p?'':'　停車中')+'\n手動　'+(st.dir==='o'?'外':'内')+'回り';$('tmw').hidden=cfg.clk!=='fix';$('clk').value=cfg.clk;
  stage.setAttribute('aria-label','車内LCD：'+['ただいま ','次は ','まもなく '][st.p]+S[st.s].ja);
  const fig=PF[S[st.s].ja+(st.dir==='o'?'':'i')],see=st.p===2||st.p===0&&doorSide(st.s,st.dir)===st.side;
  $('note').textContent=see&&(!fig||fig.est)?S[st.s].ja+'（'+(st.dir==='o'?'外':'内')+'回り）のホーム設備は、'+(fig?fig.est===2?'反対方向の実車映像を180°回して置いたものです。':(fig.b?'駅の案内板と':'')+'停車位置の公開情報から置いた目安です。実車の画面では未確認です。':'撮影素材がないため、号車とドア側だけを表示しています。'):''}
@@ -673,7 +673,7 @@ const lockUI=()=>document.querySelectorAll('.pane :is(select,input,textarea,butt
 {const tb=[0,1,2,3].map(i=>$('t'+i)),pick=i=>tb.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;$('p'+j).hidden=i!==j});
 tb.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const k={ArrowRight:i+1,ArrowLeft:i+3,Home:0,End:3}[e.key];if(k!==undefined){e.preventDefault();pick(k%4);tb[k%4].focus()}}})}
 $('gps').onclick=()=>trk?trkOff():trkOn();
-$('dir').onchange=e=>{manual();set({dir:e.target.value})};$('side').onchange=e=>{set({side:e.target.value});if(cfg.op&&!trk)opK=-1};$('dest').onchange=e=>{manual();set({dest:+e.target.value})};
+$('dir').onchange=e=>{const dir=e.target.value;manual();set({dir})};$('side').onchange=e=>{set({side:e.target.value});if(cfg.op&&!trk)opK=-1};$('dest').onchange=e=>{const dest=+e.target.value;manual();set({dest})};
 $('st').onchange=e=>{const s=+e.target.value;if(!(cfg.op&&opSeek(a=>a.s===s&&a.p===0)))set({s})};
 $('op').onchange=e=>pickOp(e.target.value);$('tr').onchange=e=>{const x=+e.target.value,i=opE.findIndex(a=>a.x===x&&a.p===0);opGo(i)};
 $('kind').onchange=()=>{const o=cfg.op;if(!o){opList();return}const d=o.dir,id=o.o.id,L=opsOf(kindNow(),d),n=L.find(q=>q.id===id)||L.find(q=>{const [a,b]=span(q),t=opSec(q);return t>=a&&t<=b})||L[0];pickOp(d+n.id+n.a[0].no)};
