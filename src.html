@@ -46,7 +46,7 @@ button[aria-pressed=true],button[aria-pressed=true]:hover{background:#37383b;bor
 .chk{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:var(--green)}
 #note{color:var(--sub);font-size:13px;margin:12px 0 0}
-details{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+details,section{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}section h2{font:inherit;font-family:"LUB";margin:0 0 10px}
 summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px;margin-top:10px}
 </style>
@@ -55,21 +55,23 @@ summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}
 <main>
 <div id="stage" role="img" aria-label="車内LCD"><div id="tint"></div></div>
 <div class="bar"><p id="run" aria-live="polite"></p><div class="row"><button id="gps" aria-pressed="false">乗車中の列車に連動</button><button id="full">全画面</button></div></div>
-<div class="tabs" role="tablist" aria-label="操作"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">運用</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">列車</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">表示</button></div>
+<div class="tabs" role="tablist" aria-label="操作"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">列車</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">表示</button></div>
 <div class="pane" role="tabpanel" id="p0" aria-labelledby="t0">
  <label class="f long">方向<select id="dir"><option value="o">外回り(時計回り,JY30→JY1)</option><option value="i">内回り(反時計回り,JY1→JY30)</option></select></label>
+ <section aria-labelledby="h0"><h2 id="h0">運用から選ぶ</h2>
  <label class="f">ダイヤ<select id="kind"><option value="a">今日</option><option value="w">平日</option><option value="h">土曜・休日</option><option value="s">大みそか（終夜運転）</option></select></label>
  <label class="f">運用<select id="op"></select></label>
  <label class="f">列車番号<select id="tr"></select></label>
  <label class="f">時刻<select id="clk"><option value="now">リアルタイム</option><option value="fix">指定時刻から</option></select></label>
  <label class="f" id="tmw" hidden>指定時刻<input type="time" id="tm" value="21:38"></label>
+ </section>
+ <section aria-labelledby="h1"><h2 id="h1">駅と行先を指定</h2>
+ <label class="f">駅<span class="num" id="stn"><select id="st"></select></span></label>
+ <label class="f">行先<select id="dest"></select></label>
+ </section>
  <p class="src">運用と時刻はJR東日本の時刻表（2027年1月号・12月31日取得）から。到着と「まもなく」の秒は目安。</p>
 </div>
 <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
- <label class="f">駅<span class="num" id="stn"><select id="st"></select></span></label>
- <label class="f">行先<select id="dest"></select></label>
-</div>
-<div class="pane" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
  <label class="f">号車<select id="car"></select></label>
  <label class="f">見る扉<select id="side"><option value="r">進行方向 右側</option><option value="l">進行方向 左側</option></select></label>
  <div class="seg" id="phase"><button data-p="0">ただいま</button><button data-p="1">次は</button><button data-p="2">まもなく</button></div>
@@ -671,8 +673,8 @@ for(let i=1;i<12;i++)$('car').add(new Option(i+'号車',i));
 const manual=()=>{if(cfg.op)pickOp('')};
 // 追跡中は位置で決まるので、号車と見る扉だけを選べるようにする
 const lockUI=()=>document.querySelectorAll('.pane :is(select,input,textarea,button):not(#car,#side)').forEach(e=>e.disabled=!!trk);
-{const tb=[0,1,2].map(i=>$('t'+i)),pick=i=>tb.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;$('p'+j).hidden=i!==j});
-tb.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const k={ArrowRight:i+1,ArrowLeft:i+2,Home:0,End:2}[e.key];if(k!==undefined){e.preventDefault();pick(k%3);tb[k%3].focus()}}})}
+{const tb=[0,1].map(i=>$('t'+i)),n=tb.length,pick=i=>tb.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;$('p'+j).hidden=i!==j});
+tb.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const k={ArrowRight:i+1,ArrowLeft:i+n-1,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();pick(k%n);tb[k%n].focus()}}})}
 $('gps').onclick=()=>trk?trkOff():trkOn();
 $('dir').onchange=e=>{const dir=e.target.value;manual();set({dir});opList()};$('side').onchange=e=>{set({side:e.target.value});if(cfg.op&&!trk)opK=-1};$('dest').onchange=e=>{const dest=+e.target.value;manual();set({dest})};
 $('st').onchange=e=>{const s=+e.target.value;if(!(cfg.op&&opSeek(a=>a.s===s&&a.p===0)))set({s})};
