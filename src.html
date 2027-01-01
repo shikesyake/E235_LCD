@@ -51,7 +51,7 @@ summary{cursor:pointer;font-family:"LUB"}
 <p id="note" aria-live="polite"></p>
 <div class="ctl">
  <fieldset class="wide ops"><legend>運用</legend>
-  <label class="f">ダイヤ<select id="kind"><option value="a">今日</option><option value="w">平日</option><option value="h">土曜・休日</option><option value="s">年末年始（12/31・1/1）</option></select></label>
+  <label class="f">ダイヤ<select id="kind"><option value="a">今日</option><option value="w">平日</option><option value="h">土曜・休日</option><option value="s">大みそか（終夜運転）</option></select></label>
   <label class="f">運用<select id="op"></select></label>
   <label class="f">列車番号<select id="tr"></select></label>
   <label class="f">時計<select id="clk"><option value="now">現在時刻</option><option value="fix">指定時刻から</option></select></label>
@@ -429,19 +429,19 @@ function opEvents(o,dir){const E=[];o.a.forEach((t,x)=>{const last=x===o.a.lengt
     if(end&&nt)E.push({c:arr,s,p:0,dest:x+1===o.a.length-1?posS(dir,nt.end):-1,t:nt,x:x+1,v:nt.n[0],out});else E.push({c:arr,s,p:0,dest,t,x,v,out:end?0:out})}
    else if(!x)E.push({c:v*60-150,s,p:0,dest,t,x,v,out:v*60+30})})});return E}
 const HOL=new Set('2026-12-30 2027-01-01 2027-01-11 2027-02-11 2027-02-23 2027-03-20 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23'.split(' '));
-function today(){const d=new Date(Date.now()-260*6e4),k=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());return k==='2026-12-31'||k==='2027-01-01'?'s':HOL.has(k)||d.getDay()%6===0?'h':'w'} // 4時20分までは前の日のダイヤ
-const kindNow=()=>$('kind').value==='a'?today():$('kind').value,opSec=()=>{const t=daySec();return t<260*60?t+86400:t};
+function today(){const d=new Date(Date.now()-260*6e4),k=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());return k.endsWith('-12-31')?'s':HOL.has(k)||d.getDay()%6===0?'h':'w'} // 4時20分までは前の日のダイヤ
+const kindNow=()=>$('kind').value==='a'?today():$('kind').value,opSec=o=>{const t=daySec();return t<260*60||o&&t<span(o)[0]&&t+86400<=span(o)[1]+300?t+86400:t}; // 終夜運転は5時すぎまで続く
 const span=o=>[o.a[0].n[0]*60-150,o.a.at(-1).n.at(-1)*60+30];
 let opE=[],opK=-1,opLead=24e3;
 const nameAt=(d,k)=>S[posS(d,k)].ja;
-function opList(){const k=kindNow(),t=opSec(),cur=cfg.op;$('kind').options[0].text='今日（'+{w:'平日',h:'土曜・休日',s:'年末年始'}[today()]+'）';
+function opList(){const k=kindNow(),cur=cfg.op;$('kind').options[0].text='今日（'+{w:'平日',h:'土曜・休日',s:'大みそか・終夜運転'}[today()]+'）';
  $('op').replaceChildren(new Option('選ばない（手動）',''),...['o','i'].map(d=>{const g=document.createElement('optgroup');g.label=d==='o'?'外回り':'内回り';
-  g.append(...opsOf(k,d).map(o=>{const [a,b]=span(o),z=o.a.at(-1);return new Option((t>=a&&t<=b?'●':'　')+o.id+'  '+hm(o.a[0].n[0])+nameAt(d,o.a[0].i)+'→'+hm(z.n.at(-1))+nameAt(d,z.end),d+o.id+o.a[0].no)}));return g}));
+  g.append(...opsOf(k,d).map(o=>{const [a,b]=span(o),z=o.a.at(-1),t=opSec(o);return new Option((t>=a&&t<=b?'●':'　')+o.id+'  '+hm(o.a[0].n[0])+nameAt(d,o.a[0].i)+'→'+hm(z.n.at(-1))+nameAt(d,z.end),d+o.id+o.a[0].no)}));return g}));
  $('op').value=cur?cur.key:'';$('tr').disabled=!cur;$('tr').replaceChildren(...(cur?cur.o.a.map((t,i)=>new Option(t.no+'  '+hm(t.n[0])+nameAt(cur.dir,t.i)+'→'+hm(t.n.at(-1))+nameAt(cur.dir,t.end),i)):[new Option('運用を選ぶと出ます','')]))}
 function pickOp(key){opK=-1;if(!key){cfg.op=null;st.lap=false;opList();sync();return}
  const dir=key[0],o=opsOf(kindNow(),dir).find(o=>dir+o.id+o.a[0].no===key);cfg.op={key,dir,o};cfg.play=false;opE=opEvents(o,dir);
- const t=opSec(),[a,b]=span(o);if(t<a||t>b)setClock(o.a[0].n[0]*60-30);opList();opTick(performance.now())}
-function opTick(now){const t=opSec();let i=opE.findLastIndex(e=>e.c<=t);if(i<0)i=0;if(i===opK)return;opK=i;const e=opE[i],dw=e.out?(e.out-e.c)*1e3:6e4;
+ const t=opSec(o),[a,b]=span(o);if(t<a||t>b)setClock(o.a[0].n[0]*60-30);opList();opTick(performance.now())}
+function opTick(now){const t=opSec(cfg.op.o);let i=opE.findLastIndex(e=>e.c<=t);if(i<0)i=0;if(i===opK)return;opK=i;const e=opE[i],dw=e.out?(e.out-e.c)*1e3:6e4;
  // 扉が閉まってから発車まで約8秒は全線図
  opLead=Math.max(12e3,dw-8e3);set({dir:cfg.op.dir,s:e.s,p:e.p,dest:e.dest,lap:!!e.out&&e.s===e.dest}); // lap＝行先と同じ駅だが、これから1周する
  if(!cfg.hold)start=pStart=now-Math.max(0,t-e.c)*1e3;
@@ -545,7 +545,7 @@ const manual=()=>{if(cfg.op)pickOp('')};
 $('dir').onchange=e=>{manual();set({dir:e.target.value})};$('side').onchange=e=>{set({side:e.target.value});if(cfg.op)opK=-1};$('dest').onchange=e=>{manual();set({dest:+e.target.value})};
 $('st').onchange=e=>{const s=+e.target.value;if(!(cfg.op&&opSeek(a=>a.s===s&&a.p===0)))set({s})};
 $('op').onchange=e=>pickOp(e.target.value);$('tr').onchange=e=>{const x=+e.target.value,i=opE.findIndex(a=>a.x===x&&a.p===0);opGo(i)};
-$('kind').onchange=()=>{const o=cfg.op;if(!o){opList();return}const d=o.dir,id=o.o.id,t=opSec(),L=opsOf(kindNow(),d),n=L.find(q=>q.id===id)||L.find(q=>{const [a,b]=span(q);return t>=a&&t<=b})||L[0];pickOp(d+n.id+n.a[0].no)};
+$('kind').onchange=()=>{const o=cfg.op;if(!o){opList();return}const d=o.dir,id=o.o.id,L=opsOf(kindNow(),d),n=L.find(q=>q.id===id)||L.find(q=>{const [a,b]=span(q),t=opSec(q);return t>=a&&t<=b})||L[0];pickOp(d+n.id+n.a[0].no)};
 $('op').onfocus=()=>opList();$('car').onchange=e=>set({car:+e.target.value});
 $('hold').onchange=e=>{cfg.hold=e.target.checked;cfg.holdAt=undefined};$('phase').onclick=e=>{const p=e.target.dataset.p;if(p&&!(cfg.op&&opSeek(a=>a.s===st.s&&a.p===+p)))set({p:+p})};
 $('play').onclick=()=>{cfg.play=!cfg.play;st.org=st.s;st.lap=false;start=pStart=performance.now();hk=bk='';sync()};$('prev').onclick=()=>cfg.op?opGo(opK-1):go(-1);$('next').onclick=()=>cfg.op?opGo(opK+1):go(1);
@@ -567,7 +567,7 @@ let emEl,emK='';function em(k){if(emK===(k||''))return;if(emEl)emEl.remove();emE
 ['em','sus'].forEach(b=>$(b).onclick=()=>em(emK===b?'':b));
 Promise.all(['LU','LUB','HV','HVB','HVI','FR','LM'].map(f=>document.fonts.load('20px '+f,'渋Aあ')).concat([['SC','现'],['KO','현'],['SCB','优'],['KOB','노']].map(([f,c])=>document.fonts.load('20px '+f,c)))).catch(()=>{}).then(()=>{opList();
  // 開いたとき：いま走っている外回りのうち、新宿にいちばん近い列車
- const t=opSec(),c=opsOf(kindNow(),'o').filter(o=>{const [a,b]=span(o);return t>=a&&t<=b}).map(o=>{const e=opEvents(o,'o').findLast(e=>e.c<=t);return [(e.s+3)%30,o]}).sort((a,b)=>a[0]-b[0])[0];
+ const c=opsOf(kindNow(),'o').filter(o=>{const [a,b]=span(o),t=opSec(o);return t>=a&&t<=b}).map(o=>{const t=opSec(o),e=opEvents(o,'o').findLast(e=>e.c<=t);return [(e.s+3)%30,o]}).sort((a,b)=>a[0]-b[0])[0];
  if(c)pickOp('o'+c[1].id+c[1].a[0].no);else sync();start=performance.now();opK=-1;requestAnimationFrame(frame)});
 </script>
 </body>
