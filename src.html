@@ -20,6 +20,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(10px,2.4vw,32px) clamp(10px,2.
 .cam #tint{display:block}
 #stage:fullscreen{width:100vw;height:100vh;box-shadow:none;background:#000;aspect-ratio:auto}
 .bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:clamp(18px,2.4vw,28px)}#run{flex:1 1 300px;margin:0;min-height:3.5em;white-space:pre-line;font-size:13.5px;color:var(--sub)}#run::first-line{font-size:17px;color:var(--ink)}
+#play span::before{content:"";display:inline-block;width:11px;height:12px;margin-right:7px;vertical-align:-1px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}#play[aria-pressed=true] span::before{clip-path:none;height:11px}@media(max-width:430px){.ctl{gap:6px;width:100%}.ctl button{flex:1 1 auto;font-size:14px;padding:6px 7px}}#play{min-width:calc(7em + 36px)}@media(max-width:385px){.ctl{gap:5px}.ctl button{font-size:13px;padding:6px 4px}#play{min-width:calc(7em + 28px)}#play span::before{margin-right:5px}}
 .tabs{display:flex;margin:16px 0;border-bottom:1px solid var(--line)}.tabs button{flex:1 1 0;min-height:44px;padding:6px 4px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;color:var(--sub)}.tabs button[aria-selected=true]{color:var(--ink);font-family:"LUB";border-bottom-color:var(--green)}
 .tabs button:enabled:hover{background:none;color:var(--ink)}.pane,.tabs,.src{max-width:640px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -54,7 +55,7 @@ summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}
 <body>
 <main>
 <div id="stage" role="img" aria-label="車内LCD"><div id="tint"></div></div>
-<div class="bar"><p id="run" aria-live="polite"></p><div class="row"><button id="gps" aria-pressed="false">乗車中の列車に連動</button><button id="full">全画面</button></div></div>
+<div class="bar"><p id="run" aria-live="polite"></p><div class="row ctl"><button id="play" aria-pressed="false"><span>自動で走らせる</span></button><button id="gps" aria-pressed="false">乗車中の列車に連動</button><button id="full">全画面</button></div></div>
 <div class="tabs" role="tablist" aria-label="操作"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">列車</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">表示</button></div>
 <div class="pane" role="tabpanel" id="p0" aria-labelledby="t0">
  <label class="f long">方向<select id="dir"><option value="o">外回り(時計回り,JY30→JY1)</option><option value="i">内回り(反時計回り,JY1→JY30)</option></select></label>
@@ -73,7 +74,7 @@ summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}
  <label class="f">見る扉<select id="side"><option value="r">進行方向 右側</option><option value="l">進行方向 左側</option></select></label>
  <div class="seg" id="phase"><button data-p="0">ただいま</button><button data-p="1">次は</button><button data-p="2">まもなく</button></div>
  <div class="pages"><div id="pages" role="group" aria-label="この状態のページ"></div><label class="chk"><input type="checkbox" id="hold">このページで止める</label></div>
- <div class="row nav"><button id="prev" aria-label="前の場面">‹ 戻る</button><button id="play">自動で走らせる</button><button id="next" aria-label="次の場面">進む ›</button></div>
+ <div class="row nav"><button id="prev" aria-label="前の場面">‹ 戻る</button><button id="next" aria-label="次の場面">進む ›</button></div>
  <label class="f" id="spw" style="margin-top:8px">進み方<select id="speed"><option value="fast">短縮（1駅 約60秒）</option><option value="real">実際の所要時間</option></select></label>
  <p id="note" aria-live="polite"></p>
  <details id="ext"><summary>特別な画面</summary>
@@ -372,6 +373,15 @@ function transfer(lang,M){const s=S[st.s],L=trOf(s);if(!L)return '';
  rows.forEach(r=>{o+=item(x0,y,r[0],lang,r[1]?235:480);if(r[1])o+=item(x2,y,r[1],lang,235);if(r[0][lang==='en'?2:1].includes('|'))y+=30;y+=43.3});
  return o}
 
+/* ========== ドアの絵 ========== */
+// 1080pの動画・寄りの動画・寄りの写真を正面に直して測った寸法。合わせ目の中心 x=237.4、扉は上端549〜下端690.8。こちら側・反対側とも同じ絵で、色だけ違う
+const DX=237.4;
+function doorArt(near){const g=near?[['0','#137ca3'],['.4','#137ca3'],['.56','#4f9dbd'],['.72','#8fbfd6'],['.9','#c3dbe8'],['1','#d6e4ee']]:[['0','#535359'],['.38','#55555b'],['.56','#85858d'],['.74','#b3b4bd'],['1','#dfe0e8']],st=a=>a.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('');
+ const win=`<path d="M3.600 0H54.300Q57.900 0 57.900 3.600V67.500Q57.900 71.100 54.300 71.100H3.600Q0 71.100 0 67.500V3.600Q0 0 3.600 0Z"`;
+ const glass=x=>`<g transform="translate(${x} 560.100)">${win} fill="url(#wg)"/><path d="M26.500 .5H54.300Q57.400 .5 57.400 3.600V50H45.900Z" fill="url(#gl)"/>${win} fill="none" stroke="${near?'#3c4663':'#44454d'}" stroke-width="1.700"/></g>`; // 映り込みの斜めの境は左右の扉とも同じ向き
+ const leaf=q=>{const X=q?DX+1.9:DX-81.7;return R(X,549,79.8,141.8,'url(#dg)')+R(X,678.3,79.8,12.500,'#c3c4d0')+R(q?DX+1.9:DX-10.9,549,9,129.3,`url(#${q?'yr':'yl'})`)+R(q?DX:DX-1.9,549,1.9,141.800,'#35352c')+glass(q?DX+13:DX-70.9)};
+ return [`<linearGradient id="wg" x2="0" y2="1">${st(g)}</linearGradient><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".13"/><stop offset=".65" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="dg" x2="0" y2="1"><stop stop-color="#f8f7fd"/><stop offset=".65" stop-color="#f2f1f9"/><stop offset=".91" stop-color="#dfe0ea"/></linearGradient><linearGradient id="yr"><stop stop-color="#ecd628"/><stop offset=".35" stop-color="#efdf58" stop-opacity=".7"/><stop offset="1" stop-color="#f4ec9a" stop-opacity="0"/></linearGradient><linearGradient id="yl" x1="1" x2="0"><stop stop-color="#ecd628"/><stop offset=".35" stop-color="#efdf58" stop-opacity=".7"/><stop offset="1" stop-color="#f4ec9a" stop-opacity="0"/></linearGradient>`,leaf(0),leaf(1),P('M149.700 692.400H325.100L344.400 706.600H130.400Z','#ecd826')]}
+
 /* ========== ホーム案内（まもなく） ========== */
 function fac(t,x,y,near){ // 中心x・下端/上端基準 y=ホーム内の基準線
  const W='#f1f1f8',D='#505158',e=`stroke="${D}" stroke-width="2.500" stroke-linejoin="round"`;let g='';
@@ -412,14 +422,13 @@ function platform(lang,page){const s=S[st.s],near=doorSide(st.s,st.dir)===st.sid
   pf.k.forEach(([t,x,v,far,nr])=>{const y=(near?nr:far)||ky(t),g=v?`<g transform="translate(${2*x} 0) scale(-1 1)">${fac(t,x,y)}</g>`:fac(t,x,y);o.push(FL?`<g transform="translate(1280 0) scale(-1 1)">${g}</g>`:g)})}
  // 下段：ドア案内 ⇔ 乗換
  if(page===1)o.push(R(0,535,1280,185,'#f0f0f6'),botTransfer(s));
- else if(near){o.push(`<linearGradient id="tg" x2="0" y2="1"><stop stop-color="#0f83a4"/><stop offset="1" stop-color="#14688f"/></linearGradient><linearGradient id="wg" x2="0" y2="1"><stop stop-color="#137ca3"/><stop offset=".42" stop-color="#2583a7"/><stop offset=".74" stop-color="#82b4cc"/><stop offset="1" stop-color="#d3e0ea"/></linearGradient><linearGradient id="dg" x2="0" y2="1"><stop stop-color="#f6f5fb"/><stop offset="1" stop-color="#e9e8f0"/></linearGradient><linearGradient id="sg" x2="0" y2="1"><stop stop-color="#7cb4cd"/><stop offset="1" stop-color="#2b7c9c"/></linearGradient><linearGradient id="yg"><stop stop-color="#efd72c"/><stop offset=".4" stop-color="#efd72c" stop-opacity=".5"/><stop offset="1" stop-color="#efd72c" stop-opacity="0"/></linearGradient>`,R(0,535,1280,185,'url(#tg)'),R(188,650,113,38,'url(#sg)'),P('M160 690.500H329.500L347.500 703.500H137.500Z','#f0d828'));
-  // 右扉の絵（合わせ目が左端）。左扉は左右反転
-  const door=`${R(0,550,80,138,'url(#dg)')}${R(0,677.500,80,10.500,'#cfd0dc')}${R(0,550,6,138,'url(#yg)')}${R(-1,550,1.5,138,'#3c3d33')}<g>${R(10,560,59.500,70,'url(#wg)',4)}<path d="M31 560H65.500Q69.500 560 69.500 564V608L44 590Z" fill="#fff" opacity=".07"/>${R(10,560,59.500,70,'none',4,'stroke="#59627a" stroke-width="1.500"')}</g>`;
-  o.push('<clipPath id="ck"><rect x="40" y="540" width="406" height="180"/></clipPath>',`<g clip-path="url(#ck)"><g class="dl"><g transform="translate(243.700 0) scale(-1 1)">${door}</g>${P('M110.600 625L131.500 607.500V616.500H151V633.500H131.500V642.500Z','#f2f2f8')}</g><g class="dr"><g transform="translate(245.500 0)">${door}</g>${P('M376 625L355.100 607.500V616.500H335.600V633.500H355.100V642.500Z','#f2f2f8')}</g><g class="dtri">${P('M203 686L243 659.500L283 686Z','#dc2428','stroke="#f3e3e8" stroke-width="2"')}</g></g>`,
-  T(846,623,'こちら側のドアが開きます',60,'r',{w:697,a:'middle',c:'#f6f6fb',k:1.5}),T(826,664,'Doors on this side will open.',36,'h',{w:490,a:'middle',c:'#f6f6fb',k:.5}))}
- else{o.push(`<linearGradient id="wg" x2="0" y2="1"><stop stop-color="#4c4c53"/><stop offset=".45" stop-color="#6d6d76"/><stop offset="1" stop-color="#cfced8"/></linearGradient><linearGradient id="dg" x2="0" y2="1"><stop offset=".6" stop-color="#f4f3f8"/><stop offset="1" stop-color="#cfd0d8"/></linearGradient>`,R(0,535,1280,185,'#535359'),P('M153 692H333L351 707H133Z','#f0c92c'));
-  [160,242].forEach((x,q)=>o.push(R(x,549,82,142,'url(#dg)'),R(q?x:x+78,549,4,142,'#f0c92c'),R(q?x+10:x+10,560,62,70,'url(#wg)',5,'stroke="#4a4a52" stroke-width="2.500"')));
-  o.push(R(240.5,549,3,142,'#77767c'),Ci(241,625,41,'#f6f4f8'),Ci(241,625,37,'#dc2428'),R(215,618.5,52,13,'#f8f6fa',1.5),T(846,623,'反対側のドアが開きます',60,'r',{w:697,a:'middle',c:'#f6f6fb',k:1.5}),T(826,664,'Doors on the opposite side will open.',36,'h',{w:652,a:'middle',c:'#f6f6fb',k:.5}))}
+ else{const [df,dl,dr,fl]=doorArt(near);
+  if(near){const ar=q=>P(`M${DX+q*133} 625.300L${DX+q*112.800} 606.800V614H${DX+q*92}V636.700H${DX+q*112.800}V643.800Z`,'#f2f2f8');
+   o.push(df+`<linearGradient id="tg" x2="0" y2="1"><stop stop-color="#0f83a4"/><stop offset="1" stop-color="#14688f"/></linearGradient><linearGradient id="sg" x2="0" y2="1"><stop stop-color="#7cb4cd"/><stop offset="1" stop-color="#1b7098"/></linearGradient>`,R(0,535,1280,185,'url(#tg)'),R(181,651.300,113,40,'url(#sg)'),fl,
+   '<clipPath id="ck"><rect x="34" y="540" width="406" height="180"/></clipPath>',`<g clip-path="url(#ck)"><g class="dl">${dl}${ar(-1)}</g><g class="dr">${dr}${ar(1)}</g><g class="dtri">${P(`M${DX-38.4} 686.300L${DX} 661L${DX+38.4} 686.300Z`,'#dc2428','stroke="#f6ecf2" stroke-width="2.400"')}</g></g>`,
+   T(841,623,'こちら側のドアが開きます',60,'r',{w:697,a:'middle',c:'#f6f6fb',k:1.5}),T(821,664,'Doors on this side will open.',36,'h',{w:490,a:'middle',c:'#f6f6fb',k:.5}))}
+  else o.push(df,R(0,535,1280,185,'#535359'),fl,dl,dr,Ci(DX,627,42,'#f6f4fa','stroke="#4b4c55" stroke-width="1.300"'),Ci(DX,627,37.300,'#d6262a'),R(DX-26.200,621.600,52.400,10.900,'#f8f6fc'),
+   T(841,623,'反対側のドアが開きます',60,'r',{w:697,a:'middle',c:'#f6f6fb',k:1.5}),T(821,664,'Doors on the opposite side will open.',36,'h',{w:652,a:'middle',c:'#f6f6fb',k:.5}))}
  return o.join('')}
 const DATE={五反田:['2020年3月現在','As of March, 2020'],大崎i:['2015年9月現在','As of September, 2015'],品川i:['2021年12月現在','As of December, 2021',1],高輪ゲートウェイi:['2020年3月現在','As of March, 2020'],浜松町i:['2020年3月現在','As of March, 2020'],渋谷i:['2024年7月現在','As of July, 2024',1],大塚i:['2015年9月現在','As of September, 2015'],上野:['2015年9月現在','As of September, 2015'],渋谷:['2024年7月現在','As of July, 2024',1],浜松町:['2015年9月現在','As of September, 2015'],田町:['2015年9月現在','As of September, 2015'],大崎:['2015年9月現在','As of September, 2015'],高輪ゲートウェイ:['2020年3月現在','As of March, 2020'],品川:['2021年12月現在','As of December, 2021',1]};
 function botTransfer(s){const L=trOf(s)||[],n=L.length;let o='';
@@ -559,8 +568,8 @@ function trkFix(f){const T=trk;if(!T)return;T.last=f.t;
  else if(T.b!=null){const c=sg*wrap(w.m-GS[T.b]);if(c>260)T.b=null;else if(still&&c<120&&far(f.q,GEO[T.b])<near){T.s=T.b;T.p=0;T.at=f.q;T.b=null}}
  // 停まるまでは次の駅へ進めない。停車を拾えなかったときだけ、駅を260m過ぎてから進む
  if(T.p){const d=far(f.q,GEO[T.s]),over=sg*wrap(w.m-GS[T.s]);if(still&&d<near){T.p=0;T.at=f.q;T.t0=f.t}else if(over>260){T.s=ahead(w,T.dir);T.p=1}
-  // まもなく：実車は田町（時速53km）・高輪ゲートウェイ（時速58km）とも約180m手前、田端は約110m手前（5号車）。着くまでの秒数でみて12秒ほど。前後の号車は1両20mでずらす
-  if(T.p===1&&far(f.q,GEO[T.s])+20*(T.dir==='o'?5-st.car:st.car-7)<Math.min(185,v===null?185:Math.max(140,v*12.5),.45*GL[T.dir==='o'?T.s:(T.s+29)%30]))T.p=2}
+  // まもなく：実車の記録（5号車）は田町180m・時速53km、高輪ゲートウェイ180m・58km、目黒250m・65km、田端110m。記録の遅れ約1秒を足すと、着くまで13秒ほどで揃う。前後の号車は1両20mでずらす
+  if(T.p===1&&far(f.q,GEO[T.s])+20*(T.dir==='o'?5-st.car:st.car-7)<Math.min(290,v===null?200:Math.max(140,v*13.5),.45*GL[T.dir==='o'?T.s:(T.s+29)%30]))T.p=2}
  T.d=far(f.q,GEO[T.s]);trkShow(f.t)}
 // 位置と時刻がいちばん合う列車。遅れより早着のほうを合いにくく数える
 function trkMatch(T,ms){const x=new Date(ms),t0=x.getHours()*3600+x.getMinutes()*60+x.getSeconds(),a=far(T.q,GEO[(T.s+(T.dir==='o'?1:29))%30]),fr=a/(a+T.d),R=[];
@@ -672,7 +681,7 @@ function go(k,a){let {s,p}=st;if(k>0){if(p===0){if(s===st.dest&&a&&st.org!==unde
 let pStart=0;
 function set(o){em(false);const keep=cfg.hold&&pages().L[pgI]?.[0];if(st.p===1&&cfg.info)cfg.base=(cfg.base+Math.floor((performance.now()-start)/24e3))%cfg.it.length;infoK=0;Object.assign(st,o);start=pStart=performance.now();hk=bk='';sync();cfg.holdAt=undefined;if(keep){const j=pages().L.findIndex(x=>x[0]===keep);if(j>0)jump(j)}}
 function sync(){lockUI();$('tr').disabled=!!trk||!cfg.op;$('dest').disabled=!!(trk||cfg.op);$('dir').value=st.dir;$('st').value=st.s;$('stn').dataset.no=S[st.s].no;$('dest').options[0].text=destOf(st.s).map(j=>S[j].ja).join('・')+'方面';$('dest').value=st.dest;$('car').value=st.car;$('side').value=st.side;$('info').value=cfg.run||(cfg.info?'info':'');
- document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').textContent=cfg.play?'停止する':'自動で走らせる';$('play').hidden=$('spw').hidden=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'連動を解除':'乗車中の列車に連動';if(!cfg.op&&!trk)$('run').textContent=['','次は ','まもなく '][st.p]+S[st.s].ja+(st.p?'':'　停車中')+'\n手動　'+(st.dir==='o'?'外':'内')+'回り';$('tmw').hidden=cfg.clk!=='fix';$('clk').value=cfg.clk;
+ document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').firstChild.textContent=cfg.play?'停止する':'自動で走らせる';$('play').disabled=$('speed').disabled=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'連動を解除':'乗車中の列車に連動';if(!cfg.op&&!trk)$('run').textContent=['','次は ','まもなく '][st.p]+S[st.s].ja+(st.p?'':'　停車中')+'\n手動　'+(st.dir==='o'?'外':'内')+'回り';$('tmw').hidden=cfg.clk!=='fix';$('clk').value=cfg.clk;
  stage.setAttribute('aria-label','車内LCD：'+['ただいま ','次は ','まもなく '][st.p]+S[st.s].ja);
  const fig=PF[S[st.s].ja+(st.dir==='o'?'':'i')],see=st.p===2||st.p===0&&doorSide(st.s,st.dir)===st.side;
  $('note').textContent=see&&(!fig||fig.est)?S[st.s].ja+'（'+(st.dir==='o'?'外':'内')+'回り）のホーム設備は、'+(fig?fig.est===2?'反対方向の実車映像を180°回して置いたものです。':(fig.b?'駅の案内板と':'')+'停車位置の公開情報から置いた目安です。実車の画面では未確認です。':'撮影素材がないため、号車とドア側だけを表示しています。'):''}
