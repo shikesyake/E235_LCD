@@ -47,7 +47,7 @@ button[aria-pressed=true],button[aria-pressed=true]:hover{background:#37383b;bor
 .chk input{width:18px;height:18px;accent-color:var(--green)}
 #note{color:var(--sub);font-size:13px;margin:12px 0 0}
 details{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
-summary{cursor:pointer;font-family:"LUB"}
+summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}#p3>.chk:first-child{margin-top:0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px;margin-top:10px}
 </style>
 </head>
@@ -76,10 +76,12 @@ summary{cursor:pointer;font-family:"LUB"}
  <div class="row nav"><button id="prev" aria-label="前の場面">‹ 戻る</button><button id="play">自動で走らせる</button><button id="next" aria-label="次の場面">進む ›</button></div>
  <label class="f" id="spw" style="margin-top:8px">進み方<select id="speed"><option value="fast">短縮（1駅 約60秒）</option><option value="real">実際の所要時間</option></select></label>
  <p id="note" aria-live="polite"></p>
+ <details id="ext"><summary>特別な画面</summary>
+  <label class="f">走行中<select id="info"><option value="">路線図</option><option value="info">運行情報</option><option value="sec">特別警戒のお知らせ</option><option value="mnr">優先席・マナーモード</option></select></label>
+  <div class="f" role="group" aria-label="異常時">異常時<div class="row"><button id="em" aria-pressed="false">急停車</button><button id="sus" aria-pressed="false">運転見合わせ</button></div></div>
+ </details>
 </div>
 <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
- <label class="f">走行中<select id="info"><option value="">路線図</option><option value="info">運行情報</option><option value="sec">特別警戒のお知らせ</option><option value="mnr">優先席・マナーモード</option></select></label>
- <div class="f" role="group" aria-label="異常時">異常時<div class="row"><button id="em" aria-pressed="false">急停車</button><button id="sus" aria-pressed="false">運転見合わせ</button></div></div>
  <label class="chk"><input type="checkbox" id="cam">写真の色味（青紫）に寄せる</label>
  <details><summary>運行情報の文面</summary>
   <div class="two"><label class="f">文面の組<select id="iset"><option value="b">運転見合わせ・遅延（8件）</option><option value="a">年末年始のお知らせ（1件）</option><option value="c">強風などの遅延（3件）</option><option value="d">新幹線遅延・直通運転中止（2件）</option><option value="e">快速遅延・一部運休（3件）</option></select></label><label class="f">編集する<select id="ii"></select></label></div>
