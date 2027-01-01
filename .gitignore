@@ -1,0 +1,5 @@
+# 組み立てた完成版（build.py で作る）
+/山手線E235系LCD.html
+node_modules/
+__pycache__/
+.env*
