@@ -87,7 +87,7 @@ summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}
   <div><label class="f">Line<input type="text" id="e0"></label><label class="f">Direction<input type="text" id="e1"></label><label class="f">Status<input type="text" id="e2"></label><label class="f">Cause<input type="text" id="e3"></label></div></div>
  </details>
 </div>
-<p class="src foot">非公式の個人制作です。JR東日本とは関係ありません。</p>
+<p class="src foot">個人制作の非公式サイトです。JR東日本とは一切関係ありません。</p>
 </main>
 <script>
 'use strict';
@@ -223,8 +223,18 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const dot=(s,f)=>FA[f]?.n===AD.jp&&s.includes('・');
 const mw=(s,z,f)=>{if(dot(s,f)){const p=s.split('・');cv.font=`${z}px ${FF[f]}`;const d=cv.measureText('・').width;return p.reduce((a,q)=>a+(q?mw(q,z,f):0),d*(p.length-1))}cv.font=fontOf(f,z);return cv.measureText(s).width};
 // o: a(揃え) w(この幅に合わせる) mx(最大幅) k(太らせ) c(色) ls(字間)
+// 実車の日本語は「新ゴ」で、四角の下に縦線が少し出る（足）。UD新ゴやBIZ UDには足が無いので、字の形を測って足す。値＝足が付く四角の数、町は左だけ
+const FOOT={田:1,谷:1,宿:1,目:1,白:1,日:1,西:1,品:2,町:0};let ftC={};
+function foot(ch,f){const A=FA[f],key=ch+f+(A?A.n:'');if(ftC[key])return ftC[key];const N=600,c=document.createElement('canvas');c.width=c.height=900;const x=c.getContext('2d',{willReadFrequently:true});x.font=A?`${A.st} ${A.w} ${N}px "${A.n}",${FF[f]}`:`${N}px ${FF[f]}`;x.fillText(ch,60,660);
+ const d=x.getImageData(0,0,900,900).data,on=(i,j)=>d[(j*900+i)*4+3]>127,half=ch==='町',row=j=>{const q=[];for(let i=0,b=-1;i<(half?354:900);i++){if(on(i,j)){if(b<0)b=i;q[q.length-(q.at(-1)?.[0]===b?1:0)]=[b,i+1]}else b=-1}return q.filter(a=>a[1]-a[0]>150)};
+ let j=840,q=[];while(j>360&&!(q=row(j)).length)j--;const o=[];
+ q.sort((a,b)=>b[1]-b[0]-a[1]+a[0]).slice(0,FOOT[ch]||1).forEach(([a,b])=>{const y=j-78;let l=a,r=b-1;while(l<b&&!on(l,y))l++;const l0=l;while(l<b&&on(l,y))l++;while(r>a&&!on(r,y))r--;const r0=r+1;while(r>a&&on(r,y))r--;const p=(u,v)=>v-u>9&&v-u<150&&o.push([(u-60)/N,(j-12-660)/N,(v-u)/N,.065]);p(l0,l);if(!half)p(r+1,r0)});return ftC[key]=o}
 function T(x,y,s,z,f,o={}){let w=mw(s,z,f)+(o.ls||0)*([...s].length-1),sx=1;if(o.ex){w*=1;sx=o.ex;if(o.mx&&w*sx>o.mx)sx=o.mx/w}else if(o.w)sx=o.w/w;else if(o.mx&&w>o.mx)sx=o.mx/w;
- const c=o.c||IK,A=FA[f],k=A?Math.max(0,(o.k||0)+A.d*z):o.k;return `<text transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" font-family="${A?`'${A.n}',`:''}${FF[f]}"${A?` font-weight="${A.w}" font-style="${A.st}"`:''} font-size="${z}" fill="${c}"${o.a?` text-anchor="${o.a}"`:''}${o.thin?` stroke="${o.bg}" stroke-width="${(o.thin*z).toFixed(2)}" stroke-linejoin="miter"`:k>0?` stroke="${c}" stroke-width="${+k.toFixed(2)}" stroke-linejoin="${A?'miter" stroke-miterlimit="2.5':'round'}"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${dot(s,f)?esc(s).replaceAll('・',`<tspan font-family="${FF[f]}" font-weight="400">・</tspan>`):esc(s)}</text>`}
+ const c=o.c||IK,A=FA[f],k=(A?Math.max(0,(o.k||0)+A.d*z):o.k)*(s==='鶯'?.4:1);let ft=''; // 鶯は画が多く、太らせるとつぶれる
+
+ if((f==='r'||f==='b')&&z>=20&&/[田谷宿目白日西品町]/.test(s)){const a=[...s],L=o.ls||0,W=mw(s,z,f)+L*a.length,x0=o.a==='middle'?-W/2:o.a==='end'?-W:0;a.forEach((ch,i)=>{if(ch in FOOT){const p=x0+(i?mw(a.slice(0,i).join(''),z,f)+L*i:0);ft+=foot(ch,f).map(q=>`M${(p+q[0]*z).toFixed(2)} ${(q[1]*z).toFixed(2)}h${(q[2]*z).toFixed(2)}v${(q[3]*z).toFixed(2)}h${(-q[2]*z).toFixed(2)}z`).join('')}});
+  if(ft)ft=`<path d="${ft}" transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" fill="${c}"${k>0?` stroke="${c}" stroke-width="${+k.toFixed(2)}"`:''}/>`}
+ return ft+`<text transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" font-family="${A?`'${A.n}',`:''}${FF[f]}"${A?` font-weight="${A.w}" font-style="${A.st}"`:''} font-size="${z}" fill="${c}"${o.a?` text-anchor="${o.a}"`:''}${o.thin?` stroke="${o.bg}" stroke-width="${(o.thin*z).toFixed(2)}" stroke-linejoin="miter"`:k>0?` stroke="${c}" stroke-width="${+k.toFixed(2)}" stroke-linejoin="${A?'miter" stroke-miterlimit="2.5':'round'}"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${dot(s,f)?esc(s).replaceAll('・',`<tspan font-family="${FF[f]}" font-weight="400">・</tspan>`):esc(s)}</text>`}
 const R=(x,y,w,h,c,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}" ${e}/>`;
 const Ci=(x,y,r,c,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`;
 const P=(d,c,e='')=>`<path d="${d}" fill="${c}" ${e}/>`;
@@ -233,7 +243,8 @@ const num=(x,y,n,z,c=IK)=>T(x,y+z*.362,String(n),z,'hb',{a:'middle',c,ls:String(
 // 字を均等に割り付け（x1〜x2は字面の左右端）
 function just(x1,x2,yc,s,z,f,o={}){const a=[...s];const p=(x2-x1-z)/(a.length-1);return a.map((ch,i)=>T(x1+z/2+p*i,yc+z*.38,ch,z,f,{...o,a:'middle'})).join('')}
 const isKanji=s=>/^[一-龠々]+$/.test(s);
-function badge(x,y,w,h,no,bw){const k=w/106;return R(x+bw/2,y+bw/2,w-bw,h-bw,'#fbfbff',Math.max(3,8*k),`stroke="${G}" stroke-width="${bw}"`)+T(x+w/2,y+h*.405,'JY',h*.345,'f',{a:'middle'})+T(x+w/2,y+h*.825,no,h*.49,'f',{a:'middle'})}
+// 枠は外側だけ角丸、内側の白は角が立つ（実車の寄りの動画）
+function badge(x,y,w,h,no,bw,ro=w*.118,up=0){return R(x,y,w,h,G,ro)+R(x+bw,y+bw,w-2*bw,h-2*bw,'#fbfbff',w*.012)+T(x+w/2,y+h*(.405-up),'JY',h*.345,'f',{a:'middle'})+T(x+w/2,y+h*(.825-up),no,h*.49,'f',{a:'middle'})}
 
 /* ========== ヘッダー ========== */
 function destOf(i){ // 表示駅より先にある主要2駅
@@ -253,8 +264,8 @@ function header(lang){const s=S[st.s],p=st.p;let o=R(0,0,1280,220,HD)+R(309,8,54
  const X=870;
  if(lang==='en')o+=T(X-5,195,s.en,145.5,'hb',{...W,a:'middle',mx:690,ex:1.06});
  else{const nm=lang==='ka'?s.kana:s.ja,n=[...nm].length;
-  if(isKanji(nm)&&n<=4){const w=[0,0,442,617,682][n];o+=just(X-w/2,X+w/2,141,nm,144,'b',{...W,k:-2})}
-  else o+=T(X,193,nm,lang==='ka'?142:144,'b',{...W,k:-2,a:'middle',mx:690})}
+  if(isKanji(nm)&&n<=4){const w=[0,0,442,617,682][n];o+=just(X-w/2,X+w/2,141,nm,144,'b',{...W,k:-.7})}
+  else o+=T(X,193,nm,lang==='ka'?142:144,'b',{...W,k:-.7,a:'middle',mx:690})}
  const c=clock();
  // 時計・号車は Helvetica Light（渋谷の写真で確認）。Light が無い時は Roman の縁を地の色で削って同じ線幅にする
  const LT=(f,a,b,q)=>FA[f]?.w<=300?[a,q]:[b,{...q,thin:.024,bg:HD}],[cz,co]=LT("ht",54.5,54.2,{...W,a:"middle",w:133.5}),[nz,no]=LT('ht',20.5,20.5,{...W,a:'end',ex:.92}),[sz,so]=LT('hi',61.8,63,{...W,a:'middle',ex:1.06,mx:57});o+=T(1029,56,c,cz,'ht',co);
@@ -326,11 +337,11 @@ function zoomMap(lang){const M=st.dir==='i';const fx=x=>M?1280-x:x; // 内回り
    else o+=`<g class="chev" data-x="${M?5:-5}" data-y="27">${wrap(P('M406 646L462 650L496 688L482 716L444 682L394 676Z',MK,'stroke="#e9e4ec" stroke-width="2.500"'))}</g>`+Ci(fx(475),609,43,'#fff8e6')+Ci(fx(475),609,39.5,YE)+num(fx(475),609,a.m,z.n)}
   else if(a.m!==undefined)o+=Ci(x,z.y,z.r,'#fafaff')+num(x,z.y,a.m,a.m>9?z.n*.88:z.n);
   else o+=Ci(x,z.y,z.d,'#f4f4fa');
-  const [bx,by,bw,bh]=z.b,X=M?1280-bx-bw:bx;o+=badge(X,by,bw,bh,s.no,Math.max(3.2,bw*.07));
+  const [bx,by,bw,bh]=z.b,X=M?1280-bx-bw:bx;o+=badge(X,by,bw,bh,s.no,bw*.094,bw*.095,.015);
   const [x1,x2,yc,sz]=z.t,w=x2-x1,A=M?1280-x2:x1,B=M?1280-x1:x2;
   if(lang==='en'&&s.ja==='高輪ゲートウェイ'){const e=sz*.6;o+=T(M?A+2:B+3-e,yc-3,'Takanawa',e,'hb',{c:gr,a:M?'':'end'})+T(M?A+2+e:B+3,yc-3+e*.9,'Gateway',e,'hb',{c:gr,a:M?'':'end'})}
   else if(lang==='en'){const e=ES[k];o+=T(M?A+2:B+2,yc+e*.36+6-k,s.en,e,'hb',{c:gr,a:M?'':'end',mx:w*1.155})}
-  else{const n=[...s.ja].length;if(n<=3)o+=just(A-1,B+1,yc,s.ja,sz,'r',{k:sz*.008,c:gr});else o+=T(M?A:B,yc+sz*.38,s.ja,sz,'r',{k:sz*.005,c:gr,a:M?'':'end',mx:n>4?w*1.155:w*1.145})}});
+  else{const n=[...s.ja].length;if(n<=3)o+=just(A-1,B+1,yc,s.ja,sz,'r',{k:sz*.024,c:gr});else o+=T(M?A:B,yc+sz*.38,s.ja,sz,'r',{k:sz*.021,c:gr,a:M?'':'end',mx:n>4?w*1.155:w*1.145})}});
  // （分）
  const ls=q.filter(a=>a.m!==undefined&&!(st.p&&a.i===st.s)).length+(st.p?1:0);
  const li=st.p?ls-1:ls;if(li>0&&li<5){const z=ZP[li],u=lang==='en'?'(min)':'(分)',w=[0,38,36,34,32][li];o+=T(M?fx(z.x)+z.r+4:z.x+z.r+4,z.y+6,u,w*.55,lang==='en'?'h':'r',{w:lang==='en'?w*1.15:w,k:.7})}
