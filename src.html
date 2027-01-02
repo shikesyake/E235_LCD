@@ -19,6 +19,9 @@ main{max-width:1240px;margin:0 auto;padding:clamp(10px,2.4vw,32px) clamp(10px,2.
 #tint{position:absolute;inset:0;pointer-events:none;background:#c6c3ee;mix-blend-mode:multiply;display:none}
 .cam #tint{display:block}
 #stage:fullscreen{width:100vw;height:100vh;box-shadow:none;background:#000;aspect-ratio:auto}
+#stage.big{position:fixed;inset:0;z-index:99;width:100%;height:100%;box-shadow:none;background:#000;aspect-ratio:auto}
+#stage.big::after{content:"タップで戻る";position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:5px 14px;border-radius:5px;background:#000a;color:#fff;font-size:14px;animation:fo .4s 2.2s forwards;pointer-events:none}
+@media(orientation:portrait){#stage:is(.big,.rot:fullscreen) svg{inset:auto;top:50%;left:50%;width:100vh;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}#stage.big::after{left:22px;top:50%;bottom:auto;transform:translate(-50%,-50%) rotate(90deg)}}
 .bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:clamp(18px,2.4vw,28px)}#run{flex:1 1 300px;margin:0;min-height:3.5em;white-space:pre-line;font-size:13.5px;color:var(--sub)}#run::first-line{font-size:17px;color:var(--ink)}
 #play span::before{content:"";display:inline-block;width:11px;height:12px;margin-right:7px;vertical-align:-1px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}#play[aria-pressed=true] span::before{clip-path:none;height:11px}@media(max-width:430px){.ctl{gap:6px;width:100%}.ctl button{flex:1 1 auto;font-size:14px;padding:6px 7px}}
 .tabs{display:flex;margin:16px 0;border-bottom:1px solid var(--line)}.tabs button{flex:1 1 0;min-height:44px;padding:6px 4px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;color:var(--sub)}.tabs button[aria-selected=true]{color:var(--ink);font-family:"LUB";border-bottom-color:var(--green)}
@@ -146,10 +149,14 @@ const PF={
 上野:{X:1,v:'l',l:[[1,462,0,'公園口・パンダ橋口・入谷口・東上野口','Park Gate·Panda Bridge Exit·Iriya Gate·Higashi-Ueno Exit'],[579,917.3,0,'広小路口・正面玄関口・浅草口','Central Gate'],[1014.3,1279,0,'不忍口・山下口','Shinobazu Gate·Yamashita Exit']],k:[['nd',26.5],['ecu',268],['ev',348.3],['nd',427.8],['sd',614.6],['xu',880.9],['sd',1147]],stem:[[26.7,0],[268.3,0],[348.3,0],[428.7,0],[615,0],[875.3,0],[1148,0]]},
 御徒町:{X:1,v:'l',l:[[475.3,647.3,0,'北口','North Exit'],[875,1046.7,0,'南口','South Exit']],k:[['xd',508.1],['ev',561.3],['su',614.8],['ev',907.3],['sd',1013.9]],stem:[[514,0],[561.3,0],[614.6,0],[907.5,0],[1014.1,0]]},
 有楽町i:{X:1,v:'l',l:[[294.5,668.2,0,'銀座口・日比谷口','Ginza Exit·Hibiya Exit'],[692.2,935.2,0,'中央口・中央西口','Central Exit·Central West Exit'],[935.2,1283.8,0,'京橋口・国際フォーラム口','Kyobashi Exit·International Forum Exit']],k:[['sd',347.8],['su',614.5],['ev',747.7],['dx',878.2,1],['sd',1067.4]],stem:[[348.0,0],[614.6,0],[747.8,0],[877.7,0],[1067.7,0]]},
+鶯谷:{X:1,v:'l',l:[[324.5,424.4,0,'北口','North Gate'],[1039.6,1280.4,0,'南口','South Gate']],k:[['su',373.8],['eu',1066.5],['ev',1119.3],['nu',1250.8]],stem:[[373.9,0],[1067,0],[1119.3,0],[1250.8,0]]},
+日暮里:{X:1,v:'l',l:[[234.8,540.6,0,'のりかえ階段・北改札口','North Gate'],[607.2,782.0,0,'のりかえ階段',''],[901.1,1046.3,0,'南改札口','South Gate'],[1107.0,1278.6,0,'のりかえ階段','']],k:[['nu',267.7],['ev',320.3],['nd',373.0],['ed',506.4],['ev',641.0],['nd',748.1],['nu',934.8],['ed',1013.7],['nu',1251.6]],stem:[[267.6,0],[320.3,0],[373.2,0],[506.6,0],[641.0,0],[748.3,0],[934.5,0],[1013.5,0],[1251.5,0]]},
 鶯谷i:{X:1,v:'l',l:[[100.6,355.4,0,'南口','South Gate'],[964.3,1065.1,0,'北口','North Gate']],k:[['nd',134.2],['ev',268.1],['ed',321.3],['sd',1014.1]],stem:[[134.4,0],[268.1,0],[321.5,0],[1014.4,0]]},
 日暮里i:{X:1,v:'l',l:[[155.4,327.1,0,'のりかえ階段',''],[447.8,621.7,0,'南改札口','South Gate'],[767.5,941.4,0,'のりかえ階段',''],[954.1,1235.3,0,'のりかえ階段・北改札口','North Gate']],k:[['nd',241.1],['eu',481.4],['nd',587.7],['nu',801.0],['ev',907.6],['eu',1014.3],['nu',1094.3],['ev',1174.6]],stem:[[241.3,0],[481.4,0],[587.9,0],[801.0,0],[907.6,0],[1014.3,0],[1094.4,0],[1174.6,0]]},
 西日暮里i:{X:1,v:'l',l:[[281.2,654.9,0,'出口','Exit·Tokyo Metro Chiyoda Line Transfer Gate']],k:[['cd',351.1],['ev',428.2],['su',587.9]],stem:[[351.5,0],[428.2,0],[588.0,0]]},
+田端:{X:1,l:[[420.9,567,0,'南口','South Gate'],[1039.1,1284.4,0,'北口','North Gate']],k:[['nu',453.5],['nd',533.2],['eu',1066.5],['nu',1253.7,0,37,37],['ev',1253.4,0,-36.2,-36.2]],stem:[[453.9,0],[534,0],[1066.6,0],[1255.1,0]]},
 田端i:{X:1,v:'l',l:[[421.3,568.5,0,'南口','South Gate'],[1040.4,1282.2,0,'北口','North Gate']],k:[['nu',455],['nd',534.5],['eu',1067.7],['nu',1255,0,0,37],['ev',1254.7,0,0,-36.2]],stem:[[454.5,0],[534.4,0],[1067.6,0],[1255.5,0]]},
+駒込:{X:1,l:[[287.2,461.0,0,'東口','East Exit'],[985.6,1281.1,0,'北口・南口','North Exit·South Exit']],k:[['ev',320.4],['su',427.1],['eu',1013.2],['ev',1120.2],['nu',1254.3]],stem:[[320.5,0],[427.1,0],[1013.2,0],[1120.1,0],[1254.1,0]]},
 駒込i:{X:1,v:'l',l:[[287.1,461.0,0,'東口','East Exit'],[1000,1300,0,'北口・南口','North Exit·South Exit']],k:[['ev',321.1],['su',427.8],['eu',1014.0],['ev',1138],['nu',1282]],stem:[[320.9,0],[427.5,0],[1026,0],[1138,0],[1275.3,0]]},
 巣鴨:{X:1,l:[[612.5,877.7,0,'出口','Front Exit·North Exit·South Exit']],k:[['ecu',665.4],['nd',824.2,0,-36.1,-36.1],['ev',824.5,0,36.3,36]],stem:[[665.5,0],[824.3,0]]},
 巣鴨i:{X:1,v:'l',l:[[612.7,880,0,'出口','Front Exit·North Exit·South Exit']],k:[['ecu',666.9],['nd',827.5,0,-36.1],['ev',827.4,0,36.3]],stem:[[666.8,0],[827.4,0]]},
@@ -164,6 +171,7 @@ const PF={
 目黒:{X:1,l:[[553.2,729.0,0,'出口','Central Gate'],[1067.1,1280.1,0,'東急口','Tokyu Line Transfer Gate']],k:[['nu',586.9,0,-36.1,-36.1],['ev',586.4,0,36.3,36.3],['cx',694.3],['xd',1148.6],['sd',1252.0]],stem:[[586.4,0],[694.7,0],[1152.8,0],[1252.6,0]]},
 目黒i:{X:1,v:'l',l:[[552.4,726.4,0,'出口','Central Gate'],[1065.7,1281.9,0,'東急口','Tokyu Line Transfer Gate']],k:[['nu',587.2,0,-36.1],['ev',586.8,0,36.3],['cx',693.3],['xd',1149.3],['sd',1254]],stem:[[586.4,0],[693.0,0],[1153.2,0],[1254.5,0]]},
 東京i:{X:1,v:'l',l:[[2,349.5,0,'丸の内南口・八重洲南口','Marunouchi South Gate·Yaesu South Gate'],[568.2,928.1,0,'丸の内中央口・八重洲中央口','Marunouchi Central Gate·Yaesu Central Gate'],[937.9,1272.5,0,'丸の内北口・八重洲北口','Marunouchi North Gate·Yaesu North Gate']],k:[['sd',28.0],['ev',107.9],['su',321.5],['cd',617.5],['cd',877.7,1],['ev',1014.3],['sd',1147.6]],stem:[[27.6,0],[107.9,0],[321.6,0],[618.0,0],[877.7,0],[1014.4,0],[1147.9,0]]},
+神田:{X:1,v:'l',l:[[526.6,833.2,0,'東口・北口','East Exit·North Exit'],[953,1259,0,'西口・南口','West Exit·South Exit']],k:[['xd',561.9],['ev',720.3],['su',800.7],['sd',986.8],['xd',1067],['ev',1225.8]],stem:[[566.5,0],[720.3,0],[800.9,0],[987,0],[1071.3,0],[1226,0]]},
 神田i:{X:1,v:'l',l:[[341.3,595.1,0,'西口・南口','West Exit·South Exit'],[900.8,1181.9,0,'東口・北口','East Exit·North Exit']],k:[['xd',376.3],['ev',481.5],['su',561.3],['xd',935.5],['ev',1040.8],['su',1147.8]],stem:[[380.8,0],[481.5,0],[561.4,0],[940.2,0],[1040.9,0],[1147.9,0]]},
 秋葉原i:{X:1,v:'l',l:[[208.9,809.6,0,'電気街口・昭和通り口・中央口・アトレ1口','Akihabara Electric Town Gate·Showa-dori Gate·Central Gate·atre1 Gate'],[153.7,914.7,1,'昭和通り口','Showa-dori Gate']],k:[['nu',187.9],['xd',296.3],['nd',401.3],['ev',454.9],['nu',508.2],['xu',613],['nd',667.8],['dx',718.6,1],['ed',880.9]],stem:[[187.7,1],[300.8,0],[401.4,1],[454.8,0],[508,1],[608.8,0],[667.8,1],[717.9,0],[880.8,1]]},
 御徒町i:{X:1,v:'l',l:[[261.1,408.5,0,'南口','South Exit'],[660.9,834.7,0,'北口','North Exit']],k:[['su',294.7],['ev',374.7],['sd',694.2],['ev',747.7],['xu',799.0]],stem:[[294.7,0],[374.7,0],[694.4,0],[747.7,0],[794.9,0]]},
@@ -197,14 +205,10 @@ const PF={
 /* 実車映像がない駅：階段などに近い「号車.ドア番号」（ドアは1号車側から1〜4）から置いた目安。末尾 i＝内回り
    D下り階段 X下りエスカレーター Y下り階段＋エスカレーター U上り階段 E上りエスカレーター C上り階段＋エスカレーター Vエレベーター。先頭の * はホーム内側の段
    末尾 r/l＝坂の高い側。外回りを左の扉から見た時の右/左で、駅の案内板（山手線 出口 のりかえ案内・外回り・2025年3月）から。隣り合うホームの内回りは、同じ改札の設備が同じ向きに並ぶものとして写した */
-const PX=`神田 西口・南口|West Exit·South Exit|V1.1 X3.1l D3.3l/東口・北口|East Exit·North Exit|D4.4r V5.25 X6.4l
-鶯谷 南口|South Exit|U1.1 V1.2 E2.3/北口|North Exit|D8.2
-日暮里 常磐線のりかえ通路|Jōban Line Transfer|U1.1/南改札口|South Gate|E1.4 U3.4/北改札口・京成線のりかえ口|North Gate·Keisei Line Transfer Gate|U5.25 V6.25 E7.25 U8.25 V9.1 U10.25
-田端 南口|South Exit|U4.2 U5.4/北口|North Exit|E10.3 U11.2 V11.4
-駒込 東口|East Exit|V3.1 D4.3/北口・南口|North Exit·South Exit|E10.2 V11.1 U11.4`;
+const PX=``; // 全駅が実車の写真になったので空（書き方は下の処理を参照）
 // 両方向が同じホームに着く駅では、外回りと内回りの図は互いに180°回した形になる（渋谷の両方向の実車で確認）
 const ISLE='五反田 目黒 恵比寿 高田馬場 目白 巣鴨 駒込'.split(' ');
-PX.split('\n').forEach(q=>{const [n,...v]=q.split(' '),inn=n.endsWith('i'),F=[];let B=1;
+PX&&PX.split('\n').forEach(q=>{const [n,...v]=q.split(' '),inn=n.endsWith('i'),F=[];let B=1;
  const G=v.join(' ').split('/').map(g=>{const [j,e,f]=g.split('|'),row=+(j[0]==='*');return {j:j.replace('*',''),e,row,f:f.split(' ').map(t=>{const [c,d]=t.slice(1).split('.'),h=t.match(/[rl]$/)?.[0],u=+c-1+(+(d[0]+'.'+(parseInt(d.slice(1))||0))-.5)/4,a={t:{D:'su',X:'xd',Y:'dx',U:'nu',E:'eu',C:'ecu',V:'ev'}[t[0]],x:63+106.8*(inn?11-u:u),row,h,v:+(h?(h==='r')!==('XY'.includes(t[0])!==inn):inn&&t[0]!=='V'&&ISLE.includes(n.slice(0,-1)))};if(h)B=2;F.push(a);return a})}});
  // 近すぎる絵は54ずつ離す
  F.sort((a,b)=>a.x-b.x);for(let k=0;k<60;k++){for(let i=1;i<F.length;i++){const d=54-(F[i].x-F[i-1].x);if(d>0){F[i-1].x-=d/2;F[i].x+=d/2}}F.forEach(a=>a.x=Math.min(1246,Math.max(34,a.x)))}F.forEach(a=>a.x=Math.round(a.x));
@@ -243,23 +247,26 @@ function foot(ch,f){const A=FA[f],key=ch+f+(A?A.n:'');if(ftC[key])return ftC[key
  q.sort((a,b)=>b[1]-b[0]-a[1]+a[0]).slice(0,FOOT[ch]||1).forEach(([a,b])=>{const y=j-78;let l=a,r=b-1;while(l<b&&!on(l,y))l++;const l0=l;while(l<b&&on(l,y))l++;while(r>a&&!on(r,y))r--;const r0=r+1;while(r>a&&on(r,y))r--;const p=(u,v)=>v-u>9&&v-u<150&&o.push([(u-60)/N,(j-12-660)/N,(v-u)/N,.065]);p(l0,l);if(!half)p(r+1,r0)});return ftC[key]=o}
 // 英語の「·」の前後は実車では約.17文字ずつ広い
 const ed=(x,y,s,z,f,o={})=>{const q=s.split('·'),e=o.ex||1,D=mw('·',z,f)*e+.35*z,W=q.reduce((a,b)=>a+mw(b,z,f)*e,0)+D*(q.length-1),c=o.w?o.w/W:o.mx&&W>o.mx?o.mx/W:1;let g='',p=x;q.forEach((b,i)=>{const w=mw(b,z,f)*e*c;g+=T(p,y,b,z,f,{k:o.k,c:o.c,ex:e*c});p+=w;if(i<q.length-1){g+=T(p+D*c/2,y,'·',z,f,{k:o.k,c:o.c,a:'middle'});p+=D*c}});return g},edw=(s,z,f)=>mw(s,z,f)+.35*z*(s.split('·').length-1);
-function T(x,y,s,z,f,o={}){let w=mw(s,z,f)+(o.ls||0)*([...s].length-1),sx=1;if(o.ex){w*=1;sx=o.ex;if(o.mx&&w*sx>o.mx)sx=o.mx/w}else if(o.w)sx=o.w/w;else if(o.mx&&w>o.mx)sx=o.mx/w;
- const c=o.c||IK,A=FA[f],k=(A?Math.max(0,(o.k||0)+A.d*z):o.k)*(s==='鶯'?.4:1);let ft=''; // 鶯は画が多く、太らせるとつぶれる
+function T(x,y,s,z,f,o={}){if(o.nk)cv.fontKerning='none';let w=mw(s,z,f)+(o.ls||0)*([...s].length-1),sx=1;cv.fontKerning='auto';if(o.ex){w*=1;sx=o.ex;if(o.mx&&w*sx>o.mx)sx=o.mx/w}else if(o.w)sx=o.w/w;else if(o.mx&&w>o.mx)sx=o.mx/w;
+ const c=o.c||IK,A=FA[f],k=(A?Math.max(0,(o.k||0)+A.d*z):o.k)*(s==='鶯'?.4:o.kf||1);let ft=''; // 鶯は画が多く、太らせるとつぶれる
  if((f==='r'||f==='b')&&z>=20&&dkn(s,f)){const a=[...s],L=o.ls||0,W=mw(s,z,f)+L*a.length,x0=o.a==='middle'?-W/2:o.a==='end'?-W:0;let g='';a.forEach((ch,i)=>{if(DK[ch]){const p=x0+(i?mw(a.slice(0,i).join(''),z,f)+L*i:0);g+=`<path d="${DK[ch][2]}" transform="translate(${p.toFixed(2)} 0) scale(${z})"/>`;a[i]=DK[ch][0]}});
   return `<g transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" fill="${c}"${k>0?` stroke="${c}" stroke-width="${(k/z).toFixed(4)}"`:''}>${g}</g>`+T(x,y,a.join(''),z,f,sx!==1?{...o,mx:0,w:0,ex:sx}:{...o,mx:0,w:0})}
 
  if((f==='r'||f==='b')&&z>=20&&/[田谷宿目白日西品町]/.test(s)){const a=[...s],L=o.ls||0,W=mw(s,z,f)+L*a.length,x0=o.a==='middle'?-W/2:o.a==='end'?-W:0;a.forEach((ch,i)=>{if(ch in FOOT){const p=x0+(i?mw(a.slice(0,i).join(''),z,f)+L*i:0);ft+=foot(ch,f).map(q=>`M${(p+q[0]*z).toFixed(2)} ${(q[1]*z).toFixed(2)}h${(q[2]*z).toFixed(2)}v${(q[3]*z).toFixed(2)}h${(-q[2]*z).toFixed(2)}z`).join('')}});
   if(ft)ft=`<path d="${ft}" transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" fill="${c}"${k>0?` stroke="${c}" stroke-width="${+k.toFixed(2)}"`:''}/>`}
- return ft+`<text transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" font-family="${A?`'${A.n}',`:''}${FF[f]}"${A?` font-weight="${A.w}" font-style="${A.st}"`:''} font-size="${z}" fill="${c}"${o.a?` text-anchor="${o.a}"`:''}${o.thin?` stroke="${o.bg}" stroke-width="${(o.thin*z).toFixed(2)}" stroke-linejoin="miter"`:k>0?` stroke="${c}" stroke-width="${+k.toFixed(2)}" stroke-linejoin="${A?'miter" stroke-miterlimit="2.5':'round'}"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${dot(s,f)?esc(s).replaceAll('・',`<tspan font-family="${FF[f]}" font-weight="400">・</tspan>`):esc(s).split('•').map((q,i)=>i?`<tspan font-size=".68em" dx="${(.235*mw('•',100,f)/100).toFixed(3)}em" dy="-.13em">•</tspan><tspan dx="${(.16*mw('•',100,f)/100).toFixed(3)}em" dy=".088em">${q}</tspan>`:q).join('')}</text>`}
+ return ft+`<text transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" font-family="${A?`'${A.n}',`:''}${FF[f]}"${A?` font-weight="${A.w}" font-style="${A.st}"`:''} font-size="${z}" fill="${c}"${o.nk?' style="font-kerning:none"':''}${o.a?` text-anchor="${o.a}"`:''}${o.thin?` stroke="${o.bg}" stroke-width="${(o.thin*z).toFixed(2)}" stroke-linejoin="miter"`:k>0?` stroke="${c}" stroke-width="${+k.toFixed(2)}" stroke-linejoin="${A?'miter" stroke-miterlimit="2.5':'round'}"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${dot(s,f)?esc(s).replaceAll('・',`<tspan font-family="${FF[f]}" font-weight="400">・</tspan>`):esc(s).split('•').map((q,i)=>i?`<tspan font-size=".68em" dx="${(.235*mw('•',100,f)/100).toFixed(3)}em" dy="-.13em">•</tspan><tspan dx="${(.16*mw('•',100,f)/100).toFixed(3)}em" dy=".088em">${q}</tspan>`:q).join('')}</text>`}
 const R=(x,y,w,h,c,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}" ${e}/>`;
 const Ci=(x,y,r,c,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`;
 const P=(d,c,e='')=>`<path d="${d}" fill="${c}" ${e}/>`;
 const CW={r:.36,b:.37,h:.36,hb:.362,f:.355};
 const num=(x,y,n,z,c=IK)=>T(x,y+z*.362,String(n),z,'hb',{a:'middle',c,ls:String(n).length>1?-z*.04:0});
 // 字を均等に割り付け（x1〜x2は字面の左右端）
+const NK=/^(Tabata|Tamachi|Yoyogi)$/; // 実車の英字は T・Y の後ろを詰めていない
 // 見出しの漢字：実車は新ゴ、ここはUD新ゴで、字の外形が少し違う。実車の写真・動画で測った字だけ [横倍率,横ずれ,縦倍率,縦ずれ] で合わせる（142px のとき）
-const HF={恵:[.989,.1,.991,-.8],比:[.98,0,1.002,-.2],寿:[.978,1,1.001,.1],五:[.993,-1.2,1.017,1.2],反:[.974,-.9,.975,-1.9],代:[1.002,1.5,1.002,.6],々:[.962,.4,.972,-1],木:[.989,-.5,1.005,.3],黒:[1.001,-.4,.998,.7],上:[1.006,0.8,1.005,1.1],野:[1,-1,1.007,0.7],御:[1.01,0.6,0.996,0.7],徒:[0.996,0.2,1,-0.1],町:[1.015,-0.1,0.993,0.2],秋:[0.993,-0.9,0.994,-0.5],葉:[0.997,0,1.003,0.1],原:[0.999,-0.3,0.995,0.2],品:[0.985,-0,0.98,-2.8],川:[1.01,0.7,1.02,0.5],東:[0.988,1,0.998,0.2],京:[0.99,0,1.008,0.7],渋:[0.995,-2,0.99,1],谷:[0.97,-0.2,0.979,-2.8],新:[1.003,-0.6,1.001,0.7],宿:[1.002,-0.7,0.98,-2.6],大:[0.994,-0.3,0.999,-0.4],崎:[1.013,-1.5,.997,.2],塚:[0.967,-1,0.983,-0.5],浜:[1.014,0.3,0.995,-0.5],松:[1.005,0.8,0.995,-0.5],有:[0.994,-0.1,1.01,0.2],楽:[1.008,0.2,0.996,0.2],神:[1,0.7,1,0.3],田:[0.992,-0.7,0.975,-2.5],鶯:[1.035,0,1.04,2.8],日:[0.945,-0.5,0.977,-3.3],暮:[0.995,-2,1.02,2.8],里:[1.005,-1.3,1.008,0.3],西:[0.988,1.2,0.981,-4.3],端:[0.993,-0.5,1.002,0.3],駒:[0.995,1,1.002,-0],込:[0.998,-1.5,0.959,-2.7],巣:[1.017,0.2,1.002,-0],鴨:[0.99,0,0.995,0.1],池:[1.034,1.1,0.988,-1.5],袋:[1,-0.7,1.005,-0.1],目:[0.951,-0.2,0.98,-2.5],白:[1.025,-2.2,0.974,-3.9],高:[1.001,-1.3,1.005,0.1],馬:[0.964,0.1,1.008,1.1],場:[1,-1,1,0]};
-function head(w,s,o){const a=[...s],z=142,y=193.16,p=(w-z)/(a.length-1),q=FA.b?.n===AD.jp;return a.map((c,i)=>{const x=865.5-w/2+z/2+p*i,h=q&&HF[c],t=T(0,0,c,z,'b',{...o,a:'middle'});return h?`<g transform="translate(${(x+h[1]).toFixed(2)} ${(y+h[3]).toFixed(2)}) scale(${h[0]} ${h[2]})">${t}</g>`:T(+x.toFixed(2),y,c,z,'b',{...o,a:'middle'})}).join('')}
+const HF={恵:[1.004,0.1,1.006,0.3],比:[.98,0,1.002,-.2],寿:[.978,1,1.001,.1],五:[1.001,-1,1.011,-0.4],反:[0.966,-0.5,0.97,-2.5],代:[1.005,2.1,1.001,-0],々:[.962,.4,.972,-1],木:[0.979,-0.6,1.001,0.9],黒:[1.008,0.1,1.013,1.8],上:[1.002,0.9,1,1.1],野:[1.01,-1,1.017,0.9],御:[1.015,0.6,1.003,0.8],徒:[0.996,0.2,1,-0.1],町:[1.016,-0.5,0.996,0.5],秋:[1.002,-0.9,1.005,0],葉:[1.016,0,1.015,0.9],原:[1.006,-0.5,1,0.5],品:[0.995,-0.3,0.99,-2.3],川:[1.007,0.9,1.01,-0.3],東:[1.006,0.7,1.009,0.7],京:[0.99,0,1.008,0.7],渋:[0.995,-2,0.99,1],谷:[0.97,-0.2,0.979,-2.8],新:[1.01,-0.8,1.008,0.9],宿:[1.002,-0.7,0.98,-2.6],大:[0.977,-0,0.985,-1],崎:[1.031,-1.2,1.015,0.9],塚:[0.979,-1.2,0.989,0.1],浜:[1.014,-0,0.995,0.2],松:[1.01,0.5,1.002,1.1],有:[0.994,-0.1,1.01,0.2],楽:[1.019,0.1,1.006,1],神:[1.005,0.7,1.002,0.9],田:[0.992,-0.7,0.975,-2.5],鶯:[1.035,0,1.04,2.8],日:[0.936,-0.3,0.972,-3.5],暮:[1.019,-2.4,1.038,3.9],里:[1.005,-1.3,1.008,0.3],西:[0.994,1.3,0.983,-4],端:[1.003,-0.5,1.012,1.5],駒:[1.018,1,1.019,1.1],込:[0.978,-1.6,0.944,-3.6],巣:[1.017,0.2,1.002,-0],鴨:[0.99,0,0.995,0.1],池:[1.034,1.1,0.988,-1.5],袋:[1,-0.7,1.005,-0.1],目:[0.962,0.5,0.978,-2.5],白:[1.022,-2.2,0.966,-4.1],高:[1.012,-0.9,1.016,1.3],馬:[0.976,-0,1.021,2.3],場:[1.029,-0.7,1.01,0.5],橋:[1.009,-0.5,1.026,1.5],久:[0.963,-0.7,0.975,-2.1],保:[0.995,-0.3,0.991,0.8]};
+// 見出しの漢字の線の太さ：実車の書体は画の多い字ほど細い。写真の白い面積の比から出した、太らせ量の倍率
+const HK={楽:0.87,東:0.81,京:0.93,神:0.88,秋:0.87,葉:0.76,原:0.89,御:0.8,徒:0.94,上:1.11,野:0.82,日:1.11,暮:0.69,西:0.87,端:0.79,駒:0.66,込:1.25,巣:0.79,鴨:0.61,大:1.21,塚:0.83,池:0.83,袋:0.86,白:1.1,高:0.71,馬:0.78,場:0.74,新:0.88,宿:0.88,代:1.09,木:1.06,黒:0.75,反:1.06,崎:0.67,品:0.88,川:1.12,浜:0.91,松:0.89,橋:0.69,恵:0.78,寿:0.85,渋:0.9,久:1.25};
+function head(w,s,o){const a=[...s],z=142,y=193.16,p=(w-z)/(a.length-1),q=FA.b?.n===AD.jp;return a.map((c,i)=>{const x=865.5-w/2+z/2+p*i,h=q&&HF[c],t=T(0,0,c,z,'b',{...o,a:'middle',kf:q&&HK[c]});return h?`<g transform="translate(${(x+h[1]).toFixed(2)} ${(y+h[3]).toFixed(2)}) scale(${h[0]} ${h[2]})">${t}</g>`:T(+x.toFixed(2),y,c,z,'b',{...o,a:'middle',kf:q&&HK[c]})}).join('')}
 // 1字ずつ中心を置く（扉の文。実車の写真で測った字送り）
 function each(X,y,s,z,f,w,o={}){return [...s].map((c,i)=>T(X[i],y,c,z,f,{...o,w,a:'middle'})).join('')}
 function just(x1,x2,yc,s,z,f,o={}){const a=[...s];const p=(x2-x1-z)/(a.length-1);return a.map((ch,i)=>T(x1+z/2+p*i,yc+z*.38,ch,z,f,{...o,a:'middle'})).join('')}
@@ -272,7 +279,7 @@ const DW=[.248,.157,.245,.231,.27,.229,.245,.235,.25,.245]; // 駅番号の数�
 function destOf(i){ // 表示駅より先にある主要2駅
  const r=[];for(let k=1;k<30&&r.length<2;k++){const j=step(i,k);if(MAJOR.has(j))r.push(j)}return r}
 // ひらがなの駅名：各字の左端（実車の写真）。最後の余分な1つは横幅の倍率
-const KP={新宿:[571,687,839,953,1067.5,.97],新大久保:[540,636,759.5,877,993,1091],目白:[612,821,997],大崎:[577,734,888,1039],品川:[587,714,870,1025],新橋:[596,724,885,1043],五反田:[580,719,873,1029.5],駒込:[591,730,879,1019],大塚:[569,727,880,1034],目黒:[610,817,996],恵比寿:[600,800,995],渋谷:[616.5,792,993],代々木:[605,803,1001.5],田端:[599.5,805.5,1004.5],巣鴨:[596,801,1005.5],秋葉原:[536,678,818,955,1096],池袋:[537.5,684,818,962,1077],原宿:[562,706,839,956,1071.5],鶯谷:[520,628,736,861,985,1112],西日暮里:[537,658,763,876,985,1111],高田馬場:[522,636,754,871,993,1114],有楽町:[548,652,742,835,924,1028,1111,.95],浜松町:[545,642,738,835,940,1037,1119,.965],高輪ゲートウェイ:[521.5,593.5,666,738,813,886,957,1027,1090,1151,1.01]};
+const KP={神田:[594,799.5,1005],日暮里:[600,741,879,1036],御徒町:[528,665,810.5,950.5,1086.5],新宿:[571,687,839,953,1067.5,.97],新大久保:[540,636,759.5,877,993,1091],目白:[612,821,997],大崎:[577,734,888,1039],品川:[587,714,870,1025],新橋:[596,724,885,1043],五反田:[580,719,873,1029.5],駒込:[591,730,879,1019],大塚:[569,727,880,1034],目黒:[610,817,996],恵比寿:[600,800,995],渋谷:[616.5,792,993],代々木:[605,803,1001.5],田端:[599.5,805.5,1004.5],巣鴨:[596,801,1005.5],秋葉原:[536,678,818,955,1096],池袋:[537.5,684,818,962,1077],原宿:[562,706,839,956,1071.5],鶯谷:[520,628,736,861,985,1112],西日暮里:[537,658,763,876,985,1111],高田馬場:[522,636,754,871,993,1114],有楽町:[548,652,742,835,924,1028,1111,.95],浜松町:[545,642,738,835,940,1037,1119,.965],高輪ゲートウェイ:[521.5,593.5,666,738,813,886,957,1027,1090,1151,1.01]};
 function header(lang){const s=S[st.s],p=st.p;let o=R(0,0,1280,220.7,HD)+R(308,8,53.4,199.8,'#67b32e');
  const W={c:'#f2f2f8'};
  // T の横棒の下に ō が入り込む（東京の実車写真）
@@ -288,7 +295,7 @@ function header(lang){const s=S[st.s],p=st.p;let o=R(0,0,1280,220.7,HD)+R(308,8,
  o+=s.code?R(373.9,65,125.7,153.7,'#2c2d2f',20):R(373.4,91.8,126.8,126.9,'#2c2d2f',17);if(s.code)o+=T(436.8,97.2,s.code,37.1,'f',{...W,a:'middle',ex:.943});
  o+=badge(383.9,102.3,105.7,105.7,s.no,10.5);
  const X=866;
- if(lang==='en'){const q=s.en.includes('Ō');o+=T(X-.8,q?199.300:192.3,s.en,145.5,'hb',{...W,a:'middle',mx:s.en[1]==='ū'?711:703,ex:1.055})}
+ if(lang==='en'){const q=s.en.includes('Ō');o+=T(X-.8,q?199.300:192.3,s.en,145.5,'hb',{...W,a:'middle',nk:NK.test(s.en),mx:{Komagome:668,Shinagawa:691}[s.en]||(s.en[1]==='ū'?711:703),ex:1.055})}
  else{const nm=lang==='ka'?s.kana:s.ja,n=[...nm].length;
   if(isKanji(nm)&&n<=4){o+=head([0,0,439,614.5,614.5][n],nm,{...W,k:-.4,ex:1.014})}
   else if(lang==='ka'){ // ひらがな：撮影のある駅は KP の位置。ない駅は字面の間を 3文字72・4文字24・5文字から14.5 でそろえる。太らせた線の幅も字面に含める
@@ -375,7 +382,7 @@ function zoomMap(lang){const M=st.dir==='i',ZP_=M?ZI:ZP,BD=M?BANDI:BAND;const fx
   const [bx,by,bw,bh]=z.b,X=M?1280-bx-bw:bx;o+=badge(X,by,bw,bh,s.no,bw*.094,bw*.095,.015);
   const [x1,x2,yc,sz]=z.t,w=x2-x1,A=M?1280-x2:x1,B=M?1280-x1:x2;
   if(lang==='en'&&s.ja==='高輪ゲートウェイ'){const e=sz*.6;o+=T(M?A-3.2:B+3-e,M?yc-5.5:yc-3,'Takanawa',e,'hb',{c:gr,a:M?'':'end',ex:M?1.02:1})+T(M?A-3.5+1.64*e:B+3,(M?yc-6:yc-3)+e*.9,'Gateway',e,'hb',{c:gr,a:M?'':'end',ex:M?1.02:1})}
-  else if(lang==='en'){const e=ES[k];o+=T(M?A+EI[k][0]:B+ER[k],yc+e*.36-1+(M?EI[k][1]:0),s.en,e,'hb',{c:gr,a:M?'':'end',ex:1.01,mx:M&&k<2?[280,248.7][k]:EM[k]})}
+  else if(lang==='en'){const e=ES[k],tb=s.en==='Tabata'&&!M;o+=T(M?A+EI[k][0]:B+ER[k]-(tb?[4.5,0,3.5,0,0][k]:0),yc+e*.36-1+(M?EI[k][1]:0),s.en,e,'hb',{c:gr,a:M?'':'end',ex:1.01,nk:NK.test(s.en),mx:M?k<2?[280,248.7][k]:EM[k]:k===0&&s.en==='Komagome'?268:k===0&&s.en==='Sugamo'?275:k===1&&s.en==='Yoyogi'?226.5:tb&&k===1?229:EM[k]})}
   else{const n=[...s.ja].length;if(n<=3)o+=just(M?A+[-1,-3.2,-2.6,0,1.1][k]:A-2.5,M?B+[1.7,4,3.8,.4,2.9][k]:B+1,yc,s.ja,sz,'r',{k:sz*.024,c:gr});else o+=T(M?(n>4?A-7.3:A):B+(n>4?5:k===3?3:0),yc+sz*.38,s.ja,sz,'r',{k:sz*.021,c:gr,a:M?'':'end',mx:n>4?w*(M?1.165:1.155):w*(!M&&k===3?1.176:1.145)})}});
  // （分）
  const ls=q.filter(a=>a.m!==undefined&&!(st.p&&a.i===st.s)).length+(st.p?1:0);
@@ -398,21 +405,24 @@ function icon(x,y,t,z=30){const c=C[t],k=z/30;let g;
  else if(t==='R')g=Ci(15,15,14.3,'#a6cbf2','stroke="#6a93c0" stroke-width="1.200"')+Ci(15,15,10.3,c)+T(15,20,'R',14,'hb',{a:'middle',c:'#fff'});
  else g=Ci(15,15,11.55,'#fbfbff',`stroke="${c}" stroke-width="6.900"`)+(t==='I'?P('M12.6 10.05H17.4V11.8H16.35V18.2H17.4V19.95H12.6V18.2H13.65V11.8H12.6Z','#1d1d26'):inked(t,14,'f',15,20,IW[t],{k:.5})); // 三田線のIは上下に横棒がある
  return `<g transform="translate(${x} ${y-15*k}) scale(${k})">${g}</g>`}
+const hw=s=>s.includes('（東北線）')?30.5:0; // 宇都宮線（東北線）のかっこは半角ぶんの幅（上野の実車）
+const par=(x,y,s,z,f,o)=>{const k=Math.min(1,o.mx/(mw(s,z,f)-hw(s)+o.ls*([...s].length-1)));let p=x,g='';s.split(/([（）])/).filter(Boolean).forEach(b=>{const q=b==='（'||b==='）';g+=T(p-(b==='（'?z*k/2:0),y,b,z,f,{k:o.k,ls:o.ls,ex:k});p+=(q?z/2:mw(b,z,f)+o.ls*b.length)*k});return g};
+let EW=1.086; // 英語の横倍率（2列の駅はやや狭い）
 function item(x,y,t,lang,cap=366){const ic=t[0].split(' ');let o='';ic.forEach((c,j)=>o+=icon(x+35.5*j,y,c));
  const tx=x+35.5*ic.length+(ic.length>1?-1:.5),L=t[lang==='en'?2:1].split('|'),z=lang==='en'?28.5:30.5;
- const ef=lang==='en'?1.065*Math.min(1,(cap<300?cap-35.5*ic.length:449)/(1.065*Math.max(...L.map(s=>edw(s,z,'h'))))):1;L.forEach((s,j)=>o+=lang==='en'?ed(tx,y+9.5+29.5*j,s,z,'h',{k:.45,ex:ef}):T(tx,y+11+30*j,s,z,'r',{k:.6,mx:Math.min(s==='湘南新宿ライン'?197.5:1e4,cap-35.5*ic.length),ls:-.4}));return o}
-const iw=(t,lang,cap=366)=>35.5*t[0].split(' ').length+Math.max(...t[lang==='en'?2:1].split('|').map(s=>lang==='en'?Math.min(cap<300?cap-35.5*t[0].split(' ').length:449,edw(s,28.5,'h')*1.065):Math.min(cap-35.5*t[0].split(' ').length,mw(s,30.5,'r')-.4*s.length)));
+ const ef=lang==='en'?EW*Math.min(1,(cap<300?cap-35.5*ic.length:449)/(EW*Math.max(...L.map(s=>edw(s,z,'h'))))):1;L.forEach((s,j)=>o+=lang==='en'?ed(tx,y+9.5+29.5*j,s,z,'h',{k:.45,ex:ef}):(hw(s)?par:T)(tx,y+11+30*j,s,z,'r',{k:.6,mx:Math.min(s==='湘南新宿ライン'?197.5:1e4,cap-35.5*ic.length),ls:-.4}));return o}
+const iw=(t,lang,cap=366)=>35.5*t[0].split(' ').length+Math.max(...t[lang==='en'?2:1].split('|').map(s=>lang==='en'?Math.min(cap<300?cap-35.5*t[0].split(' ').length:449,edw(s,28.5,'h')*EW):Math.min(cap-35.5*t[0].split(' ').length,mw(s,30.5,'r')-hw(s)-.4*s.length)));
 function transfer(lang,M){const s=S[st.s],L=trOf(s);if(!L)return '';
  let o=lang==='en'?T(M?21:1266.5,367,'Transfer at',30.4,'h',{a:M?'':'end',c:'#4b4b55'})+T(M?20.3:1269,M?400.2:399.5,s.en+' Station',30,'hb',{a:M?'':'end',ex:1.035}):T(M?22.5:1264.5,M?370.7:370,s.ja+'駅',29.9,'b',{a:M?'':'end',k:.5})+T(M?22:1265,M?403.5:402.5,'乗換えのご案内',30.1,'r',{a:M?'':'end',c:'#3c3c46'});
  // 行組み：日本語は5件以上で2列、英語は幅が許せば2列
- const rows=[];const W=s.ja==='品川'?500:485,SH=M&&s.ja==='渋谷'||lang==='en'&&(s.ja==='新宿'||s.ja==='池袋'),C1=SH?(s.ja==='渋谷'?230.5:232):M?267.5:235; // 品川は東海道線と上野東京ラインが同じ行（実車の映像）
- if(lang==='en'){for(let i=0;i<L.length;){const a=L[i],b=L[i+1];if(b&&L.length>4&&!a[2].includes('|')&&!b[2].includes('|')&&(iw(a,lang)+iw(b,lang)+12<=W&&!SH||SH&&iw(a,lang)<=(M&&s.ja==='渋谷'?231:290)&&iw(b,lang)<300)){rows.push([a,b]);i+=2}else{rows.push([a]);i++}}}
+ const rows=[];const UE=lang==='en'&&s.ja==='上野'&&!M,W=s.ja==='品川'?500:485,SH=M&&s.ja==='渋谷'||lang==='en'&&(s.ja==='新宿'||s.ja==='池袋'),C1=UE?272:SH?(s.ja==='渋谷'?230.5:232):M?267.5:235;EW=SH?1.068:UE?1.077:1.086; // 品川は東海道線と上野東京ラインが同じ行（実車の映像）
+ if(lang==='en'){for(let i=0;i<L.length;){const a=L[i],b=L[i+1];if(b&&L.length>4&&!a[2].includes('|')&&!b[2].includes('|')&&(iw(a,lang)+iw(b,lang)+12<=W&&!SH||UE&&iw(a,lang)<320||SH&&iw(a,lang)<=(M&&s.ja==='渋谷'?231:290)&&iw(b,lang)<300)){rows.push([a,b]);i+=2}else{rows.push([a]);i++}}}
  else if(L.length<5)L.forEach(a=>rows.push([a]));
  else for(let i=0;i<L.length;){if(L[i][1].includes('|')||!L[i+1]||/新幹線/.test(L[i][1])||iw(L[i],lang)>300)rows.push([L[i++]]);else{rows.push([L[i],L[i+1]]);i+=2}}
  const two=rows.filter(r=>r[1]),w1=Math.max(...(two.length?two:rows).map(r=>iw(r[0],lang,two.length?C1:400))),w2=two.length?Math.max(...two.map(r=>iw(r[1],lang,235))):0;
- const gap=SH?246.8:lang==='en'?w1+13:M&&w1>246?w1+32.5:Math.max(w1+13,246),full=Math.max(two.length?gap+w2:0,...rows.filter(r=>!r[1]).map(r=>iw(r[0],lang,480)));
- const x0=M?26.8:1264-full,x2=x0+(M&&two.length&&(SH||lang!=='en')?gap:full-w2);let y=M?438.5:437;const six=rows.reduce((a,q)=>a+1+q[0][lang==='en'?2:1].includes('|'),0)>5&&!SH; // 6行になる駅は行間がつまる（東京の実車）
- rows.forEach(r=>{o+=item(x0,y,r[0],lang,r[1]?C1:480);if(r[1])o+=item(x2,y,r[1],lang,235);if(r[0][lang==='en'?2:1].includes('|'))y+=six?30.2:30;y+=six?37.6:43.3});
+ const gap=UE?291.2:SH?246.8:lang==='en'?w1+13:M&&w1>246?w1+32.5:Math.max(w1+13,246),full=Math.max(two.length?gap+w2:0,...rows.filter(r=>!r[1]).map(r=>iw(r[0],lang,480)));
+ const x0=M?26.8:UE?779:(lang==='en'&&full<480?1268:1264)-full,x2=x0+(UE||M&&two.length&&(SH||lang!=='en')?gap:full-w2);let y=M?438.5:437;const six=rows.reduce((a,q)=>a+1+q[0][lang==='en'?2:1].includes('|'),0)>5&&!SH&&!UE; // 6行になる駅は行間がつまる（東京の実車）
+ rows.forEach((r,q)=>{o+=item(x0,y,r[0],lang,r[1]||SH&&!M&&q===rows.length-1&&iw(r[0],lang)<290?C1:480);if(r[1])o+=item(x2,y,r[1],lang,235);if(r[0][lang==='en'?2:1].includes('|'))y+=six?30.2:30;y+=six?37.6:43.3});
  return o}
 
 /* ========== ドアの絵 ========== */
@@ -482,7 +492,7 @@ function platform(lang,page){const s=S[st.s],near=doorSide(st.s,st.dir)===st.sid
  return o.join('')}
 // 英字の横の伸び（全駅の写真で実測。大半は同じ値、一部の札だけ詰まっている）
 const EX=e=>/^(Central Exit·C|Ginza|Maru|Exit·T|Park|South Gate·South E|Seibu|Toyama|Tokyu L)/.test(e)?1.027:/^(Hach|Tokyu I)/.test(e)?1.05:1.071;
-const DATE={巣鴨:['2015年9月現在','As of September, 2015'],大塚:['2015年9月現在','As of September, 2015'],池袋:['2017年8月現在','As of August, 2017'],新大久保:['2020年3月現在','As of March, 2020'],高田馬場:['2015年9月現在','As of September, 2015'],渋谷i:['2024年7月現在','As of July, 2024',1],恵比寿i:['2015年9月現在','As of September, 2015'],原宿i:['2020年3月現在','As of March, 2020'],代々木:['2017年8月現在','As of August, 2017'],渋谷:['2024年7月現在','As of July, 2024',1],原宿:['2020年3月現在','As of March, 2020'],目黒i:['2015年9月現在','As of September, 2015'],新宿i:['2021年9月現在','As of September, 2021'],高田馬場i:['2015年9月現在','As of September, 2015'],有楽町i:['2021年10月現在','As of October, 2021'],東京i:['2020年6月現在','As of June, 2020'],神田i:['2015年9月現在','As of September, 2015'],鶯谷i:['2015年9月現在','As of September, 2015'],日暮里i:['2020年6月現在','As of June, 2020'],西日暮里i:['2015年9月現在','As of September, 2015'],田端i:['2015年9月現在','As of September, 2015'],駒込i:['2020年3月現在','As of March, 2020'],巣鴨i:['2015年9月現在','As of September, 2015'],大塚i:['2015年9月現在','As of September, 2015'],秋葉原i:['2017年8月現在','As of August, 2017'],御徒町i:['2015年9月現在','As of September, 2015'],上野i:['2015年9月現在','As of September, 2015'],東京:['2020年6月現在','As of June, 2020'],秋葉原:['2017年8月現在','As of August, 2017'],御徒町:['2015年9月現在','As of September, 2015'],西日暮里:['2015年9月現在','As of September, 2015'],新宿:['2021年9月現在','As of September, 2021'],新橋i:['2021年9月現在','As of September, 2021',1],田町i:['2015年9月現在','As of September, 2015'],浜松町i:['2020年3月現在','As of March, 2020'],五反田i:['2020年3月現在','As of March, 2020'],五反田:['2020年3月現在','As of March, 2020'],品川i:['2021年12月現在','As of December, 2021',1],大崎i:['2015年9月現在','As of September, 2015'],高輪ゲートウェイi:['2020年3月現在','As of March, 2020'],浜松町i:['2020年3月現在','As of March, 2020'],上野:['2015年9月現在','As of September, 2015'],浜松町:['2015年9月現在','As of September, 2015'],田町:['2015年9月現在','As of September, 2015'],大崎:['2015年9月現在','As of September, 2015'],高輪ゲートウェイ:['2020年3月現在','As of March, 2020'],池袋i:['2017年8月現在','As of August, 2017'],有楽町:['2021年10月現在','As of October, 2021'],新橋:['2021年9月現在','As of September, 2021',1],品川:['2021年12月現在','As of December, 2021',1],目黒:['2015年9月現在','As of September, 2015'],恵比寿:['2015年9月現在','As of September, 2015']};
+const DATE={神田:['2015年9月現在','As of September, 2015'],鶯谷:['2015年9月現在','As of September, 2015'],日暮里:['2020年3月現在','As of March, 2020'],田端:['2015年9月現在','As of September, 2015'],駒込:['2020年3月現在','As of March, 2020'],巣鴨:['2015年9月現在','As of September, 2015'],大塚:['2015年9月現在','As of September, 2015'],池袋:['2017年8月現在','As of August, 2017'],新大久保:['2020年3月現在','As of March, 2020'],高田馬場:['2015年9月現在','As of September, 2015'],渋谷i:['2024年7月現在','As of July, 2024',1],恵比寿i:['2015年9月現在','As of September, 2015'],原宿i:['2020年3月現在','As of March, 2020'],代々木:['2017年8月現在','As of August, 2017'],渋谷:['2024年7月現在','As of July, 2024',1],原宿:['2020年3月現在','As of March, 2020'],目黒i:['2015年9月現在','As of September, 2015'],新宿i:['2021年9月現在','As of September, 2021'],高田馬場i:['2015年9月現在','As of September, 2015'],有楽町i:['2021年10月現在','As of October, 2021'],東京i:['2020年6月現在','As of June, 2020'],神田i:['2015年9月現在','As of September, 2015'],鶯谷i:['2015年9月現在','As of September, 2015'],日暮里i:['2020年6月現在','As of June, 2020'],西日暮里i:['2015年9月現在','As of September, 2015'],田端i:['2015年9月現在','As of September, 2015'],駒込i:['2020年3月現在','As of March, 2020'],巣鴨i:['2015年9月現在','As of September, 2015'],大塚i:['2015年9月現在','As of September, 2015'],秋葉原i:['2017年8月現在','As of August, 2017'],御徒町i:['2015年9月現在','As of September, 2015'],上野i:['2015年9月現在','As of September, 2015'],東京:['2020年6月現在','As of June, 2020'],秋葉原:['2017年8月現在','As of August, 2017'],御徒町:['2015年9月現在','As of September, 2015'],西日暮里:['2015年9月現在','As of September, 2015'],新宿:['2021年9月現在','As of September, 2021'],新橋i:['2021年9月現在','As of September, 2021',1],田町i:['2015年9月現在','As of September, 2015'],浜松町i:['2020年3月現在','As of March, 2020'],五反田i:['2020年3月現在','As of March, 2020'],五反田:['2020年3月現在','As of March, 2020'],品川i:['2021年12月現在','As of December, 2021',1],大崎i:['2015年9月現在','As of September, 2015'],高輪ゲートウェイi:['2020年3月現在','As of March, 2020'],浜松町i:['2020年3月現在','As of March, 2020'],上野:['2015年9月現在','As of September, 2015'],浜松町:['2015年9月現在','As of September, 2015'],田町:['2015年9月現在','As of September, 2015'],大崎:['2015年9月現在','As of September, 2015'],高輪ゲートウェイ:['2020年3月現在','As of March, 2020'],池袋i:['2017年8月現在','As of August, 2017'],有楽町:['2021年10月現在','As of October, 2021'],新橋:['2021年9月現在','As of September, 2021',1],品川:['2021年12月現在','As of December, 2021',1],目黒:['2015年9月現在','As of September, 2015'],恵比寿:['2015年9月現在','As of September, 2015']};
 // のりかえ1段の記号の左端（実車の写真）
 const BX={恵比寿i:[372.5,726],原宿:[409.8,666.4],代々木:[158.5,877.3],代々木i:[349.7,750],大崎:[47,398,630,1037],大崎i:[155.1,505.1,910.3],秋葉原:[148.8,507.8,952.8],有楽町:[414.2,665.1],神田:[453.1,677.6],日暮里:[222.3,456.6,693.2],西日暮里:[331.4,767.5],田端:[520.1],駒込:[543.2],巣鴨:[531.6],大塚:[511.9],高田馬場:[416.2,715.9],御徒町:[515.5],目黒:[246.4,556,815],恵比寿:[256.6,611,841.5],五反田:[369.4,682.1],田町:[519.6],新橋:[258.1,485,798.4]};
 // のりかえ2段で、列がそろわない駅 [左端,段,和文の幅,英文の幅]
@@ -619,6 +629,10 @@ let trk=null;
 // いまいる駅間：両端までの距離の和が駅間の長さにいちばん近い所。線路が曲がっていても崩れない
 function whereIs(q){let b=[1e9,0,0];for(let i=0;i<30;i++){const a=far(q,GEO[i]),c=far(q,GEO[(i+1)%30]),x=a+c-GL[i];if(x<b[0])b=[x,i,a/(a+c)]}let n=0;GEO.forEach((p,i)=>{if(far(q,p)<far(q,GEO[n]))n=i});return {x:b[0],i:b[1],m:GS[b[1]]+b[2]*GL[b[1]],n,dn:far(q,GEO[n])}}
 const ahead=(w,dir)=>dir==='o'?w.i:(w.i+1)%30;
+// 減速せずに同じ向きへ走り続けていれば、その向き（o／i）。はっきりしなければ空
+function runDir(h,v){const a=h[0],z=h.at(-1),dt=(z.t-a.t)/1e3,n=h.length;if(n<3||dt<4||!(v>4)||z.acc>50||h.some(f=>f.m===undefined))return '';
+ const d=wrap(z.m-a.m),g=Math.sign(d),L=Math.abs(d);if(L<Math.max(20,z.acc*(z.v==null?2.5:1))||L<.4*v*dt||L>2.5*v*dt||h.some((f,i)=>i&&g*wrap(f.m-h[i-1].m)<=0))return '';
+ const k=h[n>>1],slow=a.v!=null&&z.v!=null?z.v<a.v*.97-.1:g*wrap(z.m-k.m)/(z.t-k.t)<.9*g*wrap(k.m-a.m)/(k.t-a.t);return slow?'':g<0?'o':'i'}
 // 測位1回ごとの判定。f＝{t:時刻ms, q:[x,y]m, acc:誤差m, v:速さm/sまたはnull}
 function trkFix(f){const T=trk;if(!T)return;T.last=f.t;
  if(f.acc>250){T.msg='GPSの精度が低いため待っています（誤差 約'+Math.round(f.acc)+'m）';trkSay();return}
@@ -626,11 +640,12 @@ function trkFix(f){const T=trk;if(!T)return;T.last=f.t;
  const w=whereIs(f.q),h=T.h[0],dt=(f.t-h.t)/1e3,mv=dt>=4?far(f.q,h.q)/dt:null,v=f.v??mv,still=v!==null&&v<1&&(mv===null||mv<Math.max(1.5,f.acc*.05));T.w=w;T.v=v;T.still=still;
  if(w.x>1000){T.msg='山手線から離れています（最寄りは'+S[w.n].ja+'・約'+(w.dn/1e3).toFixed(1)+'km）';T.s=-1;trkSay();return}T.msg='';
  // 内外：実際に進んだ向きで決める。JY番号が減る向き（池袋→大塚→駒込）が外回り＝並びでは逆向き
- if(gap>45e3||T.a===undefined)T.a=w.m;
+ if(gap>45e3||T.a===undefined)T.a=w.m;f.m=w.m;
  if(f.acc<=150){const d=wrap(w.m-T.a),to=d<0?'o':'i';if(T.sure&&to===T.dir)T.a=w.m;else if(Math.abs(d)>(T.sure?Math.max(300,3*f.acc):Math.max(150,2*f.acc))){const turn=to!==T.dir;T.dir=to;T.sure=true;T.a=w.m;if(turn){T.s=-1;T.op=null}}}
+ const run=runDir(T.h,v);if(run){const turn=run!==T.dir;T.dir=run;T.sure=true;T.a=w.m;if(turn){T.s=-1;T.op=null}}
  if(gap>45e3)T.s=-1;if(gap>18e4)T.n=0;
  const sg=T.dir==='o'?-1:1,near=200;
- if(T.s<0){if(w.dn<near){T.s=w.n;T.p=still?0:2}else{T.s=ahead(w,T.dir);T.p=1}T.at=f.q;T.t0=f.t;T.b=null}
+ if(T.s<0){T.b=null;const c=sg*wrap(w.m-GS[w.n]);if(w.dn<near&&(run&&c>-110||v>12&&c>0)){T.b=w.n;T.s=(w.n+sg+30)%30;T.p=1}else if(w.dn<near){T.s=w.n;T.p=still?0:2}else{T.s=ahead(w,T.dir);T.p=1}T.at=f.q;T.t0=f.t}
  // 発車：着いて10秒たっていれば、歩くより速い動き（秒速1.6m超→2m超）が続いた時点。測位の間隔が長い端末のため、秒速3.2m超なら1回で決める。速さの値が無く位置が正確なら30m離れたら。それより早い動きは止まりきる前かもしれないので、位置で長めに見る
  else if(T.p===0){T.go=f.v>1.6?(T.go||0)+1:0;const q=T.sure&&f.t-T.t0>1e4&&(T.go>1&&f.v>2||f.v>3.2&&f.acc<=50||f.v===null&&f.acc<=15&&far(f.q,T.at)>30&&v>2);if(still)T.at=T.at.map((a,i)=>a+(f.q[i]-a)*.2);else{const d=far(f.q,T.at),c=sg*wrap(w.m-GS[T.s]);if(q||d>Math.max(60,f.acc*1.4)&&(v===null||v>2)&&(T.sure||d>260)&&(c>120||f.t-T.t0>15e3&&(c>40||d>110))){if(f.t-T.t0>15e4)T.wait=true;T.b=T.s;T.go=0;T.s=(T.s+sg+30)%30;T.p=1}}}
  // 発車とみたのに同じ駅でまた停まっていれば（ホームを歩いた、停まる位置を直したなど）、元の駅に戻す
@@ -781,7 +796,10 @@ function fill(){$('ij').value=cur().j;cur().e.forEach((v,i)=>$('e'+i).value=v)}
 function infoSet(k){cfg.set=k;cfg.it=copy(k);cfg.base=0;cfg.ver++;editor()}
 II.onchange=()=>{cfg.base=+II.value;start=performance.now();cfg.ver++;fill()};$('iset').onchange=e=>{infoSet(e.target.value);start=performance.now()};
 $('ij').oninput=e=>{cur().j=e.target.value;cfg.ver++};[0,1,2,3].forEach(i=>$('e'+i).oninput=e=>{cur().e[i]=e.target.value;cfg.ver++});editor();
-if(!stage.requestFullscreen)$('full').hidden=true;$('full').onclick=()=>stage.requestFullscreen().catch(()=>{});
+// 全画面：押しただけで横向きにする。Androidは画面の向きを横に固定し、固定できない端末（iPhone・iPad）は縦持ちのとき絵のほうを90度回す
+const touch=matchMedia('(pointer:coarse)').matches,big=on=>{stage.classList.toggle('big',on);document.documentElement.style.overflow=on?'hidden':''};
+$('full').onclick=e=>{e.stopPropagation();if(stage.requestFullscreen)stage.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation.lock('landscape')).catch(()=>stage.classList.toggle('rot',touch));else big(true)};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)stage.classList.remove('rot')});stage.addEventListener('click',()=>big(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')big(false)});
 // 急停車の割り込み画面（参考動画のサムネイルから採寸）
 function emergency(){const Y='#dfba32',I='#cfa92e',K='#0c0b08',t=(x,y,s,z,w)=>T(x,y,s,z,'b',{w,k:z*.045,c:K});
  return `<defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6d33e"/><stop offset=".3" stop-color="#c9bb38"/><stop offset=".62" stop-color="#a98f2b"/><stop offset="1" stop-color="#8c7420"/></linearGradient></defs>`+R(0,0,1280,720,Y)+R(30,28,1214,663,'url(#eg)',34)+R(51,47,1173,625,I,28)
