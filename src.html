@@ -94,7 +94,7 @@ summary{cursor:pointer;font-family:"LUB"}#ext[open] summary{margin-bottom:10px}
 'use strict';
 /* ========== 駅データ。並びは全線図と同じ（新宿→東京が下段、新大久保→神田が上段） ========== */
 // [漢字, かな, 英字, JY番号, 3レターコード]
-const S=[['新宿','しんじゅく','Shinjuku',17,'SJK'],['代々木','よよぎ','Yoyogi',18],['原宿','はらじゅく','Harajuku',19],['渋谷','しぶや','Shibuya',20,'SBY'],['恵比寿','えびす','Ebisu',21,'EBS'],['目黒','めぐろ','Meguro',22],['五反田','ごたんだ','Gotanda',23],['大崎','おおさき','Ōsaki',24,'OSK'],['品川','しながわ','Shinagawa',25,'SGW'],['高輪ゲートウェイ','たかなわゲートウェイ','Takanawa Gateway',26],['田町','たまち','Tamachi',27],['浜松町','はままつちょう','Hamamatsuchō',28,'HMC'],['新橋','しんばし','Shimbashi',29,'SMB'],['有楽町','ゆうらくちょう','Yūrakuchō',30],['東京','とうきょう','Tōkyō',1,'TYO'],['神田','かんだ','Kanda',2,'KND'],['秋葉原','あきはばら','Akihabara',3,'AKB'],['御徒町','おかちまち','Okachimachi',4],['上野','うえの','Ueno',5,'UEN'],['鶯谷','うぐいすだに','Uguisudani',6],['日暮里','にっぽり','Nippori',7,'NPR'],['西日暮里','にしにっぽり','Nishi-Nippori',8],['田端','たばた','Tabata',9],['駒込','こまごめ','Komagome',10],['巣鴨','すがも','Sugamo',11],['大塚','おおつか','Ōtsuka',12],['池袋','いけぶくろ','Ikebukuro',13,'IKB'],['目白','めじろ','Mejiro',14],['高田馬場','たかだのばば','Takadanobaba',15],['新大久保','しんおおくぼ','Shin-Ōkubo',16]]
+const S=[['新宿','しんじゅく','Shinjuku',17,'SJK'],['代々木','よよぎ','Yoyogi',18],['原宿','はらじゅく','Harajuku',19],['渋谷','しぶや','Shibuya',20,'SBY'],['恵比寿','えびす','Ebisu',21,'EBS'],['目黒','めぐろ','Meguro',22],['五反田','ごたんだ','Gotanda',23],['大崎','おおさき','Ōsaki',24,'OSK'],['品川','しながわ','Shinagawa',25,'SGW'],['高輪ゲートウェイ','たかなわげーとうぇい','Takanawa Gateway',26],['田町','たまち','Tamachi',27],['浜松町','はままつちょう','Hamamatsuchō',28,'HMC'],['新橋','しんばし','Shimbashi',29,'SMB'],['有楽町','ゆうらくちょう','Yūrakuchō',30],['東京','とうきょう','Tōkyō',1,'TYO'],['神田','かんだ','Kanda',2,'KND'],['秋葉原','あきはばら','Akihabara',3,'AKB'],['御徒町','おかちまち','Okachimachi',4],['上野','うえの','Ueno',5,'UEN'],['鶯谷','うぐいすだに','Uguisudani',6],['日暮里','にっぽり','Nippori',7,'NPR'],['西日暮里','にしにっぽり','Nishi-Nippori',8],['田端','たばた','Tabata',9],['駒込','こまごめ','Komagome',10],['巣鴨','すがも','Sugamo',11],['大塚','おおつか','Ōtsuka',12],['池袋','いけぶくろ','Ikebukuro',13,'IKB'],['目白','めじろ','Mejiro',14],['高田馬場','たかだのばば','Takadanobaba',15],['新大久保','しんおおくぼ','Shin-Ōkubo',16]]
 .map((a,i)=>({i,ja:a[0],kana:a[1],en:a[2],no:String(a[3]).padStart(2,'0'),code:a[4]||''}));
 const ix=n=>S.findIndex(s=>s.ja===n), MAJOR=new Set(['新宿','渋谷','品川','東京','上野','池袋'].map(ix));
 // 配列の添字が減る向き＝外回り。MIN[i]=駅iと駅i+1の間の分数（外回りの実車表示から）
@@ -105,10 +105,10 @@ const segMin=(from,d=st.dir)=>d==='o'?MIN[step(from,1,'o')]:MINI[from];
 const C={JC:'#f15a22',JB:'#e8c400',JS:'#e0233a',JA:'#10a29a',JU:'#f0702e',JJ:'#12a88c',JT:'#f0702e',JO:'#1766b8',JK:'#1da7d8',JE:'#c8243a',MO:'#34338f',G:'#f39700',M:'#e5171f',H:'#9a9ba0',T:'#009bbf',C:'#00a650',Y:'#c1a470',Z:'#7c6cb8',N:'#00ac9b',F:'#a5543a',A:'#d93f45',I:'#0079c2',S:'#b0bf1e',E:'#c4177c',R:'#00418e'};
 const TR={
 新宿:[['JC','中央線','Chūō Line'],['JB','中央線各駅停車','Chūō Line (Local)'],['JS','湘南新宿ライン','Shōnan-Shinjuku Line'],['JA','埼京線','Saikyō Line'],['tr','小田急線','Odakyū Line'],['tr','京王線','Keiō Line'],['M','丸ノ内線','Marunouchi Line'],['S','都営新宿線','Toei Shinjuku Line'],['E','都営大江戸線','Toei Ōedo Line']],
-代々木:[['JB','中央・総武線各駅停車','Chūō-Sōbu Line (Local)'],['E','都営大江戸線','Toei Ōedo Line']],
+代々木:[['JB','中央線各駅停車（千駄ヶ谷・四ッ谷方面）','Chūō Line Local (for Sendagaya & Yotsuya)'],['E','都営大江戸線','Toei Ōedo Line']],代々木i:[['JB','中央・総武線各駅停車','Chūō-Sōbu Line (Local)'],['E','都営大江戸線','Toei Ōedo Line']],
 原宿:[['C','千代田線','Chiyoda Line'],['F','副都心線','Fukutoshin Line']],
 渋谷:[['JS','湘南新宿ライン','Shōnan-Shinjuku Line'],['JA','埼京線','Saikyō Line'],['tr','東急東横線','Tōkyū Tōyoko Line'],['tr','東急田園都市線','Tōkyū Den-en-toshi Line'],['tr','京王井の頭線','Keiō Inokashira Line'],['G','銀座線','Ginza Line'],['Z','半蔵門線','Hanzōmon Line'],['F','副都心線','Fukutoshin Line']],
-恵比寿:[['JS','湘南新宿ライン','Shōnan-Shinjuku Line'],['JA','埼京線','Saikyō Line'],['H','日比谷線','Hibiya Line']],
+恵比寿i:[['JS','湘南新宿ライン','Shōnan-Shinjuku Line'],['H','日比谷線','Hibiya Line']],恵比寿:[['JS','湘南新宿ライン','Shōnan-Shinjuku Line'],['JA','埼京線','Saikyō Line'],['H','日比谷線','Hibiya Line']],
 目黒:[['tr','東急目黒線','Tōkyū Meguro Line'],['N','南北線','Namboku Line'],['I','都営三田線','Toei Mita Line']],
 五反田:[['tr','東急池上線','Tōkyū Ikegami Line'],['A','都営浅草線','Toei Asakusa Line']],
 大崎:[['JS','湘南新宿ライン','Shōnan-Shinjuku Line'],['JA','埼京線','Saikyō Line'],['tr','相鉄線直通','Through service to Sōtetsu Line'],['R','りんかい線','Rinkai Line']],
@@ -152,8 +152,10 @@ const PF={ // 無印＝外回りを右側の扉で見た配置。v:'l'＝左側�
 池袋i:{X:1,v:'l',l:[[71.2,199,0,'北口','North Gate'],[231.7,359.2,0,'中央口2','Central 2 Gate'],[448.4,1047.9,0,'中央口1・南口','Central 1 Gate·South Gate'],[1053.9,1282.8,0,'メトロポリタン口','Metropolitan Gate']],k:[['su',135.4],['sd',294.9],['sd',481.5],['su',668],['su',827.7],['ev',881],['cd',1011.2,1],['nu',1254.7]],stem:[[135,0],[295.3,0],[481.8,0],[668.1,0],[827.8,0],[881,0],[1011,0],[1254.9,0]]},
 目白i:{X:1,v:'l',l:[[0,428.4,0,'出口','Exit']],k:[['ev',27.0],['nd',107.0],['nd',187.3],['ed',400.7]],stem:[[26.6,0],[107.1,0],[187.3,0],[400.9,0]]},
 高田馬場i:{X:1,v:'l',l:[[320.4,666.8,0,'早稲田口','Waseda Exit'],[673.9,980.3,0,'西武新宿線のりかえ専用口','Seibu Shinjuku Line Transfer Exit'],[1165.7,1281.2,0,'戸山口','Toyama Exit']],k:[['sd',347.4],['su',481.1],['ev',560.9],['xu',638.4],['nu',773.8],['nd',880.1],['sd',1254]],stem:[[347.6,0],[480.8,0],[560.6,0],[634.5,0],[773.5,0],[880.0,0],[1253.6,0]]},
-新宿i:{X:1,v:'l',z:0.94,l:[[780.1,1282.5,0,'新南改札・甲州街道改札・ミライナタワー改札','New South Gate·Koshu-Kaido Gate·Miraina Tower Gate',24,13.45],[1020.5,1227.8,1,'南改札・東南改札','South Gate·South East Gate',24,14.3],[633.9,994.9,1,'中央東改札・中央西改札','Central East Gate·Central West Gate',25.1,15.8],[314.6,595.0,0,'東改札・西改札','East Gate·West Gate',24,14.1]],k:[['sd',347.6],['ev',454.7],['dxn',563.5],['dxn',670.0],['xd',829.4],['su',960.9],['cxu',1094.3],['ev',1147.8],['nu',1201.3],['eu',1254.6]],stem:[[348.1,0],[454.7,0],[564.6,0],[671.4,1],[833.3,1],[960.9,1],[1095.0,1],[1149.1,1],[1202.0,1],[1255.0,0]]},
+新宿i:{X:1,v:'l',z:0.94,l:[[780.1,1282.5,0,'新南改札・甲州街道改札・ミライナタワー改札','New South Gate·Koshu-Kaido Gate·Miraina Tower Gate',24,13.45],[1020.5,1227.8,1,'南改札・東南改札','South Gate·South East Gate',24,14.05],[633.9,994.9,1,'中央東改札・中央西改札','Central East Gate·Central West Gate',25.1,16],[314.6,595.0,0,'東改札・西改札','East Gate·West Gate',24,14.1]],k:[['sd',347.6],['ev',454.7],['dxn',563.5],['dxn',670.0],['xd',829.4],['su',960.9],['cxu',1094.3],['ev',1147.8],['nu',1201.3],['eu',1254.6]],stem:[[348.1,0],[454.7,0],[564.6,0],[671.4,1],[833.3,1],[960.9,1],[1095.0,1],[1149.1,1],[1202.0,1],[1255.0,0]]},
 代々木i:{X:1,v:'l',l:[[314.7,488.6,0,'北口','North Exit'],[847.6,1021.5,0,'西口・東口','West Exit·East Exit']],k:[['xd',349.8],['su',454.9],['sd',880.8],['ev',934.3],['su',987.6]],stem:[[354.2,0],[454.9,0],[881.0,0],[934.3,0],[987.7,0]]},
+恵比寿:{X:1,l:[[232.9,540.6,0,'西口','West Gate'],[661.3,942.2,0,'東口','East Gate']],k:[['sd',265.4],['ev',398.2],['xu',504.0],['eu',695.0],['nd',908.3]],stem:[[265.5,0],[398.6,0],[500.1,0],[695.0,0],[908.6,0]]},
+目黒:{X:1,l:[[553.2,729.0,0,'出口','Central Gate'],[1067.1,1280.1,0,'東急口','Tokyu Line Transfer Gate']],k:[['nu',586.9,0,-36.1,-36.1],['ev',586.4,0,36.3,36.3],['cx',694.3],['xd',1148.6],['sd',1252.0]],stem:[[586.4,0],[694.7,0],[1152.8,0],[1252.6,0]]},
 目黒i:{X:1,v:'l',l:[[552.4,726.4,0,'出口','Central Gate'],[1065.7,1281.9,0,'東急口','Tokyu Line Transfer Gate']],k:[['nu',587.2,0,-36.1],['ev',586.8,0,36.3],['cx',693.3],['xd',1149.3],['sd',1254]],stem:[[586.4,0],[693.0,0],[1153.2,0],[1254.5,0]]},
 東京i:{X:1,v:'l',l:[[2,349.5,0,'丸の内南口・八重洲南口','Marunouchi South Gate·Yaesu South Gate'],[568.2,928.1,0,'丸の内中央口・八重洲中央口','Marunouchi Central Gate·Yaesu Central Gate'],[937.9,1272.5,0,'丸の内北口・八重洲北口','Marunouchi North Gate·Yaesu North Gate']],k:[['sd',28.0],['ev',107.9],['su',321.5],['cd',617.5],['cd',877.7,1],['ev',1014.3],['sd',1147.6]],stem:[[27.6,0],[107.9,0],[321.6,0],[618.0,0],[877.7,0],[1014.4,0],[1147.9,0]]},
 神田i:{X:1,v:'l',l:[[341.3,595.1,0,'西口・南口','West Exit·South Exit'],[900.8,1181.9,0,'東口・北口','East Exit·North Exit']],k:[['xd',376.3],['ev',481.5],['su',561.3],['xd',935.5],['ev',1040.8],['su',1147.8]],stem:[[380.8,0],[481.5,0],[561.4,0],[940.2,0],[1040.9,0],[1147.9,0]]},
@@ -163,7 +165,7 @@ const PF={ // 無印＝外回りを右側の扉で見た配置。v:'l'＝左側�
 東京:{X:1,v:'l',l:[[31,373.5,0,'丸の内北口・八重洲北口','Marunouchi North Gate·Yaesu North Gate'],[470,840.3,0,'丸の内中央口・八重洲中央口','Marunouchi Central Gate·Yaesu Central Gate'],[928,1275.3,0,'丸の内南口・八重洲南口','Marunouchi South Gate·Yaesu South Gate']],k:[['dx',131.7,1],['ev',269],['dx',537.8],['dx',771.2,1],['sd',1040.8],['ev',1174.3]],stem:[[132.7,0],[269,0],[538.7,0],[771.3,0],[1040.8,0],[1174.3,0]]},
 秋葉原:{X:1,v:'l',l:[[183,1020,0,'昭和通り口','Showa-dori Gate'],[274,872.8,1,'電気街口・昭和通り口・中央口・アトレ1口','Akihabara Electric Town Gate·Showa-dori Gate·Central Gate·atre1 Gate']],k:[['eu',215],['cd',375],['nu',428.9],['xd',481.4],['nd',586.8],['ev',641.1],['nu',695],['xu',773.6],['nd',827],['ed',986.9]],stem:[[215.3,0],[378.9,1],[428.7,0],[487.2,1],[588.2,0],[640.9,1],[694.8,0],[767.8,1],[827.7,0],[987.2,0]]},
 西日暮里:{X:1,v:'l',l:[[630,1000,0,'出口','Exit·Tokyo Metro Chiyoda Line Transfer Gate']],k:[['sd',694.6],['ev',854.5],['cd',933.8,1]],stem:[[695.3,0],[854.6,0],[931,0]]},
-五反田:{X:1,v:'l',l:[[1,209.5,0,'東急池上線のりかえ口','Tokyu Ikegami Line Transfer Exit',19.2,13.2],[212,584,0,'出口','East Exit·West Exit',21.5,13.6]],k:[['ev',26,0,-35.5,37],['cx',26.5,0,39.5,-42],['cd',241.7],['ev',424.3],['su',557.5]],stem:[[26.5,0],[241.7,0],[424.3,0],[557.5,0]]},
+五反田:{X:1,v:'l',l:[[2.8,211.3,0,'東急池上線のりかえ口','Tokyu Ikegami Line Transfer Exit',19.2,13.2],[213.8,586.2,0,'出口','East Exit·West Exit',21.5,13.6]],k:[['ev',28,0,-35.5,37],['cx',28.3,0,39.5,-42],['cd',243.5],['ev',426.1],['su',559.4]],stem:[[28.3,0],[243.5,0],[426.1,0],[559.2,0]]},
 大崎i:{X:1,v:'l',l:[[606.4,940.2,0,'北改札口','North Gate'],[952.7,1073.8,0,'南改札口','South Gate']],k:[['nu',640.6],['ev',747.1],['ed',906.6],['eu',1014.0]],stem:[[640.2,0],[746.7,0],[906.6,0],[1013.3,0]]},
 五反田i:{X:1,v:'l',l:[[692.7,1067.7,0,'出口','East Exit·West Exit'],[1069.5,1280.5,0,'東急池上線のりかえ口','Tokyu Ikegami Line Transfer Exit',19.2,13.2]],k:[['sd',719.9],['ev',853.5],['dxu',1037.7],['ecu',1254.2,0,-36.1],['ev',1254.2,0,36.3]],stem:[[719.9,0],[853.1,0],[1036.5,0],[1254.0,0]]},
 品川i:{X:1,v:'l',l:[[473.2,1154.1,0,'中央改札・京急線のりかえ口','Central Gate·Keikyu Line Transfer Gate'],[1179.9,1282.3,0,'北改札','North Gate']],k:[['ecu',507.1],['ev',613.9],['nu',747.3],['nd',960.6],['cx',1120.9],['cxu',1253.7]],stem:[[507.0,0],[613.6,0],[746.9,0],[960.4,0],[1120.8,0],[1254.5,0]]},
@@ -171,23 +173,25 @@ const PF={ // 無印＝外回りを右側の扉で見た配置。v:'l'＝左側�
 浜松町i:{X:1,v:'l',l:[[767.8,1075.3,0,'南口','South Exit'],[1180.9,1283.3,0,'北口','North Exit']],k:[['nu',801.2],['ev',961.1],['ed',1041.0],['sd',1254.7]],stem:[[801.0,0],[961.2,0],[1041.2,0],[1255.1,0]]},
 田町i:{X:1,v:'l',l:[[448.3,700.3,0,'南改札口','South Gate'],[927.9,1128.6,0,'北改札口','North Gate']],k:[['nu',481.5],['ev',534.7],['eu',588.1],['nu',667.9],['cxu',961.1],['nd',1094.3]],stem:[[481.5,0],[534.7,0],[588.1,0],[667.9,0],[961.1,0],[1094.6,0]]},
 新橋i:{X:1,v:'l',l:[[367.9,693.3,0,'南改札','South Gate'],[696.3,861.9,0,'北改札','North Gate']],k:[['sd',401.2],['su',534.6],['ev',694.6],['sd',827.8]],stem:[[401.4,0],[534.7,0],[684.7,0],[704.7,0],[828.0,0]]},
-浜松町:{l:[[693,1079,0,'南口','South Exit'],[1186,1285,0,'北口','North Exit']],k:[['eu',726],['nu',835],['ev',940],['ed',1048],['sd',1260]],stem:[[725,0],[834,0],[940,0],[1047,0],[1259,0]]},
-田町:{l:[[316,594,0,'南改札口','South Gate'],[742,967,0,'北改札口','North Gate']],k:[['nu',348],['ev',404],['eu',458],['nu',563],['ecu',776],['nd',936]],stem:[[347,0],[400,0],[454,0],[561,0],[774,0],[935,0]]},
-高輪ゲートウェイ:{l:[[428,1000,0,'改札口','Gate']],k:[['ev',459],['lx',592],['lu',699],['ev',833],['lx',966]],stem:[[460,0],[593,0],[700,0],[833,0],[966,0]]},
-品川:{l:[[292,973,0,'中央改札・京急線のりかえ口','Central Gate·Keikyū Line Transfer Gate'],[1147,1285,0,'北改札','North Gate']],k:[['nu',328],['ev',434],['nu',621],['nd',806],['cx',940],['eu',1180],['nu',1261]],stem:[[326,0],[432,0],[618,0],[806,0],[940,0],[1180,0],[1259,0]]},
-大崎:{l:[[480,860,0,'北改札口','North Gate'],[864,983,0,'南改札口','South Gate']],k:[['nu',514],['ed',808],['ev',861],['eu',915]],stem:[[514,0],[808,0],[852,0],[871,0],[915,0]]},
+浜松町:{X:1,v:'l',l:[[-3.3,101.6,0,'北口','North Exit'],[207.4,594.8,0,'南口','South Exit']],k:[['su',27.3],['eu',241.3],['ev',348.1],['nd',454.4],['ed',560.8]],stem:[[26.8,0],[241.2,0],[348.0,0],[454.7,0],[561.2,0]]},
+有楽町:{X:1,l:[[185.6,399.9,0,'銀座口・日比谷口','Ginza Exit·Hibiya Exit'],[411.9,665.1,0,'中央口・中央西口','Central Exit·Central West Exit'],[668.1,1012.5,0,'京橋口・国際フォーラム口','Kyobashi Exit·International Forum Exit']],k:[['su',293.2],['cu',556.5],['ev',666.3],['sd',772.5]],stem:[[292.9,0],[556.2,0],[657.4,0],[676.1,0],[772.7,0]]},
+新橋:{X:1,l:[[259.6,583,0,'南改札','South Gate'],[586,726.6,0,'北改札','North Gate']],k:[['sd',293.1],['xu',477.9],['ev',586.6],['cd',696.1]],stem:[[293.3,0],[473.9,0],[576.4,0],[596.4,0],[696.3,0]]},
+田町:{X:1,v:'l',l:[[314.4,541.5,0,'北改札口','North Gate'],[687.4,967.6,0,'南改札口','South Gate']],k:[['nu',348.2],['cx',507.8],['nd',720.7],['ed',827.0],['ev',880.6],['nd',933.7]],stem:[[348.0,0],[507.9,0],[720.8,0],[827.2,0],[880.5,0],[933.8,0]]},
+高輪ゲートウェイ:{X:1,l:[[419.5,993.1,0,'改札口','Gate']],k:[['ev',452.9],['lx',586.0],['lu',692.6],['ev',825.7],['lx',959.0]],stem:[[453.0,0],[586.2,0],[692.7,0],[825.9,0],[959.2,0]]},
+品川:{X:1,v:'l',l:[[1.4,141.2,0,'北改札','North Gate'],[314.4,994.5,0,'中央改札・京急線のりかえ口','Central Gate·Keikyu Line Transfer Gate']],k:[['nd',28.0],['ed',107.3],['ecu',347.9],['nu',481.4],['nd',667.4],['ev',853.9],['nd',960.4]],stem:[[26.9,0],[107.4,0],[348.0,0],[481.3,0],[667.6,0],[854.0,0],[960.6,0]]},
+大崎:{X:1,v:'l',l:[[305.6,424.6,0,'南改札口','South Gate'],[428,809.6,0,'北改札口','North Gate']],k:[['ed',372.5],['ev',426.0],['eu',479.4],['nd',775.4]],stem:[[372.9,0],[416.0,0],[436.0,0],[479.5,0],[775.7,0]]},
 渋谷i:{X:1,l:[[53,213.5,0,'新南改札','New South Gate'],[420.5,594.5,0,'中央改札','Central Gate'],[981,1155,0,'ハチ公改札','Hachikō Gate'],[313,620,1,'南改札','South Gate']],k:[['ed',133.2],['sd',346.5],['ev',427],['cxu',507.5],['su',586.7],['sd',1014],['sd',1121]],stem:[[133.2,0],[346.5,1],[427,1],[507.5,0],[586.7,1],[1014,0],[1121,0]]},
-渋谷:{l:[[136,308,0,'ハチ公改札','Hachikō Gate'],[668,973,0,'南改札','South Gate'],[1073,1232,0,'新南改札','New South Gate'],[695,866,1,'中央改札','Central Gate']],k:[['su',169],['su',276],['sd',701],['ecd',781],['ev',861],['su',942],['eu',1153]],stem:[[169,0],[276,0],[701,0],[781,1],[861,0],[942,0],[1153,0]]},
-原宿:{l:[[420,554,0,'竹下口','Takeshita Exit'],[880,1187,0,'東口・西口','East Exit·West Exit']],k:[['su',488],['nu',914],['ev',1020],['eu',1153]],stem:[[488,0],[912,0],[1020,0],[1153,0]]},
-代々木:{l:[[482,709,0,'北口','North Exit'],[986,1158,0,'西口・東口','West Exit·East Exit']],k:[['sd',514],['su',674],['sd',1045],['ev',1099]],stem:[[514,0],[674,0],[1045,0],[1099,0]]},
-新宿:{X:1,z:.94,v:'l',l:[[2,502.5,0,'新南改札・甲州街道改札・ミライナタワー改札','New South Gate·Koshu-Kaido Gate·Miraina Tower Gate',24,13.45],[55,262.3,1,'南改札・東南改札','South Gate·South East Gate',24,14.3],[314.7,648,1,'中央東改札・中央西改札','Central East Gate·Central West Gate',25.1,15.8],[714.5,967,0,'東改札・西改札','East Gate·West Gate',24,14.1]],k:[['ed',27.3],['nd',80.9],['ev',134.5],['ecd',188.3],['sd',347.8],['dxn',611.3,1],['dx',744.7,1],['ev',854],['dxn',930.5,1]],stem:[[27.3,0],[80.9,1],[134.5,1],[187.7,1],[347.8,1],[611.3,1],[744.3,0],[854,0],[930.3,0]]}};
+渋谷:{X:1,l:[[128.0,299.3,0,'ハチ公改札','Hachikō Gate'],[661.1,969.0,0,'南改札','South Gate'],[1067.1,1226.4,0,'新南改札','New South Gate'],[686.8,861.7,1,'中央改札','Central Gate']],k:[['su',160.4],['su',265.0],['sd',694.5],['ecd',775.3],['ev',855.6],['su',935.2],['eu',1146.3]],stem:[[160.6,0],[265.6,0],[694.8,0],[774.9,1],[855.6,0],[935.4,0],[1146.7,0]]},
+恵比寿i:{X:1,v:'l',l:[[233.0,538.9,0,'西口','West Gate'],[660,941,0,'東口','East Gate']],k:[['sd',267.0],['ev',399.4],['xu',503.5],['eu',694.0],['nd',907.8]],stem:[[266.9,0],[399.2,0],[499.6,0],[694,0],[908,0]]},
+原宿i:{X:1,v:'l',l:[[262.7,434.4,0,'竹下口','Takeshita Exit'],[633.4,973.3,0,'東口・西口','East Exit·West Exit']],k:[['sd',294.9],['su',401.2],['ev',667.7],['eu',748.0],['nu',881.5],['nd',934.4]],stem:[[295.5,0],[401.1,0],[667.4,0],[747.7,0],[881.1,0],[934.2,0]]},
+原宿:{X:1,l:[[412.3,546.1,0,'竹下口','Takeshita Exit'],[871.9,1179.5,0,'東口・西口','East Exit·West Exit']],k:[['su',479.6],['nu',905.6],['ev',1011.9],['eu',1145.8]],stem:[[479.5,0],[905.3,0],[1012.0,0],[1145.6,0]]},
+代々木:{X:1,v:'l',l:[[128.9,300.3,0,'西口・東口','West Exit·East Exit'],[582.1,810.1,0,'北口','North Exit']],k:[['ev',188.0],['su',240.8],['sd',615.2],['su',776.8]],stem:[[187.9,0],[240.4,0],[615.8,0],[776.8,0]]},
+新宿:{X:1,z:.94,v:'l',l:[[2,502.5,0,'新南改札・甲州街道改札・ミライナタワー改札','New South Gate·Koshu-Kaido Gate·Miraina Tower Gate',24,13.45],[55,262.3,1,'南改札・東南改札','South Gate·South East Gate',24,14.05],[314.7,648,1,'中央東改札・中央西改札','Central East Gate·Central West Gate',25.1,16],[714.5,967,0,'東改札・西改札','East Gate·West Gate',24,14.1]],k:[['ed',27.3],['nd',80.9],['ev',134.5],['ecd',188.3],['sd',347.8],['dxn',611.3,1],['dx',744.7,1],['ev',854],['dxn',930.5,1]],stem:[[27.3,0],[80.9,1],[134.5,1],[187.7,1],[347.8,1],[611.3,1],[744.3,0],[854,0],[930.3,0]]}};
 
 /* 実車映像がない駅：階段などに近い「号車.ドア番号」（ドアは1号車側から1〜4）から置いた目安。末尾 i＝内回り
    D下り階段 X下りエスカレーター Y下り階段＋エスカレーター U上り階段 E上りエスカレーター C上り階段＋エスカレーター Vエレベーター。先頭の * はホーム内側の段
    末尾 r/l＝坂の高い側。外回りを左の扉から見た時の右/左で、駅の案内板（山手線 出口 のりかえ案内・外回り・2025年3月）から。隣り合うホームの内回りは、同じ改札の設備が同じ向きに並ぶものとして写した */
-const PX=`有楽町 銀座口・日比谷口|Ginza Exit·Hibiya Exit|D3.3l/中央口・中央西口|Central Exit·Central West Exit|V4.25 Y5.4l/国際フォーラム口・京橋口|International Forum Exit·Kyōbashi Exit|V6.3 D7.2r
-新橋 南改札・汐留地下改札|South Gate·Shiodome Underground Gate|D2.4r X5.1l/北改札|North Gate|V5.25 Y6.2r
-神田 西口・南口|West Exit·South Exit|V1.1 X3.1l D3.3l/東口・北口|East Exit·North Exit|D4.4r V5.25 X6.4l
+const PX=`神田 西口・南口|West Exit·South Exit|V1.1 X3.1l D3.3l/東口・北口|East Exit·North Exit|D4.4r V5.25 X6.4l
 鶯谷 南口|South Exit|U1.1 V1.2 E2.3/北口|North Exit|D8.2
 日暮里 常磐線のりかえ通路|Jōban Line Transfer|U1.1/南改札口|South Gate|E1.4 U3.4/北改札口・京成線のりかえ口|North Gate·Keisei Line Transfer Gate|U5.25 V6.25 E7.25 U8.25 V9.1 U10.25
 田端 南口|South Exit|U4.2 U5.4/北口|North Exit|E10.3 U11.2 V11.4
@@ -195,11 +199,7 @@ const PX=`有楽町 銀座口・日比谷口|Ginza Exit·Hibiya Exit|D3.3l/中�
 巣鴨 改札口|Gate|C6.2 V8.1 U8.3
 池袋 北改札|North Gate|D2.1/中央2改札|Central Gate 2|D2.4/中央1改札・南改札|Central Gate 1·South Gate|D4.3 D7.1 V7.3 Y8.3 D9.35/メトロポリタン口改札|Metropolitan Gate|U11.4
 目白 改札口|Gate|V1.1 U1.3 U2.25 E4.2
-高田馬場 早稲田口|Waseda Exit|D2.4 D4.4 V5.2 X6.4/西武新宿線のりかえ口|Seibu Shinjuku Line Transfer Gate|U7.2 U8.4/戸山口|Toyama Exit|D11.4
-原宿i 東口・西口|East Exit·West Exit|U9.4 U8.2 E7.15 V6.4/竹下口|Takeshita Exit|D4.25 D2.4
-恵比寿 西口|West Exit|D2.3r V4.15 X5.3l/東口|East Exit|E6.2l U9.2r
-恵比寿i 東口|East Exit|U9.2r E6.3l/西口|West Exit|X5.3l V4.2 D2.3r
-目黒 中央改札口|Central Gate|U5.3l V5.4 C7.4r/東急連絡改札口|Tōkyū Transfer Gate|X10.4r D11.4r`;
+高田馬場 早稲田口|Waseda Exit|D2.4 D4.4 V5.2 X6.4/西武新宿線のりかえ口|Seibu Shinjuku Line Transfer Gate|U7.2 U8.4/戸山口|Toyama Exit|D11.4`;
 // 両方向が同じホームに着く駅では、外回りと内回りの図は互いに180°回した形になる（渋谷の両方向の実車で確認）
 const ISLE='五反田 目黒 恵比寿 高田馬場 目白 巣鴨 駒込'.split(' ');
 {const t=p=>({est:2,l:p.l.map(([a,b,...q])=>[...(p.v?[a+10,b+10]:[1296-b,1296-a]),...q]),k:p.k.map(([k,x,...q])=>[k,p.v?x+10:1296-x,...q]),stem:p.stem.map(([x,q])=>[p.v?x+10:1296-x,q])});PF.大塚=t(PF.大塚i);PF.新大久保=t(PF.新大久保i);const w={sd:'su',su:'sd'};PF.新大久保.k.forEach(a=>a[0]=w[a[0]]||a[0])}
@@ -244,7 +244,7 @@ function T(x,y,s,z,f,o={}){let w=mw(s,z,f)+(o.ls||0)*([...s].length-1),sx=1;if(o
 
  if((f==='r'||f==='b')&&z>=20&&/[田谷宿目白日西品町]/.test(s)){const a=[...s],L=o.ls||0,W=mw(s,z,f)+L*a.length,x0=o.a==='middle'?-W/2:o.a==='end'?-W:0;a.forEach((ch,i)=>{if(ch in FOOT){const p=x0+(i?mw(a.slice(0,i).join(''),z,f)+L*i:0);ft+=foot(ch,f).map(q=>`M${(p+q[0]*z).toFixed(2)} ${(q[1]*z).toFixed(2)}h${(q[2]*z).toFixed(2)}v${(q[3]*z).toFixed(2)}h${(-q[2]*z).toFixed(2)}z`).join('')}});
   if(ft)ft=`<path d="${ft}" transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" fill="${c}"${k>0?` stroke="${c}" stroke-width="${+k.toFixed(2)}"`:''}/>`}
- return ft+`<text transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" font-family="${A?`'${A.n}',`:''}${FF[f]}"${A?` font-weight="${A.w}" font-style="${A.st}"`:''} font-size="${z}" fill="${c}"${o.a?` text-anchor="${o.a}"`:''}${o.thin?` stroke="${o.bg}" stroke-width="${(o.thin*z).toFixed(2)}" stroke-linejoin="miter"`:k>0?` stroke="${c}" stroke-width="${+k.toFixed(2)}" stroke-linejoin="${A?'miter" stroke-miterlimit="2.5':'round'}"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${dot(s,f)?esc(s).replaceAll('・',`<tspan font-family="${FF[f]}" font-weight="400">・</tspan>`):esc(s).split('•').map((q,i)=>i?`<tspan font-size=".68em" dy="-.13em">•</tspan><tspan dy=".088em">${q}</tspan>`:q).join('')}</text>`}
+ return ft+`<text transform="translate(${x} ${y})${sx!==1?` scale(${sx.toFixed(4)} 1)`:''}${o.rot?` rotate(${o.rot})`:''}" font-family="${A?`'${A.n}',`:''}${FF[f]}"${A?` font-weight="${A.w}" font-style="${A.st}"`:''} font-size="${z}" fill="${c}"${o.a?` text-anchor="${o.a}"`:''}${o.thin?` stroke="${o.bg}" stroke-width="${(o.thin*z).toFixed(2)}" stroke-linejoin="miter"`:k>0?` stroke="${c}" stroke-width="${+k.toFixed(2)}" stroke-linejoin="${A?'miter" stroke-miterlimit="2.5':'round'}"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${dot(s,f)?esc(s).replaceAll('・',`<tspan font-family="${FF[f]}" font-weight="400">・</tspan>`):esc(s).split('•').map((q,i)=>i?`<tspan font-size=".68em" dx="${(.235*mw('•',100,f)/100).toFixed(3)}em" dy="-.13em">•</tspan><tspan dx="${(.16*mw('•',100,f)/100).toFixed(3)}em" dy=".088em">${q}</tspan>`:q).join('')}</text>`}
 const R=(x,y,w,h,c,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}" ${e}/>`;
 const Ci=(x,y,r,c,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`;
 const P=(d,c,e='')=>`<path d="${d}" fill="${c}" ${e}/>`;
@@ -265,6 +265,8 @@ const DW=[.248,.157,.245,.231,.27,.229,.245,.235,.25,.245]; // 駅番号の数�
 /* ========== ヘッダー ========== */
 function destOf(i){ // 表示駅より先にある主要2駅
  const r=[];for(let k=1;k<30&&r.length<2;k++){const j=step(i,k);if(MAJOR.has(j))r.push(j)}return r}
+// ひらがなの駅名：各字の左端（実車の写真）。最後の余分な1つは横幅の倍率
+const KP={大崎:[577,734,888,1039],品川:[587,714,870,1025],新橋:[596,724,885,1043],五反田:[580,719,873,1029.5],駒込:[591,730,879,1019],大塚:[569,727,880,1034],目黒:[610,817,996],恵比寿:[600,800,995],渋谷:[616.5,792,993],代々木:[605,803,1001.5],田端:[599.5,805.5,1004.5],巣鴨:[595,800,1003],秋葉原:[536,678,818,955,1096],池袋:[537,681.5,815,958,1072],原宿:[562,706,839,956,1071.5],鶯谷:[520,628,736,861,985,1112],西日暮里:[537,658,763,876,985,1111],高田馬場:[522,636,754,871,993,1114],有楽町:[548,652,742,835,924,1028,1111,.95],浜松町:[545,642,738,835,940,1037,1119,.965],高輪ゲートウェイ:[521.5,593.5,666,738,813,886,957,1027,1090,1151,1.01]};
 function header(lang){const s=S[st.s],p=st.p;let o=R(0,0,1280,220.7,HD)+R(308,8,53.4,199.8,'#67b32e');
  const W={c:'#f2f2f8'};
  // T の横棒の下に ō が入り込む（東京の実車写真）
@@ -283,9 +285,9 @@ function header(lang){const s=S[st.s],p=st.p;let o=R(0,0,1280,220.7,HD)+R(308,8,
  if(lang==='en'){const q=s.en.includes('Ō');o+=T(X-.8,q?199.300:192.3,s.en,145.5,'hb',{...W,a:'middle',mx:s.en[1]==='ū'?711:703,ex:1.055})}
  else{const nm=lang==='ka'?s.kana:s.ja,n=[...nm].length;
   if(isKanji(nm)&&n<=4){o+=head([0,0,439,614.5,614.5][n],nm,{...W,k:-.4,ex:1.014})}
-  else if(lang==='ka'){ // ひらがな：字面の間がほぼそろう。4文字まで19.6、5文字から14.5（品川・東京の写真）。太らせた線の幅も字面に含める
-   cv.font=fontOf('b',142);const E=1.02,gp=n<5?19.6:14.5,C0=667,kk=FA.b?Math.max(0,FA.b.d*142-.4):0,g=[...nm].map(c=>{const m=cv.measureText(c),l=-m.actualBoundingBoxLeft-kk/2;return {c,l:l*E,w:(m.actualBoundingBoxRight+kk/2-l)*E}}),W0=g.reduce((a,b)=>a+b.w,0)+gp*(n-1),e=Math.min(1,C0/W0);let x=X+(e<1?4:1)-e*W0/2;
-   g.forEach(a=>{o+=T(x-a.l*e,192.5,a.c,142,'b',{...W,k:-.4,ex:E*e});x+=(a.w+gp)*e})}
+  else if(lang==='ka'){ // ひらがな：撮影のある駅は KP の位置。ない駅は字面の間を 3文字72・4文字24・5文字から14.5 でそろえる。太らせた線の幅も字面に含める
+   cv.font=fontOf('b',142);const E=1.02,gp=n<4?72:n<5?24:14.5,KX=KP[s.ja],C0=667,kk=FA.b?Math.max(0,FA.b.d*142-.4):0,g=[...nm].map(c=>{const m=cv.measureText(c),l=-m.actualBoundingBoxLeft-kk/2;return {c,l:l*E,w:(m.actualBoundingBoxRight+kk/2-l)*E}}),W0=g.reduce((a,b)=>a+b.w,0)+gp*(n-1);let e=Math.min(1,C0/W0),x=X+(e<1?4:1)-e*W0/2;
+   if(KX&&KX[n])e*=KX[n];g.forEach((a,i)=>{if(KX)x=KX[i];o+=T(x-a.l*e,192.5,a.c,142,'b',{...W,k:-.4,ex:E*e});x+=(a.w+gp)*e})}
   else o+=T(X,189.5,nm,142,'b',{...W,k:-.4,a:'middle',mx:690})}
  const c=clock();
  // 時計・号車は Helvetica Light（渋谷の写真で確認）。Light が無い時は Roman の縁を地の色で削って同じ線幅にする
@@ -392,19 +394,19 @@ function icon(x,y,t,z=30){const c=C[t],k=z/30;let g;
  return `<g transform="translate(${x} ${y-15*k}) scale(${k})">${g}</g>`}
 function item(x,y,t,lang,cap=366){const ic=t[0].split(' ');let o='';ic.forEach((c,j)=>o+=icon(x+35.5*j,y,c));
  const tx=x+35.5*ic.length+(ic.length>1?-1:.5),L=t[lang==='en'?2:1].split('|'),z=lang==='en'?28.5:30.5;
- const ef=lang==='en'?1.065*Math.min(1,(cap<300?cap-35.5*ic.length:449)/(1.065*Math.max(...L.map(s=>edw(s,z,'h'))))):1;L.forEach((s,j)=>o+=lang==='en'?ed(tx,y+9.5+29.5*j,s,z,'h',{k:.45,ex:ef}):T(tx,y+11+30*j,s,z,'r',{k:.6,mx:cap-35.5*ic.length,ls:-.4}));return o}
+ const ef=lang==='en'?1.065*Math.min(1,(cap<300?cap-35.5*ic.length:449)/(1.065*Math.max(...L.map(s=>edw(s,z,'h'))))):1;L.forEach((s,j)=>o+=lang==='en'?ed(tx,y+9.5+29.5*j,s,z,'h',{k:.45,ex:ef}):T(tx,y+11+30*j,s,z,'r',{k:.6,mx:Math.min(s==='湘南新宿ライン'?197.5:1e4,cap-35.5*ic.length),ls:-.4}));return o}
 const iw=(t,lang,cap=366)=>35.5*t[0].split(' ').length+Math.max(...t[lang==='en'?2:1].split('|').map(s=>lang==='en'?Math.min(cap<300?cap-35.5*t[0].split(' ').length:449,edw(s,28.5,'h')*1.065):Math.min(cap-35.5*t[0].split(' ').length,mw(s,30.5,'r')-.4*s.length)));
 function transfer(lang,M){const s=S[st.s],L=trOf(s);if(!L)return '';
  let o=lang==='en'?T(M?21:1266.5,367,'Transfer at',30.4,'h',{a:M?'':'end',c:'#4b4b55'})+T(M?20.3:1269,M?400.2:399.5,s.en+' Station',30,'hb',{a:M?'':'end',ex:1.035}):T(M?22.5:1264.5,M?370.7:370,s.ja+'駅',29.9,'b',{a:M?'':'end',k:.5})+T(M?22:1265,M?403.5:402.5,'乗換えのご案内',30.1,'r',{a:M?'':'end',c:'#3c3c46'});
  // 行組み：日本語は5件以上で2列、英語は幅が許せば2列
- const rows=[];const W=s.ja==='品川'?500:485; // 品川は東海道線と上野東京ラインが同じ行（実車の映像）
- if(lang==='en'){for(let i=0;i<L.length;){const a=L[i],b=L[i+1];if(b&&L.length>4&&!a[2].includes('|')&&!b[2].includes('|')&&iw(a,lang)+iw(b,lang)+12<=W){rows.push([a,b]);i+=2}else{rows.push([a]);i++}}}
+ const rows=[];const W=s.ja==='品川'?500:485,SH=M&&s.ja==='渋谷',C1=SH?230.5:M?267.5:235; // 品川は東海道線と上野東京ラインが同じ行（実車の映像）
+ if(lang==='en'){for(let i=0;i<L.length;){const a=L[i],b=L[i+1];if(b&&L.length>4&&!a[2].includes('|')&&!b[2].includes('|')&&(iw(a,lang)+iw(b,lang)+12<=W&&!SH||SH&&iw(a,lang)<=231&&iw(b,lang)<300)){rows.push([a,b]);i+=2}else{rows.push([a]);i++}}}
  else if(L.length<5)L.forEach(a=>rows.push([a]));
  else for(let i=0;i<L.length;){if(L[i][1].includes('|')||!L[i+1]||/新幹線/.test(L[i][1])||iw(L[i],lang)>300)rows.push([L[i++]]);else{rows.push([L[i],L[i+1]]);i+=2}}
- const two=rows.filter(r=>r[1]),w1=Math.max(...(two.length?two:rows).map(r=>iw(r[0],lang,two.length?(M?267.5:235):400))),w2=two.length?Math.max(...two.map(r=>iw(r[1],lang,235))):0;
- const gap=lang==='en'?w1+13:M&&w1>246?w1+32.5:Math.max(w1+13,246),full=Math.max(two.length?gap+w2:0,...rows.filter(r=>!r[1]).map(r=>iw(r[0],lang,480)));
- const x0=M?26.8:1264-full,x2=x0+(M&&two.length&&lang!=='en'?gap:full-w2);let y=M?438.5:437;const six=rows.reduce((a,q)=>a+1+q[0][lang==='en'?2:1].includes('|'),0)>5; // 6行になる駅は行間がつまる（東京の実車）
- rows.forEach(r=>{o+=item(x0,y,r[0],lang,r[1]?(M?267.5:235):480);if(r[1])o+=item(x2,y,r[1],lang,235);if(r[0][lang==='en'?2:1].includes('|'))y+=six?30.2:30;y+=six?37.6:43.3});
+ const two=rows.filter(r=>r[1]),w1=Math.max(...(two.length?two:rows).map(r=>iw(r[0],lang,two.length?C1:400))),w2=two.length?Math.max(...two.map(r=>iw(r[1],lang,235))):0;
+ const gap=SH?246.8:lang==='en'?w1+13:M&&w1>246?w1+32.5:Math.max(w1+13,246),full=Math.max(two.length?gap+w2:0,...rows.filter(r=>!r[1]).map(r=>iw(r[0],lang,480)));
+ const x0=M?26.8:1264-full,x2=x0+(M&&two.length&&(SH||lang!=='en')?gap:full-w2);let y=M?438.5:437;const six=rows.reduce((a,q)=>a+1+q[0][lang==='en'?2:1].includes('|'),0)>5&&!SH; // 6行になる駅は行間がつまる（東京の実車）
+ rows.forEach(r=>{o+=item(x0,y,r[0],lang,r[1]?C1:480);if(r[1])o+=item(x2,y,r[1],lang,235);if(r[0][lang==='en'?2:1].includes('|'))y+=six?30.2:30;y+=six?37.6:43.3});
  return o}
 
 /* ========== ドアの絵 ========== */
@@ -444,21 +446,23 @@ function fac(t,x,dy,m){let g;const k=t.replace(/u$/,''),c=k[0];
 // 反対の扉から見ると、左右だけでなく階段とエスカレーターの手前・奥も入れ替わる（新宿の両側の実車で確認）
 // 柱の端：絵に隠れる所まで。[絵の上側, 下側]
 const STEM={ev:[335,402],s:[368,407],n:[358,388],e:[362,380],cx:[350,400],ec:[345,392],c:[337,407],d:[340,407],x:[364,407]},stemOf=t=>STEM[t]||STEM[{cx:'cx',l:'cx',lx:'cx',lu:'cx',cxu:'cx',ecd:'ec',ecu:'ec',md:'ec',mu:'ec'}[t]||t[0]];
+// 号車の数字の横ずれ：1→11の並び、11→1の並び、自車（赤）。1〜4・6〜8・11号車の赤は撮影がなく前の2つの中間
+const CDX=[[-.6,-.2,-.1,.1,-.3,-.3,.9,-.7,-.6,-.4,-.7],[-1.7,.8,-.3,.2,-1.3,-1.5,-2.3,-.7,-.7,-4.4,.2],[-1.1,.3,-.2,.1,-.8,-.9,-.7,-.7,-.3,-3.3,-.2]];
 function platform(lang,page){const s=S[st.s],near=doorSide(st.s,st.dir)===st.side,o=[];const L=st.side==='l';
  const py=278.4,pb=463.4,carY=near?480.1:229.3;
- o.push('<clipPath id="kc"><rect x="-34" y="320" width="56.900" height="87.500"/></clipPath>',R(0,220.7,1280,499.3,'#f0f0f6'),R(0,py,1280,pb-py,'#b4b7c3'),`<path d="M-4 287.400H1280M-4 455.100H1280" stroke="#d6cc70" stroke-width="3.400" stroke-dasharray="10 6"/>`,R(0,pb,1280,12.9,'#62636d'));
+ o.push('<clipPath id="kc"><rect x="-34" y="320" width="56.900" height="87.500"/></clipPath>',R(0,220.7,1280,499.3,'#f0f0f6'),R(0,py,1280,pb-py,'#b4b7c3'),`<path d="${s.ja==='原宿'?near?'M-4 455.1H1280':'M-4 287.4H1280':'M-4 287.400H1280M-4 455.100H1280'}" stroke="#d6cc70" stroke-width="3.400" stroke-dasharray="10 6"/>`,R(0,pb,1280,12.9,'#62636d'));
  // 号車
  const lead=st.dir==='o'?1:11,order=[...Array(11)].map((_,j)=>lead===1?j+1:11-j);if(L)order.reverse();
  {const c=carY+22.9;o.push(P(L?`M1259 ${c}L1235.500 ${c-20}V${c+20}Z`:`M21 ${c}L44.500 ${c-20}V${c+20}Z`,'#26262b'))}
  let mark=0;order.forEach((n,j)=>{const x=+((L?56.4:55)+106.65*j).toFixed(2),y=carY,w=102.1,h=45.8,on=n===st.car;if(on)mark=x+w/2;
   const r=20,v=22.9,d=j===0?`M${x+r} ${y}H${x+w}V${y+h}H${x+r}A${r} ${v} 0 0 1 ${x+r} ${y}Z`:j===10?`M${x} ${y}H${x+w-r}A${r} ${v} 0 0 1 ${x+w-r} ${y+h}H${x}Z`:`M${x} ${y}H${x+w}V${y+h}H${x}Z`;
-  o.push(on?P(d,'#f4f4fa','stroke="#4f505a" stroke-width="4.900"')+P(d,'#f4f4fa','stroke="#f4f4fa" stroke-width="2.200"')+`<g transform="translate(${x+w/2} ${y+h/2}) scale(.967 .92) translate(${-x-w/2} ${-y-h/2})">${P(d,'#e2211f')}</g>`:P(d,'#cdd0d9','stroke="#4f505a" stroke-width="2.100"'),`<g transform="translate(${x+w/2} ${y+37.9}) skewX(-12)">${T(-.6,0,String(n),40.4,'h',{a:'middle',k:1.8,ex:1.12,ls:1.9,c:on?'#fff':'#202024'})}</g>`)});
+  o.push(on?P(d,'#f4f4fa','stroke="#4f505a" stroke-width="4.900"')+P(d,'#f4f4fa','stroke="#f4f4fa" stroke-width="2.200"')+`<g transform="translate(${x+w/2} ${y+h/2}) scale(.967 .92) translate(${-x-w/2} ${-y-h/2})">${P(d,'#e2211f')}</g>`:P(d,'#cdd0d9','stroke="#4f505a" stroke-width="2.100"'),`<g transform="translate(${x+w/2+CDX[on?2:order[0]===1?0:1][n-1]} ${y+(on?36.8:37.9)}) skewX(-12)">${T(-.6,0,String(n),40.4,'h',{a:'middle',k:1.8,ex:1.12,ls:n===10?.95:1.4,c:on?'#fff':'#202024'})}</g>`)});
  o.push(`<clipPath id="tc"><rect x="${mark-40}" y="${near?436:276.5}" width="80" height="${near?40.5:40}"/></clipPath><g clip-path="url(#tc)"><g class="tri" data-d="${near?26:-29}">${P(near?`M${mark-26.5} 478.500L${mark} 454L${mark+26.5} 478.500Z`:`M${mark-26.5} 273.500L${mark} 303L${mark+26.5} 273.500Z`,'#e2211f','stroke="#ecd0d8" stroke-width="1.300"')}</g></g>`);
  // 設備。2段目の札は、渋谷だけ絵をはさんで下、ほかは1段目のすぐ下（実車の写真）
- const pf=PF[s.ja+(st.dir==='o'?'':'i')];if(pf){const FL=L!==(pf.v==='l'),mx=x=>FL?1280-x:x,low='渋谷秋葉原'.includes(s.ja),up=near&&low&&pf.l.some(a=>a[2])?(s.ja==='渋谷'?-37.5:-27.5):0,ly=r=>near?(r?(low?403.2:282.9):230.1):(r?428:481.1),ty=near?.7:-.5,z=pf.z||1;
+ const pf=PF[s.ja+(st.dir==='o'?'':'i')];if(pf){const FL=L!==(pf.v==='l'),mx=x=>FL?1280-x:x,low='渋谷秋葉原'.includes(s.ja),up=near&&low&&pf.l.some(a=>a[2])?(s.ja==='渋谷'?-36.1:-27.5):0,ly=r=>near?(r?(low?403.2:282.9):230.1):(r?428:481.1),ty=near?.7:-.5,z=pf.z||1;
   const K=pf.k.map(([t,x,v,far=0,nr=0])=>({t:FL&&TURN[t]||t,x:mx(x),dy:(near?nr-1.35:far-.9)+up+(t[0]==='x'?.7:0),m:/u$/.test(t)!==!!v!==FL}));
   pf.stem.forEach(([x,r])=>{const X=mx(x),q=K.filter(a=>Math.abs(a.x-X)<14).sort((a,b)=>near!==!!(r&&low)?a.dy-b.dy:b.dy-a.dy)[0]||{t:'ev',dy:up},e=stemOf(q.t),top=near&&!(r&&low),a=top?ly(r)+45:e[1]+q.dy,b=top?e[0]+q.dy:ly(r);o.push(R(X-3.7,a,7.4,b-a,'#f4f4fa'),R(X-1.5,a,3,b-a,'#34343d'))});
-  pf.l.forEach(([a,b,r,j,e,zj,ze])=>{const x=FL?1280-b:a,w=b-a,y=ly(r),c=x+w/2,f=zj||25.5*z;o.push(R(x+.6,y+.6,w-1.2,44.4,'#f1e74b',0,'stroke="#77763f" stroke-width="1.200"'),T(c,+(y+14.6+ty+.365*f).toFixed(1),j,f,'r',{a:'middle',k:.5,mx:w-12}),T(c,+(y+41+ty).toFixed(1),e.replace(/·/g,'•'),ze||15.6*z,'hb',{a:'middle',ex:1.055,mx:w-10}))});
+  pf.l.forEach(([a,b,r,j,e,zj,ze])=>{const x=FL?1280-b:a,w=b-a,y=ly(r),c=x+w/2,f=zj||25.5*z;o.push(R(x+.6,y+.6,w-1.2,44.4,'#f1e74b',0,'stroke="#77763f" stroke-width="1.200"'),T(c,+(y+14.6+ty+.365*f).toFixed(1),j,f,'r',{a:'middle',k:.5,mx:w-12}),T(c,+(y+41+ty).toFixed(1),e.replace(/·/g,'•'),ze||15.6*z,'hb',{a:'middle',ex:EX(e)*(z<1?.975:1),mx:w-6}))});
   K.forEach(a=>o.push(fac(a.t,a.x,a.dy,a.m)))}
  // 下段：ドア案内 ⇔ 乗換
  if(page===1)o.push(R(0,535,1280,185,'#f0f0f6'),botTransfer(s));
@@ -470,9 +474,11 @@ function platform(lang,page){const s=S[st.s],near=doorSide(st.s,st.dir)===st.sid
   else o.push(df,R(0,535,1280,185,'#535359'),fl,dl,dr,Ci(DX,627,42,'#f6f4fa','stroke="#4b4c55" stroke-width="1.300"'),Ci(DX,627,37.300,'#d6262a'),R(DX-26.200,621.600,52.400,10.900,'#f8f6fc'),
    each([521.9,586.8,653.2,721.0,776.9,838.3,903.1,969.2,1033.8,1095.7,1159.5],622.8,'反対側のドアが開きます',60,'r',58.1,{c:'#f6f6fb',k:1.5}),T(820.4,664,'Doors on the opposite side will open.',36,'h',{w:649.5,a:'middle',c:'#f6f6fb',k:.5}))}
  return o.join('')}
-const DATE={目黒i:['2015年9月現在','As of September, 2015'],新宿i:['2021年9月現在','As of September, 2021'],高田馬場i:['2015年9月現在','As of September, 2015'],有楽町i:['2021年10月現在','As of October, 2021'],東京i:['2020年6月現在','As of June, 2020'],神田i:['2015年9月現在','As of September, 2015'],鶯谷i:['2015年9月現在','As of September, 2015'],日暮里i:['2020年6月現在','As of June, 2020'],西日暮里i:['2015年9月現在','As of September, 2015'],田端i:['2015年9月現在','As of September, 2015'],駒込i:['2020年3月現在','As of March, 2020'],巣鴨i:['2015年9月現在','As of September, 2015'],大塚i:['2015年9月現在','As of September, 2015'],秋葉原i:['2017年8月現在','As of August, 2017'],御徒町i:['2015年9月現在','As of September, 2015'],上野i:['2015年9月現在','As of September, 2015'],東京:['2020年6月現在','As of June, 2020'],秋葉原:['2017年8月現在','As of August, 2017'],御徒町:['2015年9月現在','As of September, 2015'],西日暮里:['2015年9月現在','As of September, 2015'],新宿:['2021年9月現在','As of September, 2021'],新橋i:['2021年9月現在','As of September, 2021',1],田町i:['2015年9月現在','As of September, 2015'],浜松町i:['2020年3月現在','As of March, 2020'],五反田i:['2020年3月現在','As of March, 2020'],五反田:['2020年3月現在','As of March, 2020'],品川i:['2021年12月現在','As of December, 2021',1],大崎i:['2015年9月現在','As of September, 2015'],高輪ゲートウェイi:['2020年3月現在','As of March, 2020'],浜松町i:['2020年3月現在','As of March, 2020'],上野:['2015年9月現在','As of September, 2015'],浜松町:['2015年9月現在','As of September, 2015'],田町:['2015年9月現在','As of September, 2015'],大崎:['2015年9月現在','As of September, 2015'],高輪ゲートウェイ:['2020年3月現在','As of March, 2020'],池袋i:['2017年8月現在','As of August, 2017']};
+// 英字の横の伸び（全駅の写真で実測。大半は同じ値、一部の札だけ詰まっている）
+const EX=e=>/^(Central Exit·C|Ginza|Maru|Exit·T|Park|South Gate·South E|Seibu|Toyama|Tokyu L)/.test(e)?1.027:/^(Hach|Tokyu I)/.test(e)?1.05:1.071;
+const DATE={恵比寿i:['2015年9月現在','As of September, 2015'],原宿i:['2020年3月現在','As of March, 2020'],代々木:['2017年8月現在','As of August, 2017'],渋谷:['2024年7月現在','As of July, 2024',1],原宿:['2020年3月現在','As of March, 2020'],目黒i:['2015年9月現在','As of September, 2015'],新宿i:['2021年9月現在','As of September, 2021'],高田馬場i:['2015年9月現在','As of September, 2015'],有楽町i:['2021年10月現在','As of October, 2021'],東京i:['2020年6月現在','As of June, 2020'],神田i:['2015年9月現在','As of September, 2015'],鶯谷i:['2015年9月現在','As of September, 2015'],日暮里i:['2020年6月現在','As of June, 2020'],西日暮里i:['2015年9月現在','As of September, 2015'],田端i:['2015年9月現在','As of September, 2015'],駒込i:['2020年3月現在','As of March, 2020'],巣鴨i:['2015年9月現在','As of September, 2015'],大塚i:['2015年9月現在','As of September, 2015'],秋葉原i:['2017年8月現在','As of August, 2017'],御徒町i:['2015年9月現在','As of September, 2015'],上野i:['2015年9月現在','As of September, 2015'],東京:['2020年6月現在','As of June, 2020'],秋葉原:['2017年8月現在','As of August, 2017'],御徒町:['2015年9月現在','As of September, 2015'],西日暮里:['2015年9月現在','As of September, 2015'],新宿:['2021年9月現在','As of September, 2021'],新橋i:['2021年9月現在','As of September, 2021',1],田町i:['2015年9月現在','As of September, 2015'],浜松町i:['2020年3月現在','As of March, 2020'],五反田i:['2020年3月現在','As of March, 2020'],五反田:['2020年3月現在','As of March, 2020'],品川i:['2021年12月現在','As of December, 2021',1],大崎i:['2015年9月現在','As of September, 2015'],高輪ゲートウェイi:['2020年3月現在','As of March, 2020'],浜松町i:['2020年3月現在','As of March, 2020'],上野:['2015年9月現在','As of September, 2015'],浜松町:['2015年9月現在','As of September, 2015'],田町:['2015年9月現在','As of September, 2015'],大崎:['2015年9月現在','As of September, 2015'],高輪ゲートウェイ:['2020年3月現在','As of March, 2020'],池袋i:['2017年8月現在','As of August, 2017'],有楽町:['2021年10月現在','As of October, 2021'],新橋:['2021年9月現在','As of September, 2021',1],品川:['2021年12月現在','As of December, 2021',1],目黒:['2015年9月現在','As of September, 2015'],恵比寿:['2015年9月現在','As of September, 2015']};
 // のりかえ1段の記号の左端（実車の写真）
-const BX={大崎:[47,398,630,1037],大崎i:[155.1,505.1,910.3],秋葉原:[148.8,507.8,952.8],有楽町:[414.2,665.1],神田:[453.1,677.6],日暮里:[222.3,456.6,693.2],西日暮里:[331.4,767.5],田端:[520.1],駒込:[543.2],巣鴨:[531.6],大塚:[511.9],高田馬場:[416.2,715.9],御徒町:[515.5],目黒:[246.4,556,815],五反田:[369.4,682.1],田町:[519.6],新橋:[258.1,485,798.4]};
+const BX={恵比寿i:[372.5,726],原宿:[409.8,666.4],代々木:[158.5,877.3],代々木i:[349.7,750],大崎:[47,398,630,1037],大崎i:[155.1,505.1,910.3],秋葉原:[148.8,507.8,952.8],有楽町:[414.2,665.1],神田:[453.1,677.6],日暮里:[222.3,456.6,693.2],西日暮里:[331.4,767.5],田端:[520.1],駒込:[543.2],巣鴨:[531.6],大塚:[511.9],高田馬場:[416.2,715.9],御徒町:[515.5],目黒:[246.4,556,815],恵比寿:[256.6,611,841.5],五反田:[369.4,682.1],田町:[519.6],新橋:[258.1,485,798.4]};
 // のりかえ2段で、列がそろわない駅 [左端,段,和文の幅,英文の幅]
 const WX={東京i:[[35.7,0],[566,0,212,238],[874,0],[1047.8,0],[35.7,1,184,166],[326.8,1],[566,1,0,207],[874,1],[1047.8,1]],上野i:[[119.4,0],[661.3,0,0,267],[993.8,0],[119.4,1],[389.5,1],[661.3,1],[993.8,1]],池袋i:[[146.2,0],[427.5,0],[659.5,0],[897.6,0],[146.2,1],[427.5,1],[659.5,1]]};
 // 「2015年9月現在」：数字は新ゴの幅広（実車の写真で測った幅と間）
@@ -482,7 +488,7 @@ function botTransfer(s){const L=trOf(s)||[],n=L.length;let o='';
   const it=L.map(t=>({t,ic:t[0].split(' '),w:0}));it.forEach(a=>a.w=41*a.ic.length+Math.max(mw(a.t[1].replace('|',''),34.5,'r'),mw(a.t[2].replace('|',''),22,'h')*1.03));
   const sum=it.reduce((a,b)=>a+b.w,0),g=n>1?Math.min(74,(1200-sum)/(n-1)):0,f=Math.min(1,1200/(sum+g*(n-1)));let x=(1280-(sum+g*(n-1))*f)/2;
   it.forEach((a,k)=>{const B=BX[s.ja+(st.dir==='o'?'':'i')]||BX[s.ja],q=B&&B.length===n?B[k]:x;a.ic.forEach((c,j)=>o+=icon(q+41*j,582.5,c,35.7));const tx=q+41*a.ic.length+.9,mxw=/^つくば/.test(a.t[1])?333:(a.w-41*a.ic.length)*f+2;
-   o+=T(tx,594.6,a.t[1].replace('|',''),34.5,'r',{k:.6,mx:mxw})+(e=>T(tx,620,e,22,'hb',{w:Math.min(mxw+4,mw(e,22,'h')+.5*(e.length-1))}))(a.t[2].replace('|',''));x+=(a.w+g)*f})
+   o+=lnT(s.ja,tx,594.6,a.t[1].replace('|',''),34.5,{k:.6,mx:mxw})+(e=>T(tx,620,e,22,'hb',{w:Math.min(mxw+4,mw(e,22,'h')+.5*(e.length-1))}))(a.t[2].replace('|',''));x+=(a.w+g)*f})
  }else{ // 渋谷の実車配置（4列×2段）に合わせる
   const col=Math.ceil(n/2),ENX=1.068,wide=L[0][1].includes('|');
   if(s.ja==='品川')L.forEach((t,k)=>{const x=[129.4,484,990.5,129.4,484,785.5][k],y=552+65*(k>2);o+=icon(x,y-2,t[0],27)+T(x+33,y+7,t[1],26.6,'r',{k:.5})+T(x+33,y+30,t[2],18.5,'hb',{w:mw(t[2],18.5,'h')*1.2*.985})});
@@ -499,14 +505,18 @@ function botTransfer(s){const L=trOf(s)||[],n=L.length;let o='';
  return o}
 /* ========== のりかえ案内（こちら側のドアが開いた直後の全面ページ。渋谷の実車映像から） ========== */
 // 全面のりかえの列の左端（実車の写真）
-const TX={田町:[465],田端:[464.5],駒込:[503],浜松町:[301.7],新橋:[309.5,637.8],有楽町:[301.3,677],神田:[359.3,694.5],日暮里:[351.8,697.2],西日暮里:[173.3,829.7],高田馬場:[304,754],池袋:[104,547.6,893.7]};
+const TX={恵比寿i:[259.5,765.5],原宿:[306.7,671.2],代々木:[158.3],恵比寿:[259.5,783.5],目黒:[268,730],大崎:[180.5,784],五反田:[235,698.5],田町:[465],田端:[464.5],駒込:[503],浜松町:[301.7],新橋:[309.5,637.8],有楽町:[301.3,677],神田:[359.3,694.5],日暮里:[351.8,697.2],西日暮里:[173.3,829.7],高田馬場:[304,754],池袋:[104,547.6,893.7]};
+// 恵比寿の「湘南新宿ライン」だけ、イとンの字間が詰まっている（全面・下段とも実車の写真）
+// 代々木の「千駄ヶ谷・四ッ谷」は小さい字と中点だけ送りが詰まる（実車の写真）
+const KNA={ヶ:.82,ッ:.76,'・':.42},lnK=(x,y,t,z,o)=>t.split(/([ヶッ・])/).filter(a=>a).map(a=>{const v=KNA[a]&&KNA[a]+(z<40&&a!=='・'?.05:0),w=v?v*z*1.005:mw(a,z,'r')*1.005,g=T(v?x-(1-v)*z/2:x,y,a,z,'r',{k:o.k,ex:1.005});x+=w;return v&&a==='・'?Ci(x-w/2,y-.375*z,.07*z,IK):g}).join('');
+const lnT=(nm,x,y,t,z,o)=>/[ヶッ]谷/.test(t)?lnK(x,y,t,z,o):nm==='恵比寿'&&/ライン$/.test(t)?T(x,y,t.slice(0,-2),z,'r',{k:o.k})+T(x+mw(t.slice(0,-2),z,'r')-.085*z,y,'イ',z,'r',{k:o.k})+T(x+mw(t.slice(0,-1),z,'r')-.167*z,y,'ン',z,'r',{k:o.k}):T(x,y,t,z,'r',o);
 function transferPage(){let o=R(0,220.7,1280,499.3,'#f0f0f6')+R(0,220.7,1280,41.3,'#dcdce7')+T(473.5,253,'のりかえ案内',30,'r',{k:.4})+T(684,252.5,'Transfer',30,'h',{w:123.3});
  // 上野・新宿・渋谷＝3列、秋葉原＝2列、御徒町・西日暮里＝1段の実車配置から：列の左端をそろえ、3件以下・4件の画面は1.145倍
- const L=trOf(S[st.s])||[],n=L.length,nm=S[st.s].ja,big=L.filter(t=>t[1].includes('|')),L3=L.filter(t=>!t[1].includes('|')),z=nm==='東京'?.868:n>4||big.length?1:1.145,nc=Math.min(nm==='浜松町'?1:z>1&&n>2?2:3,L3.length);
+ const L=trOf(S[st.s])||[],n=L.length,nm=S[st.s].ja,big=L.filter(t=>t[1].includes('|')),L3=L.filter(t=>!t[1].includes('|')),z=nm==='東京'?.868:n>4||big.length?1:1.145,nc=Math.min(nm==='浜松町'||nm==='代々木'&&st.dir==='o'?1:z>1&&n>2?2:3,L3.length);
  const J=44.4,E=25.7,B=z>1,EX=B?1.068:1.048,tx=t=>57*t[0].split(' ').length-(t[0].includes(' ')?3.2:0)+(B?2:0),wd=t=>(tx(t)+Math.max(mw(t[1].replace('|',''),J,'r'),edw(t[2].replace('|',''),E,'hb')*EX))*z;
  const cw=[...Array(nc)].map((_,c)=>Math.max(...L3.filter((_,k)=>k%nc===c).map(wd))),free=Math.max(0,1280-cw.reduce((a,b)=>a+b,0)),gp=nc>1?free*(nc>2?.27:.3):0,x0=(free-gp*(nc-1))/2;
- const xs={渋谷:[106,527,894],新宿:[87,405,831],上野:[71.7,634.7,975],秋葉原:[110.5,628.3]}[nm]||TX[nm]||(BX[nm]&&BX[nm].length===n&&n<3?BX[nm].map(a=>640+1.5*(a-640)):0)||cw.map((_,c)=>x0+cw.slice(0,c).reduce((a,b)=>a+b+gp,0)),rows=big.length+Math.ceil(L3.length/nc),y=k=>nm==='渋谷'?321+122.5*k:443.8-123*z*(rows-1)/2+123*z*k-(B?rows>1?2.3-.8*k:.5:0);
- const put=(t,x,y,mx,wj,we)=>{let g='';const ic=t[0].split(' '),q=tx(t);ic.forEach((c,j)=>g+=icon(57*j,0,c,46.6));g+=T(q,B?16:17,t[1].replace('|',''),J,'r',{k:.7,...(B&&!wj?{ex:1.012}:{}),[wj?'w':'mx']:wj?wj/z:Math.min(mx/z-q,/^つくば/.test(t[1])?413.4:1e4)})+ed(q-.7,B?48.7:49.7,t[2].replace('|',''),E,'hb',{ex:EX,[we?'w':'mx']:we?we/z:mx/z-q});o+=`<g transform="translate(${x} ${y}) scale(${z})">${g}</g>`};
+ const xs={渋谷:[106,527,894],新宿:[87,405,831],上野:[71.7,634.7,975],秋葉原:[110.5,628.3]}[nm]||(nc===1||nm!=='代々木')&&(st.dir==='i'&&TX[nm+'i']||TX[nm])||(BX[nm]&&BX[nm].length===n&&n<3?BX[nm].map(a=>640+1.5*(a-640)):0)||cw.map((_,c)=>x0+cw.slice(0,c).reduce((a,b)=>a+b+gp,0)),rows=big.length+Math.ceil(L3.length/nc),y=k=>nm==='渋谷'?321+122.5*k:443.8-123*z*(rows-1)/2+123*z*k-(B?rows>1?2.3-.8*k:.5:0);
+ const put=(t,x,y,mx,wj,we)=>{let g='';const ic=t[0].split(' '),q=tx(t);ic.forEach((c,j)=>g+=icon(57*j,0,c,46.6));g+=lnT(st.dir==='i'?'':nm,q,B?16:17,t[1].replace('|',''),J,{k:.7,...(B&&!wj?{ex:1.012}:{}),[wj?'w':'mx']:wj?wj/z:Math.min(mx/z-q,/^つくば/.test(t[1])?413.4:1e4)})+ed(q-.7,B?48.7:49.7,t[2].replace('|',''),E,'hb',{ex:EX,[we?'w':'mx']:we?we/z:mx/z-q});o+=`<g transform="translate(${x} ${y}) scale(${z})">${g}</g>`};
  if(nm==='東京'){L.forEach((t,k)=>{const [x,r,w,e]=(st.dir==='i'?[[79.5,0,650,650],[822.5,0,329,309],[79.5,1],[382.3,1],[621.8,1,249],[998.5,1,0,156],[79.5,2,0,231],[382.3,2],[621.8,2]]:[[70.5,0,660,660],[824,0,323,304],[70.5,1],[358.5,1],[655,1,0,246],[1028,1],[70.5,2]])[k];put(t,x,(st.dir==='i'?341:342.5)+108.2*r,1e3,w,e)});return o}
  const FX=st.dir==='i'&&{上野:[[97.7,0],[97.7,1],[649.8,1],[982.8,1],[97.7,2],[377.7,2],[649.8,2]],品川:[[146.4,0],[146.4,1],[902.4,1],[146.4,2],[579.6,2],[902.4,2]]}[nm];if(FX){const q=nm==='品川';L.forEach((t,k)=>put(t,FX[k][0],(q?442.3:443.8)+123*(FX[k][1]-1),1e3,q&&mw(t[1],J,'r')*.962,q&&edw(t[2],E,'hb')*EX*.958));return o}
  big.forEach((t,k)=>put(t,xs[0],y(k),1200-xs[0]));L3.forEach((t,k)=>{const c=k%nc;put(t,xs[c],y(big.length+Math.floor(k/nc)),c<nc-1&&L3[k+1]?xs[c+1]-xs[c]-12:1262-xs[c])});
