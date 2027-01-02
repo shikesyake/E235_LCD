@@ -247,6 +247,9 @@ const P=(d,c,e='')=>`<path d="${d}" fill="${c}" ${e}/>`;
 const CW={r:.36,b:.37,h:.36,hb:.362,f:.355};
 const num=(x,y,n,z,c=IK)=>T(x,y+z*.362,String(n),z,'hb',{a:'middle',c,ls:String(n).length>1?-z*.04:0});
 // 字を均等に割り付け（x1〜x2は字面の左右端）
+// 見出しの漢字：実車は新ゴ、ここはUD新ゴで、字の外形が少し違う。実車の写真・動画で測った字だけ [横倍率,横ずれ,縦倍率,縦ずれ] で合わせる（142px のとき）
+const HF={上:[1.014,1,1.008,0.7],野:[1,-0.7,1.01,0.3],御:[1.01,0.6,0.995,0.9],徒:[0.986,-0.5,1.005,0.7],町:[1.02,-0.1,1,0.6],秋:[0.991,-1.4,0.99,-0.4],葉:[0.995,-0.5,1.01,0.7],原:[1.005,-0.6,1,0.8],品:[0.985,-0,0.98,-2.8],川:[1.01,0.7,1.02,0.5],東:[0.986,2,1.005,0.1],京:[0.981,-0,1.01,0.7],渋:[0.995,-2,0.99,1],谷:[0.977,-1,1,-1.2],新:[1.005,-1.3,1,0.1],宿:[1,-0.7,0.981,-2.8],大:[0.994,0.4,0.998,-0.5],崎:[1.02,-0,0.99,-1.7],塚:[0.965,-0.2,0.99,-0.4],浜:[1.014,0.3,0.995,-0.5],松:[1.005,0.8,0.995,-0.5]};
+function head(w,s,o){const a=[...s],z=142,y=193.16,p=(w-z)/(a.length-1),q=FA.b?.n===AD.jp;return a.map((c,i)=>{const x=865.5-w/2+z/2+p*i,h=q&&HF[c],t=T(0,0,c,z,'b',{...o,a:'middle'});return h?`<g transform="translate(${(x+h[1]).toFixed(2)} ${(y+h[3]).toFixed(2)}) scale(${h[0]} ${h[2]})">${t}</g>`:T(+x.toFixed(2),y,c,z,'b',{...o,a:'middle'})}).join('')}
 function just(x1,x2,yc,s,z,f,o={}){const a=[...s];const p=(x2-x1-z)/(a.length-1);return a.map((ch,i)=>T(x1+z/2+p*i,yc+z*.38,ch,z,f,{...o,a:'middle'})).join('')}
 const isKanji=s=>/^[一-龠々]+$/.test(s);
 // 枠は外側だけ角丸、内側の白は角が立つ（実車の寄りの動画）
@@ -271,7 +274,7 @@ function header(lang){const s=S[st.s],p=st.p;let o=R(0,0,1280,220,HD)+R(308,8,53
  const X=866;
  if(lang==='en'){const q=s.en.includes('Ō');o+=T(X-(q?1.5:4),q?199.300:192.3,s.en,145.5,'hb',{...W,a:'middle',mx:q?696:686,ex:1.055})}
  else{const nm=lang==='ka'?s.kana:s.ja,n=[...nm].length;
-  if(isKanji(nm)&&n<=4){const w=[0,0,442,617,682][n];o+=just(X-w/2,X+w/2,138,nm,142,'b',{...W,k:-.4,ex:1.014})}
+  if(isKanji(nm)&&n<=4){o+=head([0,0,439,614.5,682][n],nm,{...W,k:-.4,ex:1.014})}
   else if(lang==='ka'){ // ひらがな：字面の間がほぼそろう。4文字まで19.6、5文字から14.5（品川・東京の写真）。太らせた線の幅も字面に含める
    cv.font=fontOf('b',142);const E=1.02,gp=n<5?19.6:14.5,C0=667,kk=FA.b?Math.max(0,FA.b.d*142-.4):0,g=[...nm].map(c=>{const m=cv.measureText(c),l=-m.actualBoundingBoxLeft-kk/2;return {c,l:l*E,w:(m.actualBoundingBoxRight+kk/2-l)*E}}),W0=g.reduce((a,b)=>a+b.w,0)+gp*(n-1),e=Math.min(1,C0/W0);let x=X+(e<1?4:1)-e*W0/2;
    g.forEach(a=>{o+=T(x-a.l*e,192.5,a.c,142,'b',{...W,k:-.4,ex:E*e});x+=(a.w+gp)*e})}
@@ -289,6 +292,8 @@ function times(){const r=[];let i=st.s,m=0;if(st.p){m=segMin(step(i,-1));r.push(
  for(let k=0;k<29&&(i!==st.dest||!k&&st.lap);k++){m+=segMin(i);i=step(i);if(m>30)break;r.push({i,m})}return r}
 const LX=i=>i<15?137+72*i:137+72*(29-i),LY=i=>i<15?530:409.5;
 const LOOPF='のりかえ、待合せ時間は含まれません。電車により多少時間が異なります。',LOOPE='Transfer and waiting times are not included. Times may differ by train.';
+// 全体図の英語：駅名ごとの位置の差（5駅・7コマの動画の中央値、新宿から）
+const LE=[[-3.1,3.3],[0,0.7],[-1.1,-0.7],[-2.8,1.3],[0.3,-2],[-0.4,-2.7],[0.1,-3.3],[0.2,0.7],[-0.5,1.3],[1,0],[-0.4,2.7],[0.1,2.7],[1.5,0.7],[2.1,-0.7],[0.9,1.3],[0.3,-2.3],[0.9,-3.7],[-0.4,2.3],[-0.5,2.7],[0.1,0.3],[-0.4,0],[-0.4,0],[1.5,-1],[0.8,-1.7],[-0.5,-0.7],[-0.3,0.7],[-0.5,0.7],[0,0],[0.3,-0.7],[-0.5,2.7]];
 function loop(lang){let o=R(0,220,1280,500,BG);
  o+=`<path fill-rule="evenodd" fill="${G}" d="M93.200 385.600H1189.200A72 72 0 0 1 1261.200 457.600V482A72 72 0 0 1 1189.200 554H93.200A72 72 0 0 1 21.200 482V457.600A72 72 0 0 1 93.200 385.600ZM92.800 432.800A24 24 0 0 0 68.800 456.800V482.800A24 24 0 0 0 92.800 506.800H1190.300A24 24 0 0 0 1214.300 482.800V456.800A24 24 0 0 0 1190.300 432.800Z"/>`;
  const q=st.dir==='o'?1:-1;
@@ -302,7 +307,7 @@ function loop(lang){let o=R(0,220,1280,500,BG);
   else if(!(st.p===0&&i===st.s))o+=Ci(x,y,10,'#fafaff');
   if(lang==='en'){const z=B?29.5:29,f=B?'hb':'h',k=B?0:1;
    if(s.ja==='高輪ゲートウェイ')o+=T(x-28.500,585.300,'Takanawa',28.400,f,{k,a:'end',rot:-60})+T(x+14.800,569.300,'Gateway',28.100,f,{k,a:'end',rot:-60});
-   else{const w=mw(s.en,z,f),m=i<15?157:s.en==='Shin-Ōkubo'?150:160,sx=w>m?m/w:i<15?(B?.972:1.022):1,cd=i<15&&w>m;o+=`<g transform="translate(${i<15?x+(B?2.5:cd?4:0):x+13.2} ${i<15?(B?566.5:cd?568:570.5):380}) rotate(-60) scale(${sx.toFixed(3)} 1)">${T(0,0,s.en,z,f,{k,a:i<15?'end':''})}</g>`}}
+   else{const w=mw(s.en,z,f),m=i<15?157:s.en==='Shin-Ōkubo'?150:160,sx=w>m?m/w:i<15?(B?.972:1.022):1,cd=i<15&&w>m;o+=`<g transform="translate(${(LE[i][0]+(i<15?x+(B?2.5:cd?4:0):x+13.2)).toFixed(1)} ${(LE[i][1]+(i<15?(B?566.5:cd?568:570.5):380)).toFixed(1)}) rotate(-60) scale(${sx.toFixed(3)} 1)">${T(0,0,s.en,z,f,{k,a:i<15?'end':''})}</g>`}}
   else{const f=B?'b':'r',k=B?1.1:.75,z=32.5,V=31.6;
    if(s.ja==='高輪ゲートウェイ'){o+=[...'高輪'].map((c,j)=>`<g transform="translate(${x+16} ${579+21.4*j}) scale(1 .74)">${T(0,12,c,31,f,{k,a:'middle'})}</g>`).join('');
     o+=[...'ゲートウェイ'].map((c,j)=>c==='ー'?`<path d="M${x-15.5} ${583.3-.2+17.5*j/1}v17.5" stroke="${IK}" stroke-width="3.400"/>`:`<g transform="translate(${x-15.7+(c==='ェ'?2:0)} ${[590.3,0,634,655.5,673.4,695.3][j]}) scale(1.15 .88)">${T(0,10,c,27,f,{k,a:'middle'})}</g>`).join('')}
@@ -677,7 +682,7 @@ function pageUI(t){const {L}=pages(),k=L.map(x=>x[0]).join(),i=pageAt(t);if(k!==
 function jump(j){cfg.holdAt=undefined;em('');start=performance.now()-pages().L[j][1]-1;hk=bk=''}
 function svg(html){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 1280 720');e.innerHTML=html;return e}
 function swap(old,html,before){const e=svg(html);stage.insertBefore(e,before||emEl||$('tint'));if(old){old.classList.add('out');stage.insertBefore(old,e.nextSibling);setTimeout(()=>old.remove(),110)}return e}
-function frame(now){if(trk)trkTick();else if(cfg.op)opTick(now);if(cfg.hold){const t=now-start,x=pages().L[pageAt(t)],a=(cfg.holdAt??=x);if(a[0]!==x[0])start=now-a[1]-(t-a[1]-a[2])%a[2]-1}
+function frame(now){if(trk)trkTick();else if(cfg.op)opTick(now);if(cfg.hold){const t=Math.max(0,now-start),x=pages().L[pageAt(t)],a=(cfg.holdAt??=x);if(a[0]!==x[0])start=now-a[1]-(t-a[1]-a[2])%a[2]-1}
  const t=Math.max(0,now-start),f=HL[st.p],ht=st.p===0&&doorSide(st.s,st.dir)===st.side&&t>=lead()?t-lead()+HEADS:t,lang=f[Math.floor(ht/3000)%f.length],ck=clock(),h=[lang,ck,st.s,st.p,st.dest,st.car,st.dir].join();
  if(h!==hk){hk=h;hEl=swap(hEl,header(lang))}
  const b=bodyAt(t),k=[...b,st.s,st.p,st.dest,st.car,st.dir,st.side,st.lap,cfg.info,cfg.run,cfg.ver].join();
