@@ -609,7 +609,7 @@ const nameAt=(d,k)=>S[posS(d,k)].ja;
 function opList(){const k=kindNow(),cur=cfg.op,d=cur?cur.dir:st.dir;$('kind').options[0].text='今日（'+{w:'平日',h:'土曜・休日',s:'大みそか・終夜運転'}[today()]+'）';
  $('op').replaceChildren(new Option('未選択（手動）',''),...opsOf(k,d).map(o=>{const [a,b]=span(o),z=o.a.at(-1),t=opSec(o);return new Option((t>=a&&t<=b?'●':'　')+o.id+'  '+hm(o.a[0].n[0])+nameAt(d,o.a[0].i)+'→'+hm(z.n.at(-1))+nameAt(d,z.end),d+o.id+o.a[0].no)}));
  $('op').value=cur?cur.key:'';$('tr').disabled=!!trk||!cur;$('tr').replaceChildren(...(cur?cur.o.a.map((t,i)=>new Option(t.no+'  '+hm(t.n[0])+nameAt(cur.dir,t.i)+'→'+hm(t.n.at(-1))+nameAt(cur.dir,t.end),i)):[new Option('---','')]))}
-function pickOp(key){opK=-1;if(!key){cfg.op=null;st.lap=false;opList();sync();return}
+function pickOp(key){opK=-1;cfg.stop=false;if(!key){cfg.op=null;st.lap=false;opList();sync();return}
  const dir=key[0],o=opsOf(kindNow(),dir).find(o=>dir+o.id+o.a[0].no===key);cfg.op={key,dir,o};cfg.play=false;opE=opEvents(o,dir);
  const t=opSec(o),[a,b]=span(o);if(t<a||t>b)setClock(o.a[0].n[0]*60-30);opList();opTick(performance.now())}
 function opTick(now){const t=opSec(cfg.op.o);let i=opE.findLastIndex(e=>e.c<=t);if(i<0)i=0;if(i===opK)return;opK=i;const e=opE[i],dw=e.out?(e.out-e.c)*1e3:6e4;
@@ -673,7 +673,7 @@ function trkTick(){const T=trk,g=Date.now()-T.last;if(!T.last||T.s<0||g<12e3||T.
 let wake=null;const awake=()=>{if(trk&&!document.hidden)navigator.wakeLock?.request('screen').then(w=>{if(trk)wake=w;else w.release()}).catch(()=>{})};document.addEventListener('visibilitychange',awake);
 function trkOn(){if(trk)return;const say=m=>{$('run').textContent=m};
  if(!navigator.geolocation||!isSecureContext){say('この開き方では位置情報を使えません。ファイルを保存して、ChromeやSafariなどのブラウザで開いてください。');return}
- em('');cfg.play=cfg.hold=$('hold').checked=false;cfg.holdAt=undefined;cfg.clk='now';$('kind').value='a';trk={dir:st.dir,sure:false,s:-1,p:1,h:[],n:0,miss:0,dly:0,last:0,op:null,msg:''};cfg.op=null;st.lap=false;sync();opList();trkSay();awake();
+ em('');cfg.stop=cfg.play=cfg.hold=$('hold').checked=false;cfg.holdAt=undefined;cfg.clk='now';$('kind').value='a';trk={dir:st.dir,sure:false,s:-1,p:1,h:[],n:0,miss:0,dly:0,last:0,op:null,msg:''};cfg.op=null;st.lap=false;sync();opList();trkSay();awake();
  trk.id=navigator.geolocation.watchPosition(g=>{const c=g.coords;trkFix({t:g.timestamp>1e12?g.timestamp:Date.now(),q:[(c.longitude-139.74)*90420,(c.latitude-35.68)*110950],acc:c.accuracy,v:c.speed>=0&&c.speed!==null?c.speed:null})},
   e=>{if(!trk)return;if(e.code===1){trkOff();say('位置情報が許可されていません。ブラウザの設定で、このページの位置情報を許可してください。')}else if(!trk.last){trk.msg='位置がまだ取れません。窓の近くで少し待ってください。';trkSay()}},{enableHighAccuracy:true,maximumAge:1000,timeout:2e4})}
 // やめると、追っていた列車をダイヤどおりに走らせる
@@ -705,7 +705,7 @@ cfg.it=copy(cfg.set);
 const infoN=()=>infoK%cfg.it.length;let infoK=0;
 let start=performance.now(),hk='',bk='',bStart=0,auto=0,hEl,bEl;
 const $=i=>document.getElementById(i),stage=$('stage');
-const daySec=()=>{if(cfg.clk==='fix')return (cfg.sec+(performance.now()-cfg.t0)/1e3+86400)%86400;const d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()+d.getMilliseconds()/1e3};
+const daySec=()=>{if(cfg.stop)return cfg.sec;if(cfg.clk==='fix')return (cfg.sec+(performance.now()-cfg.t0)/1e3+86400)%86400;const d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()+d.getMilliseconds()/1e3};
 const p2=n=>String(n).padStart(2,'0'),hm=m=>p2(Math.floor(m/60)%24)+':'+p2(m%60);
 function clock(){return hm(Math.floor(daySec()/60))}
 function setClock(sec){cfg.clk='fix';cfg.sec=(sec%86400+86400)%86400;cfg.t0=performance.now();$('tm').value=clock()}
@@ -768,7 +768,7 @@ function go(k,a){let {s,p}=st;if(k>0){if(p===0){if(s===st.dest&&a&&st.org!==unde
 let pStart=0;
 function set(o){em(false);const keep=cfg.hold&&pages().L[pgI]?.[0];if(st.p===1&&cfg.info){const i=(Math.floor((performance.now()-start)/12e3)+nx0())%NX().length;cfg.base=i<2*cfg.it.length?i>>1:0}infoK=cfg.base;Object.assign(st,o);start=pStart=performance.now();hk=bk='';sync();cfg.holdAt=undefined;if(keep){const j=pages().L.findIndex(x=>x[0]===keep);if(j>0)jump(j)}}
 function sync(){lockUI();$('tr').disabled=!!trk||!cfg.op;$('dest').disabled=!!(trk||cfg.op);$('dir').value=st.dir;$('st').value=st.s;$('stn').dataset.no=S[st.s].no;$('dest').options[0].text=destOf(st.s).map(j=>S[j].ja).join('・')+'方面';$('dest').value=st.dest;$('car').value=st.car;$('side').value=st.side;$('info').value=cfg.run||(cfg.info?'info':'');
- document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));$('play').setAttribute('aria-pressed',cfg.play);$('play').firstChild.textContent=cfg.play?'停止':'再生';$('play').disabled=$('speed').disabled=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'連動を解除':'乗車中の列車に連動';if(!cfg.op&&!trk)$('run').textContent=['','次は ','まもなく '][st.p]+S[st.s].ja+(st.p?'':'　停車中')+'\n手動　'+(st.dir==='o'?'外':'内')+'回り';$('tm').disabled=!!trk||cfg.clk!=='fix';$('clk').value=cfg.clk;
+ document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===st.p));const go_=trk||(cfg.op?!cfg.stop:cfg.play);$('play').setAttribute('aria-pressed',!!go_);$('play').firstChild.textContent=go_?'停止':'再生';$('play').disabled=!!trk;$('speed').disabled=!!(cfg.op||trk);$('gps').setAttribute('aria-pressed',!!trk);$('gps').textContent=trk?'連動を解除':'乗車中の列車に連動';if(!cfg.op&&!trk)$('run').textContent=['','次は ','まもなく '][st.p]+S[st.s].ja+(st.p?'':'　停車中')+'\n手動　'+(st.dir==='o'?'外':'内')+'回り';$('tm').disabled=!!trk||cfg.clk!=='fix';$('clk').value=cfg.clk;
  stage.setAttribute('aria-label','車内LCD：'+['ただいま ','次は ','まもなく '][st.p]+S[st.s].ja);
  const fig=PF[S[st.s].ja+(st.dir==='o'?'':'i')],see=st.p===2||st.p===0&&doorSide(st.s,st.dir)===st.side;
  $('note').textContent=see&&(!fig||fig.est)?S[st.s].ja+'（'+(st.dir==='o'?'外':'内')+'回り）のホーム設備は、'+(fig?fig.est===2?'反対方向の実車映像を180°回して置いたものです。':(fig.b?'駅の案内板と':'')+'停車位置の公開情報から置いた目安です。実車の画面では未確認です。':'撮影素材がないため、号車とドア側だけを表示しています。'):''}
@@ -787,9 +787,10 @@ $('op').onchange=e=>pickOp(e.target.value);$('tr').onchange=e=>{const x=+e.targe
 $('kind').onchange=()=>{const o=cfg.op;if(!o){opList();return}const d=o.dir,id=o.o.id,L=opsOf(kindNow(),d),n=L.find(q=>q.id===id)||L.find(q=>{const [a,b]=span(q),t=opSec(q);return t>=a&&t<=b})||L[0];pickOp(d+n.id+n.a[0].no)};
 $('op').onfocus=()=>opList();$('car').onchange=e=>set({car:+e.target.value});
 $('hold').onchange=e=>{cfg.hold=e.target.checked;cfg.holdAt=undefined};$('phase').onclick=e=>{const p=e.target.dataset.p;if(p&&!(cfg.op&&opSeek(a=>a.s===st.s&&a.p===+p)))set({p:+p})};
-$('play').onclick=()=>{cfg.play=!cfg.play;st.org=st.s;st.lap=false;start=pStart=performance.now();hk=bk='';sync()};$('prev').onclick=()=>cfg.op?opGo(opK-1):go(-1);$('next').onclick=()=>cfg.op?opGo(opK+1):go(1);
+// 運用を選んでいるときは、時計ごと止めて、その時刻から動かす。画面のページ送りは止めても続く（手動と同じ）
+$('play').onclick=()=>{if(cfg.op){if(cfg.stop){cfg.stop=false;cfg.t0=performance.now();opK=-1;opTick(cfg.t0)}else{setClock(daySec());cfg.stop=true}sync();return}cfg.play=!cfg.play;st.org=st.s;st.lap=false;start=pStart=performance.now();hk=bk='';sync()};$('prev').onclick=()=>cfg.op?opGo(opK-1):go(-1);$('next').onclick=()=>cfg.op?opGo(opK+1):go(1);
 $('speed').onchange=e=>{cfg.speed=e.target.value;start=pStart=performance.now()};$('info').onchange=e=>{const v=e.target.value;cfg.info=v==='info';cfg.run=v==='info'?'':v;if(!(v&&st.p!==1&&cfg.op&&opSeek(a=>a.p===1)))set(v&&st.p!==1?{p:1}:{})};$('cam').onchange=e=>stage.classList.toggle('cam',e.target.checked);
-$('clk').onchange=e=>{const v=e.target.value;if(v==='fix')setClock(daySec());else cfg.clk=v;opK=-1;opList();sync()};$('tm').oninput=e=>{const [h,m]=e.target.value.split(':').map(Number);if(h>=0&&m>=0){cfg.sec=h*3600+m*60;cfg.t0=performance.now();opK=-1}};
+$('clk').onchange=e=>{const v=e.target.value;if(v==='fix')setClock(daySec());else{cfg.clk=v;cfg.stop=false}opK=-1;opList();sync()};$('tm').oninput=e=>{const [h,m]=e.target.value.split(':').map(Number);if(h>=0&&m>=0){cfg.sec=h*3600+m*60;cfg.t0=performance.now();opK=-1}};
 cfg.ver=0;const II=$('ii'),cur=()=>cfg.it[II.value];
 function editor(n=0){$('iset').value=cfg.set;II.replaceChildren(...cfg.it.map((a,i)=>new Option((i+1)+'件目 '+a.j.split('\n')[0].replace(/[【】]/g,''),i)));II.value=n;fill()}
 function fill(){$('ij').value=cur().j;cur().e.forEach((v,i)=>$('e'+i).value=v)}
