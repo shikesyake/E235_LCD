@@ -269,18 +269,18 @@ function header(lang){const s=S[st.s],p=st.p;let o=R(0,0,1280,220,HD)+R(308,8,53
  o+=s.code?R(373.9,65,125.7,153.7,'#2c2d2f',20):R(373.4,91.8,126.8,126.9,'#2c2d2f',17);if(s.code)o+=T(436.8,97.2,s.code,37.1,'f',{...W,a:'middle',ex:.943});
  o+=badge(383.9,102.3,105.7,105.7,s.no,10.5);
  const X=866;
- if(lang==='en')o+=T(X-4,192.3,s.en,145.5,'hb',{...W,a:'middle',mx:686,ex:1.055});
+ if(lang==='en'){const q=s.en.includes('Ō');o+=T(X-(q?1.5:4),q?199.300:192.3,s.en,145.5,'hb',{...W,a:'middle',mx:q?696:686,ex:1.055})}
  else{const nm=lang==='ka'?s.kana:s.ja,n=[...nm].length;
   if(isKanji(nm)&&n<=4){const w=[0,0,442,617,682][n];o+=just(X-w/2,X+w/2,138,nm,142,'b',{...W,k:-.4,ex:1.014})}
   else if(lang==='ka'){ // ひらがな：字面の間がほぼそろう。4文字まで19.6、5文字から14.5（品川・東京の写真）。太らせた線の幅も字面に含める
-   cv.font=fontOf('b',142);const E=1.02,gp=n<5?19.6:14.5,kk=FA.b?Math.max(0,FA.b.d*142-.4):0,g=[...nm].map(c=>{const m=cv.measureText(c),l=-m.actualBoundingBoxLeft-kk/2;return {c,l:l*E,w:(m.actualBoundingBoxRight+kk/2-l)*E}}),W0=g.reduce((a,b)=>a+b.w,0)+gp*(n-1),e=Math.min(1,690/W0);let x=X+1-e*W0/2;
+   cv.font=fontOf('b',142);const E=1.02,gp=n<5?19.6:14.5,C0=667,kk=FA.b?Math.max(0,FA.b.d*142-.4):0,g=[...nm].map(c=>{const m=cv.measureText(c),l=-m.actualBoundingBoxLeft-kk/2;return {c,l:l*E,w:(m.actualBoundingBoxRight+kk/2-l)*E}}),W0=g.reduce((a,b)=>a+b.w,0)+gp*(n-1),e=Math.min(1,C0/W0);let x=X+(e<1?4:1)-e*W0/2;
    g.forEach(a=>{o+=T(x-a.l*e,192.5,a.c,142,'b',{...W,k:-.4,ex:E*e});x+=(a.w+gp)*e})}
   else o+=T(X,189.5,nm,142,'b',{...W,k:-.4,a:'middle',mx:690})}
  const c=clock();
  // 時計・号車は Helvetica Light（渋谷の写真で確認）。Light が無い時は Roman の縁を地の色で削って同じ線幅にする
  const LT=(f,a,b,q)=>FA[f]?.w<=300?[a,q]:[b,{...q,thin:.024,bg:HD}],[cz,co]=LT("ht",54.5,54.2,{...W,a:"middle",w:134.7}),[nz,no]=LT('ht',20.5,20.5,{...W,a:'end',ex:.92}),[sz,so]=LT('hi',63.8,65,{...W,a:'middle',k:.4,ex:1.06,mx:57});o+=T(1027.9,55.7,c,cz,'ht',co);
  o+=lang==='en'?T(1220,33,'Car No.',nz,'ht',no):T(1246,83.6,'号車',21.8,'r',{...W,a:'middle',k:.5,ex:1.05});
- o+=T(st.car>9?1251:1247.8,60.2,String(st.car),sz,'hi',so);
+ o+=T(st.car>9?1251:st.car===7?1242.6:1247.8,60.2,String(st.car),sz,'hi',so);
  return o}
 
 /* ========== 全線図 ========== */
@@ -301,8 +301,8 @@ function loop(lang){let o=R(0,220,1280,500,BG);
    if(unit.has(i)&&!(st.p===0&&LX(st.s)>x&&LX(st.s)-x<80&&LY(st.s)===y)&&!(ne&&t.filter(a=>(a.i<15)===(i<15)).length===1))o+=lang==='en'?T(x+21,y+14,'(min)',14.5,'h',{w:27,k:.5}):T(x+20,y+15,'(分)',17,'r',{w:28,k:.5})}
   else if(!(st.p===0&&i===st.s))o+=Ci(x,y,10,'#fafaff');
   if(lang==='en'){const z=B?29.5:29,f=B?'hb':'h',k=B?0:1;
-   if(s.ja==='高輪ゲートウェイ')o+=T(x-22,582,'Takanawa',27,f,{k,a:'end',rot:-60})+T(x+15,568,'Gateway',27,f,{k,a:'end',rot:-60});
-   else{const w=mw(s.en,z,f),m=i<15?166:160,sx=w>m?m/w:1;o+=`<g transform="translate(${i<15?x+11:x+11} ${i<15?567:380}) rotate(-60) scale(${sx.toFixed(3)} 1)">${T(0,0,s.en,z,f,{k,a:i<15?'end':''})}</g>`}}
+   if(s.ja==='高輪ゲートウェイ')o+=T(x-28.500,585.300,'Takanawa',28.400,f,{k,a:'end',rot:-60})+T(x+14.800,569.300,'Gateway',28.100,f,{k,a:'end',rot:-60});
+   else{const w=mw(s.en,z,f),m=i<15?157:s.en==='Shin-Ōkubo'?150:160,sx=w>m?m/w:i<15?(B?.972:1.022):1,cd=i<15&&w>m;o+=`<g transform="translate(${i<15?x+(B?2.5:cd?4:0):x+13.2} ${i<15?(B?566.5:cd?568:570.5):380}) rotate(-60) scale(${sx.toFixed(3)} 1)">${T(0,0,s.en,z,f,{k,a:i<15?'end':''})}</g>`}}
   else{const f=B?'b':'r',k=B?1.1:.75,z=32.5,V=31.6;
    if(s.ja==='高輪ゲートウェイ'){o+=[...'高輪'].map((c,j)=>`<g transform="translate(${x+16} ${579+21.4*j}) scale(1 .74)">${T(0,12,c,31,f,{k,a:'middle'})}</g>`).join('');
     o+=[...'ゲートウェイ'].map((c,j)=>c==='ー'?`<path d="M${x-15.5} ${583.3-.2+17.5*j/1}v17.5" stroke="${IK}" stroke-width="3.400"/>`:`<g transform="translate(${x-15.7+(c==='ェ'?2:0)} ${[590.3,0,634,655.5,673.4,695.3][j]}) scale(1.15 .88)">${T(0,10,c,27,f,{k,a:'middle'})}</g>`).join('')}
@@ -312,7 +312,7 @@ function loop(lang){let o=R(0,220,1280,500,BG);
  else{ // 矢印：次駅の手前で点滅しながら進む
   let cx=x-28*dirX,cy=y,rot=0;
   const e=dirX;o+=`<g class="chev" data-x="${-20*e}" data-y="0"><path transform="translate(${cx} ${cy}) scale(${-e} 1)" d="M0 0L11 -26.5H32L20.500 0L32 26.5H11Z" fill="${MK}" stroke="#f4f0f6" stroke-width="3.500"/></g>`}
- o+=lang==='en'?T(26,711,LOOPE,19,'h',{w:622}):T(20,711.500,LOOPF,18,'r',{w:545,k:.3});
+ o+=lang==='en'?T(20.800,710.500,LOOPE,19,'h',{w:622}):T(20,711.500,LOOPF,18,'r',{w:545,k:.3});
  return o}
 
 /* ========== 近距離図 ========== */
@@ -322,41 +322,45 @@ const E2=[[526,722],[533.7,697],[541.5,676],[550.2,656],[560,636],[570.9,616],[5
 const smooth=a=>{let d='';for(let i=1;i<a.length-1;i++){const m=[(a[i][0]+a[i+1][0])/2,(a[i][1]+a[i+1][1])/2];d+=i<a.length-2?`Q${a[i]} ${m}`:`Q${a[i]} ${a[i+1]}`}return d};
 const fwd=smooth(E1),rev=smooth([...E2].reverse());
 const BAND=`M${E1[0]}${fwd}L1300 200L1300 222L${E2[E2.length-1]}${rev}Z`;
+// 内回りは左右反転だが、帯・丸・札の位置が少し違う（大塚の実車の動画）
+const I1=[[324.8,722],[337,695],[348.1,675],[359.2,655],[371.1,635],[384.1,615],[397.9,595],[412.8,575],[428.4,555],[445.1,535],[463.9,515],[482.8,495],[503.6,475],[526.4,455],[550.4,435],[575.4,415],[602.2,395],[632,375],[663.6,355],[698.3,335],[737.3,315],[780.3,295],[825.5,275],[879.2,255],[941,235],[995,219]],I2=[[526,722],[533.7,697],[541.5,676],[550.2,656],[560,636],[570.9,616],[582.7,596],[596.4,576],[610,556],[625.8,536],[642.7,516],[660.5,496],[680.4,476],[702.3,456],[725.2,436],[750.1,416],[779,396],[809.9,376],[843.8,356],[881,336],[923.7,316],[974,294.8],[1031.5,274.8],[1105,253.8],[1189,235.8],[1284,220.8]];
+const BANDI=`M${I1[0]}${smooth(I1)}L1300 200L1300 220L${I2[I2.length-1]}${smooth([...I2].reverse())}Z`;
 // 駅 0〜4： 中心, 丸半径, 点半径, 数字, 札[x,y,w,h], 名[左,右,中心y,字], 
 const ZP=[{x:480,y:611,r:43,d:16,n:57,b:[290,565,73,71],t:[44,282,601,76]},{x:562,y:502,r:36,d:15,n:50,b:[380,464,65,63],t:[160,372,496.5,69]},{x:661,y:414.5,r:31.5,d:13.5,n:44,b:[502,364,58,57],t:[307,495,394,62]},{x:774,y:341,r:28,d:12,n:38,b:[641,284,49,49],t:[471,633,309,53]},{x:886,y:289,r:24,d:10,n:34,b:[782,231,43,43],t:[635.5,776.5,253.6,46]}];
+const ZI=[{x:475.5,y:611,r:43,d:16,n:57,b:[287.4,566.8,72.6,72.1],t:[45,276.7,603,76]},{x:558.2,y:504.9,r:36.300,d:15,n:50,b:[376.3,465.6,64.7,64.1],t:[158.3,366.7,497.8,69]},{x:657.8,y:416.3,r:32,d:13.5,n:44,b:[497.4,365.8,57.8,57.3],t:[303,488,394.5,62]},{x:769.5,y:342.3,r:28.400,d:12,n:38,b:[635.8,284.7,49.7,49.3],t:[464.5,629.5,309,53]},{x:881.7,y:289.7,r:24.400,d:10,n:34,b:[776.9,231,43.4,43.4],t:[632.2,773.2,252.8,46]}],EI=[[-6.6,.3],[-6.3,.9],[-9,1.3],[-1,1.8],[0,1.3]];
 const ES=[79,71.5,64,56,48.5],EM=[292,245.5,220,192.5,166.5],ER=[5.7,2.3,3.8,3,2.6]; // 東京の実車写真
-function zoomMap(lang){const M=st.dir==='i';const fx=x=>M?1280-x:x; // 内回りは左右反転
+function zoomMap(lang){const M=st.dir==='i',ZP_=M?ZI:ZP,BD=M?BANDI:BAND;const fx=x=>M?1280-x:x; // 内回りは左右反転
  const wrap=s=>M?`<g transform="translate(1280 0) scale(-1 1)">${s}</g>`:s;
  let o=R(0,220,1280,500,BG);
  // 駅並びと所要時間
  const tm=new Map(times().map(a=>[a.i,a.m])),q=[];let over=false;
  for(let k=0;k<5;k++){const i=step(st.s,k);q.push({i,m:tm.get(i),over});if(i===st.dest&&!(!k&&st.lap))over=true}
  const cut=q.findIndex(a=>a.over); // 終点の先
- o+=`<clipPath id="bc"><path d="${BAND}"/></clipPath>`;
- let b=`<path d="${BAND}" transform="translate(2.6 2.1)" fill="#4a4c52"/>`+P(BAND,'#a6a9b6');
+ o+=`<clipPath id="bc"><path d="${BD}"/></clipPath>`;
+ let b=`<path d="${BD}" transform="translate(${M?'2.7 4.2':'2.6 2.1'})" fill="#4a4c52"/>`+P(BD,'#a6a9b6');
  let g='';
   if(cut>0){const c=[null,[[458,523],[578,611]],[[570,421],[664,490]],[[688,343],[760,415]],[[799,288],[860,352]]][cut];
   const nx=c[1][0]-c[0][0],ny=c[1][1]-c[0][1];
   const poly=`M${c[0][0]-nx} ${c[0][1]-ny}L${c[1][0]+nx} ${c[1][1]+ny}L900 1400L-400 1400L-400 0Z`;
   g=`<clipPath id="cc"><path d="${poly}"/></clipPath>`;
-  b+=g+`<g clip-path="url(#bc)"><g clip-path="url(#cc)" class="sweep"><path d="${BAND}" fill="${G}"/></g><path d="M${c[0][0]-nx*.1} ${c[0][1]-ny*.1}L${c[1][0]+nx*.1} ${c[1][1]+ny*.1}" stroke="#f4f4fa" stroke-width="4.500"/></g>`;
- }else b+=`<g class="sweep"><path d="${BAND}" fill="${G}"/></g>`;
+  b+=g+`<g clip-path="url(#bc)"><g clip-path="url(#cc)" class="sweep"><path d="${BD}" fill="${G}"/></g><path d="M${c[0][0]-nx*.1} ${c[0][1]-ny*.1}L${c[1][0]+nx*.1} ${c[1][1]+ny*.1}" stroke="#f4f4fa" stroke-width="4.500"/></g>`;
+ }else b+=`<g class="sweep"><path d="${BD}" fill="${G}"/></g>`;
  o+=`<clipPath id="bt"><rect y="220" width="1280" height="500"/></clipPath><g clip-path="url(#bt)">${wrap(b)}</g>`;
- q.forEach((a,k)=>{const z=ZP[k],s=S[a.i],x=fx(z.x),gr=a.over?'#8b8c97':IK;
-  if(k===0){if(st.p===0)o+=wrap(P('M455 575L512 575L546 611L506 688.500L405 647Z','#70727c','stroke="#70727c" stroke-width="2" stroke-linejoin="round"')+P('M456 569L511 569L545 604L505 680.500L406.500 640Z','#f2f2f8','stroke="#f2f2f8" stroke-width="2" stroke-linejoin="round"')+`<g class="pulse" data-x="482.3" data-y="615" data-m=".84" data-w="100">${P('M28.200 -43.500H-24.800L-71.300 26L21.400 63.500L59.400 -11.500Z',MK)}</g><ellipse cx="482.300" cy="615" rx="15.200" ry="11.600" fill="#fafaff" transform="rotate(8 482.300 615)"/>`);
-   else o+=`<g class="chev" data-x="${M?5:-5}" data-y="27">${wrap(P('M406 646L462 650L496 688L482 716L444 682L394 676Z',MK,'stroke="#e9e4ec" stroke-width="2.500"'))}</g>`+Ci(fx(475),609,43,'#fff8e6')+Ci(fx(475),609,39.5,YE)+num(fx(475),609,a.m,z.n)}
+ q.forEach((a,k)=>{const z=ZP_[k],s=S[a.i],x=fx(z.x),gr=a.over?'#8b8c97':IK;
+  if(k===0){if(st.p===0)o+=wrap((M?P('M449.800 576.100L507.200 576.100L539.900 611.200L499.300 689.100L401 646.700Z','#70727c','stroke="#70727c" stroke-width="1.500" stroke-linejoin="round"')+P('M449.800 569.600L507.200 569.600L539.900 604.700L499.300 682.600L401 640.200Z','#f2f2f8','stroke="#f2f2f8" stroke-width="1.500" stroke-linejoin="round"'):P('M455 575L512 575L546 611L506 688.500L405 647Z','#70727c','stroke="#70727c" stroke-width="2" stroke-linejoin="round"')+P('M456 569L511 569L545 604L505 680.500L406.500 640Z','#f2f2f8','stroke="#f2f2f8" stroke-width="2" stroke-linejoin="round"'))+`<g class="pulse" data-x="${M?477:482.3}" data-y="615" data-m=".84" data-w="100">${P('M28.200 -43.500H-24.800L-71.300 26L21.400 63.500L59.400 -11.500Z',MK)}</g><ellipse cx="${M?477:482.3}" cy="615" rx="15.200" ry="11.600" fill="#fafaff" transform="rotate(8 ${M?477:482.3} 615)"/>`);
+   else o+=`<g class="chev" data-x="${M?5:-5}" data-y="27">${wrap(P('M406 646L462 650L496 688L482 716L444 682L394 676Z',MK,'stroke="#e9e4ec" stroke-width="2.500"'))}</g>`+Ci(fx(M?470.5:475),609,43,'#fff8e6')+Ci(fx(M?470.5:475),609,39.5,YE)+num(fx(M?470.5:475),609,a.m,z.n)}
   else if(a.m!==undefined)o+=Ci(x,z.y,z.r,'#fafaff')+num(x,z.y,a.m,a.m>9?z.n*.88:z.n);
   else o+=Ci(x,z.y,z.d,'#f4f4fa');
   const [bx,by,bw,bh]=z.b,X=M?1280-bx-bw:bx;o+=badge(X,by,bw,bh,s.no,bw*.094,bw*.095,.015);
   const [x1,x2,yc,sz]=z.t,w=x2-x1,A=M?1280-x2:x1,B=M?1280-x1:x2;
-  if(lang==='en'&&s.ja==='高輪ゲートウェイ'){const e=sz*.6;o+=T(M?A+2:B+3-e,yc-3,'Takanawa',e,'hb',{c:gr,a:M?'':'end'})+T(M?A+2+e:B+3,yc-3+e*.9,'Gateway',e,'hb',{c:gr,a:M?'':'end'})}
-  else if(lang==='en'){const e=ES[k];o+=T(M?A+2:B+ER[k],yc+e*.36-1,s.en,e,'hb',{c:gr,a:M?'':'end',ex:1.04,mx:EM[k]})}
-  else{const n=[...s.ja].length;if(n<=3)o+=just(M?A-1:A-2.5,M?B+2.5:B+1,yc,s.ja,sz,'r',{k:sz*.024,c:gr});else o+=T(M?A:B,yc+sz*.38,s.ja,sz,'r',{k:sz*.021,c:gr,a:M?'':'end',mx:n>4?w*1.155:w*1.145})}});
+  if(lang==='en'&&s.ja==='高輪ゲートウェイ'){const e=sz*.6;o+=T(M?A-3.2:B+3-e,M?yc-4.500:yc-3,'Takanawa',e,'hb',{c:gr,a:M?'':'end',ex:M?1.02:1})+T(M?A-3.5+1.64*e:B+3,(M?yc-4.500:yc-3)+e*.9,'Gateway',e,'hb',{c:gr,a:M?'':'end',ex:M?1.02:1})}
+  else if(lang==='en'){const e=ES[k];o+=T(M?A+EI[k][0]:B+ER[k],yc+e*.36-1+(M?EI[k][1]:0),s.en,e,'hb',{c:gr,a:M?'':'end',ex:M?1.01:1.04,mx:M&&!k?271:EM[k]})}
+  else{const n=[...s.ja].length;if(n<=3)o+=just(M?A-1:A-2.5,M?B+2.5:B+1,yc,s.ja,sz,'r',{k:sz*.024,c:gr});else o+=T(M?(n>4?A-5:A):B,yc+sz*.38,s.ja,sz,'r',{k:sz*.021,c:gr,a:M?'':'end',mx:n>4?w*(M?1.18:1.155):w*1.145})}});
  // （分）
  const ls=q.filter(a=>a.m!==undefined&&!(st.p&&a.i===st.s)).length+(st.p?1:0);
- const li=st.p?ls-1:ls;if(li>0&&li<5){const z=ZP[li],u=lang==='en'?'(min)':'(分)',w=[0,38,36,34,32][li];o+=T(M?fx(z.x)+z.r+4:z.x+z.r+4,z.y+6,u,w*.55,lang==='en'?'h':'r',{w:lang==='en'?w*1.15:w,k:.7})}
+ const li=st.p?ls-1:ls;if(li>0&&li<5){const z=ZP_[li],u=lang==='en'?'(min)':'(分)',w=[0,38,36,34,32][li];o+=T(M?fx(z.x)+z.r+4:z.x+z.r+4,z.y+6,u,w*.55,lang==='en'?'h':'r',{w:lang==='en'?w*1.15:w,k:.7})}
  o+=transfer(lang,M);
- o+=M?(lang==='en'?T(14,711,LOOPE,19,'h',{w:634}):T(12,711.500,LOOPF,18,'r',{w:547.5,k:.3})):(lang==='en'?T(1273,711,LOOPE,19,'h',{w:634,a:'end'}):T(1274.5,711.500,LOOPF,18,'r',{w:547.5,k:.3,a:'end'}));
+ o+=M?(lang==='en'?T(20.300,713,LOOPE,19,'h',{w:623}):T(20.300,713.500,LOOPF,18,'r',{w:545.5,k:.3})):(lang==='en'?T(1273,711,LOOPE,19,'h',{w:634,a:'end'}):T(1274.5,711.500,LOOPF,18,'r',{w:547.5,k:.3,a:'end'}));
  return o}
 // 路線記号・絵文字（30×30）。駅の看板を正面から撮った写真で形を、車内LCDの写真で枠の太さと字の大きさを測った。数値は字の見える幅
 const IW={G:10.3,H:9.3,E:5.6,M:12.3,T:7.8};
@@ -378,7 +382,7 @@ function item(x,y,t,lang,cap=366){const ic=t[0].split(' ');let o='';ic.forEach((
  const ef=lang==='en'?1.065*Math.min(1,(cap<300?cap-35.5*ic.length:449)/(1.065*Math.max(...L.map(s=>edw(s,z,'h'))))):1;L.forEach((s,j)=>o+=lang==='en'?ed(tx,y+9.5+29.5*j,s,z,'h',{k:.45,ex:ef}):T(tx,y+11+30*j,s,z,'r',{k:.6,mx:cap-35.5*ic.length,ls:-.4}));return o}
 const iw=(t,lang,cap=366)=>35.5*t[0].split(' ').length+Math.max(...t[lang==='en'?2:1].split('|').map(s=>lang==='en'?Math.min(cap<300?cap-35.5*t[0].split(' ').length:449,edw(s,28.5,'h')*1.065):Math.min(cap-35.5*t[0].split(' ').length,mw(s,30.5,'r')-.4*s.length)));
 function transfer(lang,M){const s=S[st.s],L=trOf(s);if(!L)return '';
- let o=lang==='en'?T(M?18:1266.5,367,'Transfer at',30.4,'h',{a:M?'':'end',c:'#4b4b55'})+T(M?18:1269,399.5,s.en+' Station',30,'hb',{a:M?'':'end',ex:1.035}):T(M?18:1264.5,370,s.ja+'駅',29.9,'b',{a:M?'':'end',k:.5})+T(M?18:1265,402.5,'乗換えのご案内',30.1,'r',{a:M?'':'end',c:'#3c3c46'});
+ let o=lang==='en'?T(M?21:1266.5,367,'Transfer at',30.4,'h',{a:M?'':'end',c:'#4b4b55'})+T(M?20.3:1269,M?400.2:399.5,s.en+' Station',30,'hb',{a:M?'':'end',ex:1.035}):T(M?22.5:1264.5,M?370.7:370,s.ja+'駅',29.9,'b',{a:M?'':'end',k:.5})+T(M?22:1265,M?403.5:402.5,'乗換えのご案内',30.1,'r',{a:M?'':'end',c:'#3c3c46'});
  // 行組み：日本語は5件以上で2列、英語は幅が許せば2列
  const rows=[];const W=485;
  if(lang==='en'){for(let i=0;i<L.length;){const a=L[i],b=L[i+1];if(b&&L.length>4&&!a[2].includes('|')&&!b[2].includes('|')&&iw(a,lang)+iw(b,lang)+12<=W){rows.push([a,b]);i+=2}else{rows.push([a]);i++}}}
@@ -386,7 +390,7 @@ function transfer(lang,M){const s=S[st.s],L=trOf(s);if(!L)return '';
  else for(let i=0;i<L.length;){if(L[i][1].includes('|')||!L[i+1]||/新幹線/.test(L[i][1])||iw(L[i],lang)>300)rows.push([L[i++]]);else{rows.push([L[i],L[i+1]]);i+=2}}
  const two=rows.filter(r=>r[1]),w1=Math.max(...(two.length?two:rows).map(r=>iw(r[0],lang,two.length?235:400))),w2=two.length?Math.max(...two.map(r=>iw(r[1],lang,235))):0;
  const full=Math.max(two.length?(lang==='en'?w1+13:Math.max(w1+13,246))+w2:0,...rows.filter(r=>!r[1]).map(r=>iw(r[0],lang,480)));
- const x0=M?18:1264-full,x2=x0+(M&&two.length&&lang!=='en'?Math.max(full-w2,246):full-w2);let y=437;const six=rows.reduce((a,q)=>a+1+q[0][lang==='en'?2:1].includes('|'),0)>5; // 6行になる駅は行間がつまる（東京の実車）
+ const x0=M?26.8:1264-full,x2=x0+(M&&two.length&&lang!=='en'?Math.max(full-w2,246):full-w2);let y=M?438.5:437;const six=rows.reduce((a,q)=>a+1+q[0][lang==='en'?2:1].includes('|'),0)>5; // 6行になる駅は行間がつまる（東京の実車）
  rows.forEach(r=>{o+=item(x0,y,r[0],lang,r[1]?235:480);if(r[1])o+=item(x2,y,r[1],lang,235);if(r[0][lang==='en'?2:1].includes('|'))y+=six?31:30;y+=six?37.1:43.3});
  return o}
 
@@ -485,12 +489,12 @@ function transferPage(){let o=R(0,220,1280,500,'#f0f0f6')+R(0,220,1280,42,'#dcdc
  return o}
 
 /* ========== 運行情報 ========== */
-function info(pg){let o=R(0,220,1280,500,'#dfdfe9')+R(0,220,1280,42,'#f2f2f8')+T(446,254,'運行情報',30,'r',{k:.4})+T(598,253,'Train Information',29,'h',{w:250});
+function info(pg){let o=R(0,220,1280,500,'#dfdfe9')+R(0,220,1280,42,'#f2f2f8')+T(439.500,253.500,'運行情報',30,'r',{k:.4})+T(590.300,253,'Train Information',30.300,'h',{w:255.500});
  if(pg===0){const [h,...b]=cfg.it[infoN()].j.split('\n');const line=[h];const t=[...b.join('')];for(let i=0;i<t.length;i+=29)line.push(t.slice(i,i+29).join(''));
-  line.slice(0,7).forEach((l,i)=>o+=T(i?35:35,338+48.2*i,l,40.4,'m',{k:.5}))}
- else{o+=R(24,300,312,192,'#a7a8f2')+R(336,300,932,192,'#eeeef7');['Line','Direction','Status','Cause'].forEach((l,i)=>{o+=T(46,338+48*i,l,40.4,'m',{k:.5})+T(357,338+48*i,cfg.it[infoN()].e[i],40.4,'m',{k:.5,mx:895})});
+  line.slice(0,7).forEach((l,i)=>o+=T(26.500,338.500+48.2*i,l,40.4,'m',{k:.5,ex:1.007}))}
+ else{o+=R(24,300,312,192,'#a7a8f2')+R(336,300,932,192,'#eeeef7');['Line','Direction','Status','Cause'].forEach((l,i)=>{o+=T(42,337.500+48.2*i,l,39.5,'m',{k:.7,ex:1.032})+T(352.500,337.500+48.2*i,cfg.it[infoN()].e[i],39.5,'m',{k:.7,ex:1.03,mx:895})});
   for(let i=0;i<5;i++)o+=`<path d="M24 ${300+48*i}H1268" stroke="#8485ac" stroke-width="1.500"/>`;o+=`<path d="M24 300V492M336 300V492M1268 300V492" stroke="#8485ac" stroke-width="1.500"/>`}
- return o+R(1165,662,105,36,'#eeeef6')+T(1212,690,(pg+1)+'/2',26,'h',{a:'middle',k:.4})}
+ return o+R(1160,661.5,104,36,'#eeeef6',3)+T(1206.500,693,(pg+1)+'/2',29,'h',{a:'middle',k:.4})}
 
 /* ========== お知らせ（特別警戒・優先席・マナーモード）と全画面の割り込み ==========
    構成と文面は「藝術書庫」の再現記事（2015年）を参考にし、絵はすべて描き起こし */
@@ -553,8 +557,8 @@ const span=o=>[o.a[0].n[0]*60-150,o.a.at(-1).n.at(-1)*60+30];
 let opE=[],opK=-1,opLead=24e3;
 const nameAt=(d,k)=>S[posS(d,k)].ja;
 function opList(){const k=kindNow(),cur=cfg.op,d=cur?cur.dir:st.dir;$('kind').options[0].text='今日（'+{w:'平日',h:'土曜・休日',s:'大みそか・終夜運転'}[today()]+'）';
- $('op').replaceChildren(new Option('選ばない（手動）',''),...opsOf(k,d).map(o=>{const [a,b]=span(o),z=o.a.at(-1),t=opSec(o);return new Option((t>=a&&t<=b?'●':'　')+o.id+'  '+hm(o.a[0].n[0])+nameAt(d,o.a[0].i)+'→'+hm(z.n.at(-1))+nameAt(d,z.end),d+o.id+o.a[0].no)}));
- $('op').value=cur?cur.key:'';$('tr').disabled=!!trk||!cur;$('tr').replaceChildren(...(cur?cur.o.a.map((t,i)=>new Option(t.no+'  '+hm(t.n[0])+nameAt(cur.dir,t.i)+'→'+hm(t.n.at(-1))+nameAt(cur.dir,t.end),i)):[new Option('運用を選ぶと出ます','')]))}
+ $('op').replaceChildren(new Option('未選択（手動）',''),...opsOf(k,d).map(o=>{const [a,b]=span(o),z=o.a.at(-1),t=opSec(o);return new Option((t>=a&&t<=b?'●':'　')+o.id+'  '+hm(o.a[0].n[0])+nameAt(d,o.a[0].i)+'→'+hm(z.n.at(-1))+nameAt(d,z.end),d+o.id+o.a[0].no)}));
+ $('op').value=cur?cur.key:'';$('tr').disabled=!!trk||!cur;$('tr').replaceChildren(...(cur?cur.o.a.map((t,i)=>new Option(t.no+'  '+hm(t.n[0])+nameAt(cur.dir,t.i)+'→'+hm(t.n.at(-1))+nameAt(cur.dir,t.end),i)):[new Option('---','')]))}
 function pickOp(key){opK=-1;if(!key){cfg.op=null;st.lap=false;opList();sync();return}
  const dir=key[0],o=opsOf(kindNow(),dir).find(o=>dir+o.id+o.a[0].no===key);cfg.op={key,dir,o};cfg.play=false;opE=opEvents(o,dir);
  const t=opSec(o),[a,b]=span(o);if(t<a||t>b)setClock(o.a[0].n[0]*60-30);opList();opTick(performance.now())}
